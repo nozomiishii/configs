@@ -37,5 +37,5 @@ export default {
     MD033: false,
   },
 
-  ignores: ["**/node_modules", ".git"],
+  ignores: ["**/node_modules", ".git", ".github/PULL_REQUEST_TEMPLATE.md"],
 };
