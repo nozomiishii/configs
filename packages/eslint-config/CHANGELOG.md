@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.8.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.8.2...@nozomiishii/eslint-config-v2.8.3) (2026-12-04)
+
+### Miscellaneous
+
+- update dependency eslint-plugin-jsdoc to v65.6.1 ([#3090](https://github.com/nozomiishii/configs/issues/3090)) ([552410c](https://github.com/nozomiishii/configs/commit/552410c968479cc295ae0b1518ed0d88a91148de))
+- update dependency eslint-plugin-jsdoc to v65.6.3 ([#3096](https://github.com/nozomiishii/configs/issues/3096)) ([1961fa9](https://github.com/nozomiishii/configs/commit/1961fa92f8a7d3ed13f054b530c37c91a25f5ab3))
+- update dependency eslint-plugin-storybook to v10.6.10 ([#3097](https://github.com/nozomiishii/configs/issues/3097)) ([7ba22ec](https://github.com/nozomiishii/configs/commit/7ba22ec264209862db10102e51268b6017e12b25))
+- update dependency globals to v17.15.0 ([#3098](https://github.com/nozomiishii/configs/issues/3098)) ([ecd05bd](https://github.com/nozomiishii/configs/commit/ecd05bd0a496e611acaaf92a0bbbd7c9e74b1749))
+- update pnpm to v12.25.1 ([#3102](https://github.com/nozomiishii/configs/issues/3102)) ([57d2e4a](https://github.com/nozomiishii/configs/commit/57d2e4aeee028b576aaccb243db5a6763391720c))
+
 ## [2.8.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.8.1...@nozomiishii/eslint-config-v2.8.2) (2026-12-02)
 
 ### Miscellaneous

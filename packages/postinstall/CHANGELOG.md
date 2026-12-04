@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.8.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.8.2...@nozomiishii/postinstall-v2.8.3) (2026-12-04)
+
+### Miscellaneous
+
+- update pnpm to v12.25.1 ([#3102](https://github.com/nozomiishii/configs/issues/3102)) ([57d2e4a](https://github.com/nozomiishii/configs/commit/57d2e4aeee028b576aaccb243db5a6763391720c))
+
 ## [2.8.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.8.1...@nozomiishii/postinstall-v2.8.2) (2026-12-02)
 
 ### Miscellaneous
