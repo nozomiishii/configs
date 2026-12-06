@@ -45,7 +45,7 @@
     "tsc": "tsc"
   },
   "dependencies": {
-    "cspell": "10.6.0"
+    "cspell": "10.7.0"
   },
   "devDependencies": {
     "@nozomiishii/eslint-config": "workspace:*",
