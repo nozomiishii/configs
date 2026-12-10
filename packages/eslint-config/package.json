@@ -64,7 +64,7 @@
     "@eslint/config-inspector": "3.5.0",
     "@eslint/js": "10.0.1",
     "@next/eslint-plugin-next": "16.5.1",
-    "@stylistic/eslint-plugin": "6.0.1",
+    "@stylistic/eslint-plugin": "6.1.0",
     "@swc-node/register": "1.12.1",
     "@tanstack/eslint-plugin-query": "5.108.6",
     "@tanstack/eslint-plugin-router": "1.162.0",
