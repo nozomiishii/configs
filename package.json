@@ -38,7 +38,7 @@
     "lefthook": "2.3.1",
     "markdownlint-cli2": "0.24.2",
     "npkill": "1.0.0",
-    "oxfmt": "0.81.0"
+    "oxfmt": "0.82.0"
   },
   "devEngines": {
     "packageManager": {
