@@ -1,4 +1,4 @@
-# AGENTS.md
+# Guidelines
 
 ## rule の説明コメント
 
