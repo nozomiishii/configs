@@ -1,5 +1,18 @@
 # Changelog
 
+## [2.8.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.8.2...@nozomiishii/oxfmt-config-v2.8.3) (2026-12-11)
+
+
+### Miscellaneous
+
+* update dependency oxfmt to v0.81.0 ([#3099](https://github.com/nozomiishii/configs/issues/3099)) ([84f6e8e](https://github.com/nozomiishii/configs/commit/84f6e8e898b6d55d074a0d9fc3f38effb39ebbbe))
+* update dependency oxfmt to v0.82.0 ([#3125](https://github.com/nozomiishii/configs/issues/3125)) ([91cebfb](https://github.com/nozomiishii/configs/commit/91cebfb9778c583f711fe72acab378def1d65e3b))
+* update dependency tsdown to v0.23.8 ([#3109](https://github.com/nozomiishii/configs/issues/3109)) ([a565a11](https://github.com/nozomiishii/configs/commit/a565a11827adb6b707d960e7696faff98b10eb05))
+* update dependency tsdown to v0.23.9 ([#3133](https://github.com/nozomiishii/configs/issues/3133)) ([70cf6d8](https://github.com/nozomiishii/configs/commit/70cf6d8c7968da06f65003f6d58462d31564a2b1))
+* update pnpm to v12.25.1 ([#3102](https://github.com/nozomiishii/configs/issues/3102)) ([57d2e4a](https://github.com/nozomiishii/configs/commit/57d2e4aeee028b576aaccb243db5a6763391720c))
+* update pnpm to v12.26.0 ([#3112](https://github.com/nozomiishii/configs/issues/3112)) ([040c7a0](https://github.com/nozomiishii/configs/commit/040c7a05eedf29dd1d6923b02314742932e48e11))
+* update pnpm to v12.28.0 ([#3127](https://github.com/nozomiishii/configs/issues/3127)) ([f4cc097](https://github.com/nozomiishii/configs/commit/f4cc0977b8d07a8b3e9fcd9b191532afab5f57c2))
+
 ## [2.8.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.8.1...@nozomiishii/oxfmt-config-v2.8.2) (2026-12-02)
 
 ### Miscellaneous

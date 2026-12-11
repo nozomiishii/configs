@@ -1,5 +1,37 @@
 # Changelog
 
+## [2.8.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.8.2...@nozomiishii/eslint-config-v2.8.3) (2026-12-11)
+
+
+### Miscellaneous
+
+* align heading style in eslint-config AGENTS.md ([#3128](https://github.com/nozomiishii/configs/issues/3128)) ([e82e1cf](https://github.com/nozomiishii/configs/commit/e82e1cf2fbb94b2cf00d0c767ce9b83044312c1a))
+* update dependency @eslint-react/eslint-plugin to v5.30.8 ([#3106](https://github.com/nozomiishii/configs/issues/3106)) ([936fbb9](https://github.com/nozomiishii/configs/commit/936fbb9e2cecdb6eb92c5420c9dfc0dac1a16dc7))
+* update dependency @next/eslint-plugin-next to v16.5.0 ([#3110](https://github.com/nozomiishii/configs/issues/3110)) ([8612212](https://github.com/nozomiishii/configs/commit/861221203fe1f668e71a5f41f86017664cd55885))
+* update dependency @next/eslint-plugin-next to v16.5.1 ([#3117](https://github.com/nozomiishii/configs/issues/3117)) ([9ef089e](https://github.com/nozomiishii/configs/commit/9ef089e6c08fdae521cf7fa8f9755f3ef4fe66d0))
+* update dependency @stylistic/eslint-plugin to v6.1.0 ([#3120](https://github.com/nozomiishii/configs/issues/3120)) ([f5b8895](https://github.com/nozomiishii/configs/commit/f5b88957da3338635a04f3e9305ee80b834da647))
+* update dependency @tanstack/eslint-plugin-query to v5.108.6 ([#3118](https://github.com/nozomiishii/configs/issues/3118)) ([fe9a557](https://github.com/nozomiishii/configs/commit/fe9a557678f2c818639928ec4abfa5c431c3fc18))
+* update dependency @tanstack/eslint-plugin-query to v5.108.7 ([#3129](https://github.com/nozomiishii/configs/issues/3129)) ([e99c1e0](https://github.com/nozomiishii/configs/commit/e99c1e0bcda2ba84174572557e3d6ee264d59168))
+* update dependency @tanstack/eslint-plugin-router to v1.163.0 ([#3121](https://github.com/nozomiishii/configs/issues/3121)) ([f8b2014](https://github.com/nozomiishii/configs/commit/f8b2014a7bffc02d52894b171b15f75ecc7c7006))
+* update dependency eslint-config-prettier to v10.2.0 ([#3135](https://github.com/nozomiishii/configs/issues/3135)) ([9a04e1e](https://github.com/nozomiishii/configs/commit/9a04e1e3447ce176b8d3ae6dd4b182977d170cbc))
+* update dependency eslint-import-resolver-typescript to v4.4.6 ([#3119](https://github.com/nozomiishii/configs/issues/3119)) ([69a8b8f](https://github.com/nozomiishii/configs/commit/69a8b8f25fcb4e52bc01e5b6cb1461407e40dd85))
+* update dependency eslint-plugin-better-tailwindcss to v4.12.0 ([#3136](https://github.com/nozomiishii/configs/issues/3136)) ([2b05ecc](https://github.com/nozomiishii/configs/commit/2b05ecc416f8931625a41e5f5a4dd4e78d6bfd98))
+* update dependency eslint-plugin-jsdoc to v65.6.1 ([#3090](https://github.com/nozomiishii/configs/issues/3090)) ([552410c](https://github.com/nozomiishii/configs/commit/552410c968479cc295ae0b1518ed0d88a91148de))
+* update dependency eslint-plugin-jsdoc to v65.6.3 ([#3096](https://github.com/nozomiishii/configs/issues/3096)) ([1961fa9](https://github.com/nozomiishii/configs/commit/1961fa92f8a7d3ed13f054b530c37c91a25f5ab3))
+* update dependency eslint-plugin-jsdoc to v65.7.4 ([#3122](https://github.com/nozomiishii/configs/issues/3122)) ([c6b999e](https://github.com/nozomiishii/configs/commit/c6b999e3e2a6b3b143bb1dae0a2eaa7e084e611b))
+* update dependency eslint-plugin-jsdoc to v65.7.5 ([#3131](https://github.com/nozomiishii/configs/issues/3131)) ([02d5f95](https://github.com/nozomiishii/configs/commit/02d5f95e11900991162398c4b5aea8e08a1f9294))
+* update dependency eslint-plugin-jsx-a11y-x to v0.2.1 ([#3107](https://github.com/nozomiishii/configs/issues/3107)) ([c6eef9b](https://github.com/nozomiishii/configs/commit/c6eef9b9a4a4b8f45cb3dc9f5af2cbc4a14c0e7b))
+* update dependency eslint-plugin-package-json to v1.15.0 ([#3123](https://github.com/nozomiishii/configs/issues/3123)) ([9bfa039](https://github.com/nozomiishii/configs/commit/9bfa0395b3796e08c26cd1bc892781fa485bbb7c))
+* update dependency eslint-plugin-storybook to v10.6.10 ([#3097](https://github.com/nozomiishii/configs/issues/3097)) ([7ba22ec](https://github.com/nozomiishii/configs/commit/7ba22ec264209862db10102e51268b6017e12b25))
+* update dependency eslint-plugin-storybook to v11 ([#3103](https://github.com/nozomiishii/configs/issues/3103)) ([9232eb0](https://github.com/nozomiishii/configs/commit/9232eb016fea4dead18a298aeec8d72d1205be9c))
+* update dependency globals to v17.15.0 ([#3098](https://github.com/nozomiishii/configs/issues/3098)) ([ecd05bd](https://github.com/nozomiishii/configs/commit/ecd05bd0a496e611acaaf92a0bbbd7c9e74b1749))
+* update dependency tsdown to v0.23.8 ([#3109](https://github.com/nozomiishii/configs/issues/3109)) ([a565a11](https://github.com/nozomiishii/configs/commit/a565a11827adb6b707d960e7696faff98b10eb05))
+* update dependency tsdown to v0.23.9 ([#3133](https://github.com/nozomiishii/configs/issues/3133)) ([70cf6d8](https://github.com/nozomiishii/configs/commit/70cf6d8c7968da06f65003f6d58462d31564a2b1))
+* update dependency typescript-eslint to v8.75.0 ([#3137](https://github.com/nozomiishii/configs/issues/3137)) ([7b05ea0](https://github.com/nozomiishii/configs/commit/7b05ea0a6ee4191198260b2704c7aef12a63a524))
+* update pnpm to v12.25.1 ([#3102](https://github.com/nozomiishii/configs/issues/3102)) ([57d2e4a](https://github.com/nozomiishii/configs/commit/57d2e4aeee028b576aaccb243db5a6763391720c))
+* update pnpm to v12.26.0 ([#3112](https://github.com/nozomiishii/configs/issues/3112)) ([040c7a0](https://github.com/nozomiishii/configs/commit/040c7a05eedf29dd1d6923b02314742932e48e11))
+* update pnpm to v12.28.0 ([#3127](https://github.com/nozomiishii/configs/issues/3127)) ([f4cc097](https://github.com/nozomiishii/configs/commit/f4cc0977b8d07a8b3e9fcd9b191532afab5f57c2))
+
 ## [2.8.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.8.1...@nozomiishii/eslint-config-v2.8.2) (2026-12-02)
 
 ### Miscellaneous
