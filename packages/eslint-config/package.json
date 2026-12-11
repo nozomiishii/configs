@@ -71,7 +71,7 @@
     "@types/node": "26.6.11",
     "@vitest/eslint-plugin": "1.6.28",
     "eslint-config-flat-gitignore": "2.4.0",
-    "eslint-config-prettier": "10.1.9",
+    "eslint-config-prettier": "10.2.0",
     "eslint-import-resolver-typescript": "4.4.6",
     "eslint-plugin-better-tailwindcss": "4.11.0",
     "eslint-plugin-de-morgan": "2.3.0",
