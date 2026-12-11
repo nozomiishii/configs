@@ -35,7 +35,7 @@
     "@nozomiishii/oxfmt-config": "workspace:*",
     "@nozomiishii/postinstall": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
-    "lefthook": "2.3.1",
+    "lefthook": "2.3.2",
     "markdownlint-cli2": "0.24.2",
     "npkill": "1.0.0",
     "oxfmt": "0.82.0"
