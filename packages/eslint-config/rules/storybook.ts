@@ -7,7 +7,7 @@ const [, storiesConfig, addonsConfig] = eslintPluginStorybook.configs["flat/reco
 const [, csfStoriesConfig] = eslintPluginStorybook.configs["flat/csf"];
 
 // @typescript-eslint/utils の RuleModule が ESLint 10 の Plugin 型と一致しないためキャストする
-// @see https://github.com/storybookjs/eslint-plugin-storybook/issues/205
+// @see https://github.com/storybookjs/storybook/issues/34468
 const plugins: Record<string, ESLint.Plugin> = {
   storybook: eslintPluginStorybook as unknown as ESLint.Plugin,
 };
