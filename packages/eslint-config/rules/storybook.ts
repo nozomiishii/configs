@@ -1,51 +1,51 @@
-import type { Linter } from "eslint";
+import type { ESLint } from "eslint";
 import eslintPluginStorybook from "eslint-plugin-storybook";
 import { defineConfig } from "eslint/config";
 import { name } from "../utils/name";
 
-const configs = eslintPluginStorybook.configs["flat/recommended"] as unknown as Linter.Config[];
-const plugins = configs[0];
+const [, storiesConfig, addonsConfig] = eslintPluginStorybook.configs["flat/recommended"];
+const [, csfStoriesConfig] = eslintPluginStorybook.configs["flat/csf"];
+
+// @typescript-eslint/utils の RuleModule が ESLint 10 の Plugin 型と一致しないためキャストする
+// @see https://github.com/storybookjs/eslint-plugin-storybook/issues/205
+const plugins: Record<string, ESLint.Plugin> = {
+  storybook: eslintPluginStorybook as unknown as ESLint.Plugin,
+};
 
 /**
 @returns eslint-plugin-storybook
 
 @see https://github.com/storybookjs/storybook/tree/next/code/lib/eslint-plugin
-
-型がぶっ壊れてる
-
-@see https://github.com/storybookjs/eslint-plugin-storybook/issues/205
 */
 export function storybook() {
   return defineConfig([
     {
-      ...plugins,
-      ...configs[1],
+      ...(storiesConfig?.files && { files: storiesConfig.files }),
       ignores: ["!.storybook"],
       name: name("storybook"),
+      plugins,
       rules: {
         /**
-        https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/src/configs/flat/csf-strict.ts
+        https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/src/configs/flat/csf.ts
         */
-        ...(eslintPluginStorybook.configs["flat/csf-strict"] as unknown as Linter.Config[])[1]
-          ?.rules,
+        ...csfStoriesConfig?.rules,
 
         /**
         https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/src/configs/flat/recommended.ts
         */
-        ...(eslintPluginStorybook.configs["flat/recommended"] as unknown as Linter.Config[])[1]
-          ?.rules,
+        ...storiesConfig?.rules,
       },
     },
     {
-      ...plugins,
-      ...configs[2],
+      ...(addonsConfig?.files && { files: addonsConfig.files }),
       ignores: ["!.storybook"],
       name: name("storybook/add-ons"),
+      plugins,
       rules: {
         /**
         https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/src/configs/flat/recommended.ts
         */
-        ...configs[2]?.rules,
+        ...addonsConfig?.rules,
       },
     },
     {
