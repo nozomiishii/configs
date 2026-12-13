@@ -7,6 +7,7 @@
   "packages/markdownlint-cli2-config": "2.8.2",
   "packages/oxfmt-config": "2.8.2",
   "packages/prettier-config": "2.8.2",
+  "packages/remark-config": "2.8.2",
   "packages/tsconfig": "2.8.2",
   "packages/postinstall": "2.8.2",
   "packages/nozo": "2.8.2"
