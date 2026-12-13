@@ -13,7 +13,6 @@ aliases:
 
 ## ルール設計
 
-- [tanstackStart()](tanstack-start.md): TanStack Start 向けプリセットの構成と個別ルールの調整理由
 - [import の拡張子を lint で強制しない](importの拡張子をlintで強制しない.md): `import-x/extensions` を共通設定に入れない理由と `bin/**/*.js` の扱い
 - [JSDoc の行頭にアスタリスクを書かない](JSDocの行頭にアスタリスクを書かない.md): `unicorn` と `jsdoc` の競合を避けつつ行頭 `*` なしで統一する設定と注意点
 

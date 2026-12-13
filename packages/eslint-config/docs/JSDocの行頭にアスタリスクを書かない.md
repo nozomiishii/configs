@@ -10,7 +10,7 @@ aliases:
 
 # JSDoc の行頭にアスタリスクを書かない
 
-`@nozomiishii/eslint-config` では、`eslint-plugin-unicorn` の recommended に含まれる `unicorn/no-asterisk-prefix-in-documentation-comments` に合わせて、JSDoc の各行頭に `*` を書かないスタイルを採用しています。
+`@nozomiishii/eslint-config` では、`eslint-plugin-unicorn` の recommended に含まれる [`unicorn/no-asterisk-prefix-in-documentation-comments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-asterisk-prefix-in-documentation-comments.md) に合わせて、JSDoc の各行頭に `*` を書かないスタイルを採用しています。
 
 ## 方針
 
