@@ -18,10 +18,22 @@ pnpm add -D remark-cli @nozomiishii/remark-config
 export { default } from "@nozomiishii/remark-config";
 ```
 
-整形を行わずに検査のみ実行する:
+`package.json` の `scripts` に追加する（プリセット内のルールは error 設定のため `--frail` は不要。単一ファイル指定時に Markdown 本文が標準出力へ流れないよう `--no-stdout` を付ける）:
+
+```json
+{
+  "scripts": {
+    "remark": "remark --no-stdout",
+    "lint:md": "pnpm remark ."
+  }
+}
+```
+
+検査を実行する:
 
 ```bash
-pnpm remark . --frail --no-stdout
+pnpm lint:md
+pnpm remark README.md
 ```
 
 ## カスタマイズ

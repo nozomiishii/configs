@@ -25,6 +25,7 @@ describe("preset 構成", () => {
     const file = await remark().use(preset).process(markdown);
 
     expect(file.messages).toHaveLength(1);
+    expect(file.messages[0]?.fatal).toBe(true);
     expect(file.messages[0]?.ruleId).toBe("no-ordered-list");
     expect(file.messages[0]?.line).toBe(15);
   });

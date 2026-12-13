@@ -18,10 +18,22 @@ Create `.remarkrc.js` (requires `"type": "module"` in `package.json`; `remark-cl
 export { default } from "@nozomiishii/remark-config";
 ```
 
-Run lint-only checks without formatting:
+Add scripts to `package.json` (rules in the preset are set to error so `--frail` is not needed; `--no-stdout` prevents printing the full Markdown document when checking a single file):
+
+```json
+{
+  "scripts": {
+    "remark": "remark --no-stdout",
+    "lint:md": "pnpm remark ."
+  }
+}
+```
+
+Run checks:
 
 ```bash
-pnpm remark . --frail --no-stdout
+pnpm lint:md
+pnpm remark README.md
 ```
 
 ## Customize
