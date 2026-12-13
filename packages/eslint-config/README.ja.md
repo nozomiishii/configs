@@ -42,9 +42,9 @@ export default defineConfig([...node()]);
 
 `base()` は共有の土台として export している（prettier は含めず、各 preset が付ける）。
 
-preset ごとの設計判断は docs にまとめている:
+## ドキュメント
 
-- [tanstackStart()](./docs/tanstack-start.md)
+ルール設計やトラブルシューティングは [docs/README.md](./docs/README.md) にまとめている。
 
 ## ルール一覧
 

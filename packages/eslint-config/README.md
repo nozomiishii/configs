@@ -47,9 +47,9 @@ export default defineConfig([...node()]);
 `base()` is exported as the shared foundation (without Prettier; each preset
 adds it).
 
-The design decisions behind each preset live in docs:
+## Docs
 
-- [tanstackStart()](./docs/tanstack-start.md)
+Design notes and troubleshooting are collected in [docs/README.md](./docs/README.md) (Japanese).
 
 ## Rule list
 

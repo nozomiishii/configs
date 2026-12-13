@@ -1,5 +1,9 @@
 # Guidelines
 
+## ドキュメントの入口
+
+ルール設計やトラブルシューティングの全体マップは [docs/README.md](docs/README.md) にある。
+
 ## rule の説明コメント
 
 - 各 rule には概要を掴める短い 1 文だけ書く。
