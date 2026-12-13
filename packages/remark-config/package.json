@@ -20,11 +20,7 @@
     "url": "https://github.com/nozomiishii/configs.git",
     "directory": "packages/remark-config"
   },
-  "bin": {
-    "nozo-remark": "./bin/nozo-remark.js"
-  },
   "files": [
-    "bin",
     "dist",
     "README.md"
   ],
@@ -47,30 +43,31 @@
     "format": "pnpm oxfmt . --check",
     "lint": "eslint --max-warnings=0 .",
     "prepublishOnly": "pnpm run build",
-    "pretest": "pnpm run build",
     "test": "vitest run",
     "tsc": "tsc"
   },
   "dependencies": {
     "@types/mdast": "4.0.4",
-    "remark": "15.0.1",
     "remark-frontmatter": "5.0.0",
     "remark-gfm": "4.0.1",
     "remark-lint": "10.0.1",
     "unified": "11.0.5",
-    "unified-engine": "12.0.1",
     "unified-lint-rule": "3.0.1",
-    "unist-util-visit": "5.2.0",
-    "vfile": "6.0.3"
+    "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
     "@nozomiishii/eslint-config": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
     "@types/node": "26.6.12",
     "eslint": "10.16.0",
+    "remark": "15.0.1",
+    "remark-cli": "12.0.1",
     "tsdown": "0.23.10",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "remark-cli": "12.0.1"
   },
   "devEngines": {
     "packageManager": {

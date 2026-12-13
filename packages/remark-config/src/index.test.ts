@@ -30,7 +30,9 @@ describe("preset 構成", () => {
   });
 
   test("preset を拡張して noOrderedList を無効化できる", async () => {
-    const file = await remark().use(preset).use(noOrderedList, false).process("1. 上書きで許可\n");
+    const file = await remark()
+      .use({ plugins: [preset, [noOrderedList, false]] })
+      .process("1. 上書きで許可\n");
 
     expect(file.messages).toStrictEqual([]);
   });
