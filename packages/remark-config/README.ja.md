@@ -4,6 +4,16 @@
 
 共通の [remark](https://remark.js.org) lint プリセット。
 
+<!-- Main Image -->
+<br>
+<div align="center">
+  <img src="https://media.giphy.com/media/SJJIVTh7YV9MtuRFTL/giphy.gif" alt="Coding" width="480" />
+</div>
+<div align="right">
+  <small>via Jimmy Arca on GIPHY</small>
+</div>
+<br>
+
 ## インストール
 
 ```bash
