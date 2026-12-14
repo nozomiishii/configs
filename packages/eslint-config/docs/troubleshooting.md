@@ -1,33 +1,46 @@
+---
+tags:
+  - eslint
+  - troubleshooting
+aliases:
+  - トラブルシューティング
+  - lintエラー対応
+---
+
 # トラブルシューティング
 
-lint エラーで詰まった時の進め方と、よくある対応パターンをまとめる。
+`@nozomiishii/eslint-config` で lint エラーが出たときの対応手順と、相談なしで適用できる対応パターンをまとめています。
 
-## 原則
+## 対応手順
 
-- off にするのは最終手段かつ必ずプロジェクトリーダーが決める。
-- 実装者が行うのはコードの修正まで。rule の設定変更の判断はリーダーが行う。
+上から順に試します。
 
-## エラーの解決手順
+- auto fix で直します。
+- 対象ルールの公式ドキュメントにある修正パターンどおりに直します。
+- [ルール別の対応パターン](#ルール別の対応パターン)に当てはまる場合は、それに合わせます。
+- どれでも直せない、または直すと読みにくくなるときは、修正案とルールの公式ドキュメント URL を添えてユーザーへ相談します。
 
-- auto fix で直る違反は auto fix で直す。
-- 対象 rule の公式ドキュメントにある修正パターンどおりに直す。
-- [よくある対応パターン](#よくある対応パターン)に該当すれば、それに合わせる。
-- どれでも直せない、または直すと読みにくくなるときは、直したコード案と対象 rule の公式ドキュメント URL を添えて、プロジェクトリーダーの判断を仰ぐ。方針が出るまでその rule の修正には手をつけない。
-- 相談で決めた方針を、次の優先順で対応する。
-  - shared config `@nozomiishii/eslint-config` を直す。全 consumer に効く根本対応。<https://github.com/nozomiishii/configs/issues/new> に issue を出す。
-  - プロジェクトの `project/overrides` で、プロジェクト全体の統一ルールとして options を調整する。
-  - `files` で対象を絞り、特定のファイルだけ options を緩める、もしくは off にする。
+## ユーザーが判断すること
 
-## よくある対応パターン
+[ルール別の対応パターン](#ルール別の対応パターン)を除き、ルールの設定変更や無効化はユーザーが判断します。相談前にルール設定を変えず、対応方針は上から優先して選びます。
 
-リーダーが事前に承認済みの対応。個別相談は不要。
+- `@nozomiishii/eslint-config` 本体を直します（全利用側へ効く根本対応として [configs の issue](https://github.com/nozomiishii/configs/issues/new) を立てます）。
+- `project/overrides` でプロジェクト全体の options を調整します。
+- `files` で対象を絞って options を緩めるか off にします（off は最終手段とします）。
+
+## ルール別の対応パターン
+
+以下は事前に承認済みのため、ユーザーへ相談せずに適用できます。
 
 ### n/no-process-env
 
-`process.env` の直接参照を禁止する。子プロセスへ渡すなど一部の変数だけ通したい時は、off ではなく `allowedVariables` で必要な変数だけ許可する。
+既定で `**/env.ts` と `**/env.*.ts` を除外しています（[公式ドキュメント](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-process-env.md)）。
+
+子プロセスへ渡すなど一部の変数だけ許可したいときは、off にせず `allowedVariables` で指定します。既定の除外を打ち消さないよう `ignores` も併記します。
 
 ```ts
 {
+  ignores: ["**/env.ts", "**/env.*.ts"],
   name: "project/overrides",
   rules: {
     "n/no-process-env": ["error", { allowedVariables: ["HOME", "PATH"] }],
@@ -35,31 +48,21 @@ lint エラーで詰まった時の進め方と、よくある対応パターン
 }
 ```
 
-@see <https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-process-env.md>
+### process.exit() の禁止
 
-### n/no-process-exit, unicorn/no-process-exit
-
-`process.exit()` はその場でプロセスを殺す。未完了の I/O が切り捨てられ、ライブラリとして呼ばれた場合は呼び出し元もろとも落とす。
-
-`process.exitCode` に変える。全処理の完了を待ってから終了するので安全。
+`process.exit()` は未完了の I/O を切り捨てるため、代わりに `process.exitCode` を設定します（[n/no-process-exit](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-process-exit.md)、[unicorn/no-process-exit](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-process-exit.md)）。
 
 ```ts
 // NG
-process.stdout.write("結果を表示\n");
-process.exit(0);
-// ↑ stdout がフラッシュされる前にプロセスが死ぬことがある
+process.exit(1);
 
 // OK
 process.exitCode = 1;
 ```
 
-@see <https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-process-exit.md>
-
 ### n/no-unsupported-features/node-builtins
 
-package.json に Node.js のバージョン指定が無いと対象の Node.js が `>=16.0.0` 扱いになり、`Request` / `Response` など後から安定した builtin がエラーになる。
-
-実行している Node.js を `devEngines.runtime` に書く。app では `engines` を使わない。
+Node.js のバージョン指定がないと `>=16.0.0` 扱いになり、新しい組み込み API でエラーが出ます（[公式ドキュメント](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md)）。アプリでは `package.json` の `engines` ではなく `devEngines.runtime` に実行バージョンを書きます。
 
 ```json
 {
@@ -72,20 +75,6 @@ package.json に Node.js のバージョン指定が無いと対象の Node.js �
 }
 ```
 
-@see <https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-unsupported-features/node-builtins.md>
-
 ### no-console
 
-`console.log` はデバッグの残骸か意図的な出力か、コードを読むだけでは判断できない。意図的な出力には `process.stdout.write` / `process.stderr.write` やログライブラリを使う。こうすると `console.log` が残っていれば消し忘れだと即座に分かる。
-
-```ts
-// NG
-console.log("結果を表示");
-console.error("エラーが発生しました");
-
-// OK
-process.stdout.write("結果を表示\n");
-process.stderr.write("エラーが発生しました\n");
-```
-
-@see <https://eslint.org/docs/latest/rules/no-console>
+`console.warn` と `console.error` は許可しています（[公式ドキュメント](https://eslint.org/docs/latest/rules/no-console)）。標準出力へ意図的に出したいときは、`console.log` の代わりに `process.stdout.write` やログライブラリを使います。
