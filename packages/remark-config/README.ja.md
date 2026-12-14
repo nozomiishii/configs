@@ -38,7 +38,10 @@ pnpm remark README.md
 
 ## カスタマイズ
 
+ルートまたは対象サブフォルダに `.remarkrc.js` を置くと、配下の Markdown に適用するルールを上書きできる（サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットも一緒に読み込む）:
+
 ```js
+// 例: docs/legal/.remarkrc.js
 import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";
 
 export default {
@@ -46,7 +49,7 @@ export default {
 };
 ```
 
-局所的に許可したい箇所は、`remark-lint` 標準のコメントでルールごとに無効化できる:
+ファイル内の特定箇所だけ許可したい場合は、`remark-lint` 標準のコメントでルールごとに無効化できる:
 
 ```markdown
 <!--lint disable no-ordered-list-->
@@ -56,6 +59,10 @@ export default {
 
 <!--lint enable no-ordered-list-->
 ```
+
+## ドキュメント
+
+remark を採用した設計判断は [Markdown の lint は remark で行う](https://github.com/nozomiishii/configs/blob/main/packages/remark-config/docs/Markdown%E3%81%AElint%E3%81%AFremark%E3%81%A7%E8%A1%8C%E3%81%86.md) にまとめている。
 
 ## ルール
 
@@ -67,11 +74,11 @@ export default {
 
 ### `no-strong`
 
-太字（`**...**`）による装飾を禁止する。強調や構造は見出し・箇条書き・表で表す。
+太字（`**...**`、`__...__`）による装飾を禁止する。強調や構造は見出し・箇条書き・表で表す。
 
 ### `no-em-dash`
 
-em dash（`—`）による装飾を禁止する。
+em dash（`—`）の使用を禁止する。強調や区切りは見出し・箇条書き・表や句読点で表す。
 
 ### `no-raw-encoded-url`
 

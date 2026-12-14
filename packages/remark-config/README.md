@@ -38,7 +38,10 @@ pnpm remark README.md
 
 ## Customize
 
+Place a `.remarkrc.js` in the project root or in a subfolder to override rules for files under that directory (a subfolder `.remarkrc.js` replaces rather than merges parent configs, so include the base preset as well):
+
 ```js
+// Example: docs/legal/.remarkrc.js
 import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";
 
 export default {
@@ -46,7 +49,7 @@ export default {
 };
 ```
 
-Where an exception is needed locally, disable individual rules with standard `remark-lint` comments:
+Where an exception is needed for a specific block, disable individual rules with standard `remark-lint` comments:
 
 ```markdown
 <!--lint disable no-ordered-list-->
@@ -56,6 +59,10 @@ Where an exception is needed locally, disable individual rules with standard `re
 
 <!--lint enable no-ordered-list-->
 ```
+
+## Docs
+
+The design decision behind choosing remark is documented in [Markdown の lint は remark で行う](https://github.com/nozomiishii/configs/blob/main/packages/remark-config/docs/Markdown%E3%81%AElint%E3%81%AFremark%E3%81%A7%E8%A1%8C%E3%81%86.md) (Japanese).
 
 ## Rules
 
@@ -67,11 +74,11 @@ Disallows ordered lists (`1.`, `2.`, `1)`). Use unordered lists (`-`) instead.
 
 ### `no-strong`
 
-Disallows bold (`**...**`) emphasis. Express structure with headings, lists, or tables.
+Disallows bold (`**...**`, `__...__`) emphasis. Express structure with headings, lists, or tables.
 
 ### `no-em-dash`
 
-Disallows em dashes (`—`).
+Disallows em dashes (`—`). Express emphasis or separation with headings, lists, tables, or punctuation instead.
 
 ### `no-raw-encoded-url`
 
