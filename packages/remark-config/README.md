@@ -50,6 +50,17 @@ pnpm remark README.md
 
 Place a `.remarkrc.js` in the project root or in a subfolder to override rules for files under that directory (a subfolder `.remarkrc.js` replaces rather than merges parent configs, so include the base preset as well):
 
+```text
+repo/
+├── .remarkrc.js              <- default for the repo
+├── README.md                 <- uses root .remarkrc.js
+└── docs/
+    ├── guide.md              <- uses root .remarkrc.js
+    └── legal/
+        ├── .remarkrc.js      <- only this config applies under docs/legal/
+        └── terms.md          <- no-ordered-list is disabled here
+```
+
 ```js
 // Example: docs/legal/.remarkrc.js
 import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";

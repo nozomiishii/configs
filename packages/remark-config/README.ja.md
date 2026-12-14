@@ -50,6 +50,17 @@ pnpm remark README.md
 
 ルートまたは対象サブフォルダに `.remarkrc.js` を置くと、配下の Markdown に適用するルールを上書きできる（サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットも一緒に読み込む）:
 
+```text
+repo/
+├── .remarkrc.js              ← repo 全体のデフォルト
+├── README.md                 ← ルートの .remarkrc.js が効く
+└── docs/
+    ├── guide.md              ← ルートの .remarkrc.js が効く
+    └── legal/
+        ├── .remarkrc.js      ← docs/legal/ 配下はこっちだけ効く
+        └── terms.md          ← no-ordered-list が off になる
+```
+
 ```js
 // 例: docs/legal/.remarkrc.js
 import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";

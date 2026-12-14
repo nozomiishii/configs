@@ -1,4 +1,4 @@
-import type { PluggableList, Preset } from "unified";
+import type { Preset } from "unified";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import remarkLint from "remark-lint";
@@ -7,17 +7,23 @@ import { noOrderedList } from "./rules/no-ordered-list";
 import { noRawEncodedUrl } from "./rules/no-raw-encoded-url";
 import { noStrong } from "./rules/no-strong";
 
-// remark-lint には `--fix` が無くチェック専用のため、ルールはすべて error（fatal）にして
-// CLI 側で `--frail` を付けずに終了コード 1 で落ちるようにする。
-const customRules = [noEmDash, noOrderedList, noRawEncodedUrl, noStrong] as const;
-
-const customRulePlugins: PluggableList = customRules.map((rule) => [rule, ["error"]]);
-
 /**
 Shared remark preset for Markdown linting.
+
+remark-lint には `--fix` が無くチェック専用のため、ルールはすべて error（fatal）にして
+CLI 側で `--frail` を付けずに終了コード 1 で落ちるようにする。
+unified-lint-rule は `"error"` 単体ではなく配列 `["error"]` で渡す必要がある。
 */
 const preset: Preset = {
-  plugins: [remarkFrontmatter, remarkGfm, remarkLint, ...customRulePlugins],
+  plugins: [
+    remarkFrontmatter,
+    remarkGfm,
+    remarkLint,
+    [noEmDash, ["error"]],
+    [noOrderedList, ["error"]],
+    [noRawEncodedUrl, ["error"]],
+    [noStrong, ["error"]],
+  ],
 };
 
 export default preset;
