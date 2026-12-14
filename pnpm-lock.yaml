@@ -374,8 +374,8 @@ importers:
         specifier: 3.3.3
         version: 3.3.3(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))
       eslint-plugin-storybook:
-        specifier: 11.0.4
-        version: 11.0.4(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
+        specifier: 11.0.5
+        version: 11.0.5(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       eslint-plugin-unicorn:
         specifier: 78.0.0
         version: 78.0.0(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
@@ -3073,8 +3073,8 @@ packages:
     peerDependencies:
       eslint: '>=9.38.0'
 
-  eslint-plugin-storybook@11.0.4:
-    resolution: {integrity: sha512-QN7oQIKPfvo8xO0SD00NdTrXFy1Bmi0WTpMgBmSkncfr8uLIJ4q+Ku1//m51pkRyBqR11SGefBWvAu3fMUNNCA==}
+  eslint-plugin-storybook@11.0.5:
+    resolution: {integrity: sha512-dm9O1+HyhO1x4dIjOs0xQq4WLXxUWam2SwISC/T6WlwldXJ6LrYj76XEfxraCS8nmgZA1f6C1tETOaG59I2UMA==}
     peerDependencies:
       eslint: '>=8'
 
@@ -6390,7 +6390,7 @@ snapshots:
 
   '@types/hast@3.0.5':
     dependencies:
-      '@types/unist': 2.0.11
+      '@types/unist': 3.0.3
 
   '@types/is-empty@1.2.3': {}
 
@@ -6400,7 +6400,7 @@ snapshots:
 
   '@types/mdast@4.0.4':
     dependencies:
-      '@types/unist': 2.0.11
+      '@types/unist': 3.0.3
 
   '@types/ms@2.1.0': {}
 
@@ -7337,7 +7337,7 @@ snapshots:
       regexp-ast-analysis: 0.7.1
       scslre: 0.3.0
 
-  eslint-plugin-storybook@11.0.4(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3):
+  eslint-plugin-storybook@11.0.5(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3):
     dependencies:
       '@typescript-eslint/types': 8.75.0
       '@typescript-eslint/utils': 8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
