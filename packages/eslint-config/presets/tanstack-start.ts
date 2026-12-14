@@ -15,6 +15,7 @@ import {
   tanstackQuery,
   tanstackRouter,
 } from "../rules";
+import { GLOB_SRC, GLOB_SRC_EXT, GLOB_TS, GLOB_TSX } from "../utils/globs";
 import { name } from "../utils/name";
 import { base } from "./base";
 
@@ -48,9 +49,12 @@ const sortObjectsFallback = Array.isArray(sortObjectsRule) ? sortObjectsRule.sli
 /**
 TanStack Start / web アプリ向け。base + Node.js 層 + ブラウザ層 + web rules。
 
-node() からは作らず base を元に組む。SPA mode でも server function と
-server route は使え、shell は SSR ビルドで prerender されるため
-Node.js 層(eslint-plugin-n)も含める。prettier は末尾で一度だけ付ける。
+- node() からは作らず base を元に組み、prettier は末尾で一度だけ付ける。SPA mode でも server function と server route が使え、shell は SSR ビルドで prerender されるため Node.js 層 (eslint-plugin-n) も含める。
+- `@tanstack/eslint-plugin-start` は peerDependencies が ESLint 8/9 止まりで ESLint 10 に入らず、含まれるルールも RSC の `'use client'` 境界向けのため未採用。
+- routesDirectory や generatedRouteTree を既定値から変更している場合は、対応する files / ignores を利用側で追加する。
+
+@see https://tanstack.com/start/latest/docs/framework/react/guide/spa-mode
+@see https://github.com/nozomiishii/configs/issues/2646
 */
 export function tanstackStart(options: Options = {}) {
   return defineConfig([
@@ -59,7 +63,9 @@ export function tanstackStart(options: Options = {}) {
     {
       /**
       generatedRouteTree の既定値。生成物なので lint 対象から外す。
-      ファイル自身が付けている eslint-disable は base の noInlineConfig で効かない。
+      ファイル自身が付けている eslint-disable は base の noInlineConfig で効かず、
+      start-basic テンプレートはコミットしているため .gitignore だけでは除外できない。
+      変更した場合は利用側で同じ設定を足す。
 
       @see https://tanstack.com/router/latest/docs/api/file-based-routing
       */
@@ -68,6 +74,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.node,
       },
@@ -77,6 +84,7 @@ export function tanstackStart(options: Options = {}) {
     n(),
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.browser,
       },
@@ -98,7 +106,7 @@ export function tanstackStart(options: Options = {}) {
     // ここから下は TanStack の書き方に合わせた他 plugin の調整。
     // 上書き対象より後に置く必要がある。
     {
-      files: ["**/*.{ts,cts,mts,tsx}"],
+      files: [GLOB_TS, GLOB_TSX],
       name: name("tanstack-start/only-throw-error"),
       rules: {
         /**
@@ -124,6 +132,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
+      files: [GLOB_SRC],
       name: name("tanstack-start/sort-objects"),
       rules: {
         /**
@@ -150,6 +159,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
+      files: [GLOB_SRC],
       // env.client.ts のように分割した場合も例外にする
       ignores: ["**/env.ts", "**/env.*.ts"],
       name: name("tanstack-start/import-meta-env"),
@@ -172,7 +182,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
-      files: ["**/src/routes/**"],
+      files: [`**/src/routes/**/*.${GLOB_SRC_EXT}`],
       name: name("tanstack-start/filename-case"),
       rules: {
         /**
@@ -187,16 +197,17 @@ export function tanstackStart(options: Options = {}) {
 
     {
       /**
-      routesDirectoryの既定値。変更した場合はconsumer側で同じ設定を足す。
+      routesDirectoryの既定値。変更した場合は利用側で同じ設定を足す。
 
       @see https://tanstack.com/router/latest/docs/api/file-based-routing
       */
-      files: ["**/src/routes/**"],
+      files: [`**/src/routes/**/*.${GLOB_SRC_EXT}`],
       name: name("tanstack-start/react-refresh"),
       rules: {
         /**
         routeファイルは`export const Route`が必須でcomponentだけをexportする形にできない。
         router-generatorが生成するrouteファイルもcomponentをexportしないため常に落ちる。
+        allowExportNames: ["Route"] でも判定分岐自体は変わらず解消しない。
 
         @see https://github.com/ArnaudBarre/eslint-plugin-react-refresh
         */
@@ -206,7 +217,7 @@ export function tanstackStart(options: Options = {}) {
 
     {
       /**
-      routesDirectoryの既定値。変更した場合はconsumer側で同じ設定を足す。
+      routesDirectoryの既定値。変更した場合は利用側で同じ設定を足す。
 
       @see https://tanstack.com/router/latest/docs/api/file-based-routing
       */
@@ -219,6 +230,7 @@ export function tanstackStart(options: Options = {}) {
 
         @see https://storybook.js.org/docs/get-started/frameworks/tanstack-react
         @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/csf-component.md
+        @see https://github.com/nozomiishii/configs/issues/2913
         */
         "storybook/csf-component": "off",
       },

@@ -1,5 +1,6 @@
 import pluginImportX from "eslint-plugin-import-x";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -29,6 +30,7 @@ export function importX() {
   return defineConfig({
     // https://github.com/un-ts/eslint-plugin-import-x/blob/master/src/config/flat/typescript.ts
     ...pluginImportX.flatConfigs.typescript,
+    files: [GLOB_SRC],
     name: name("import-x"),
     rules: {
       ...pluginImportX.flatConfigs.typescript.rules,

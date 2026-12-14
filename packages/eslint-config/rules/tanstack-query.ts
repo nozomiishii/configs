@@ -1,5 +1,6 @@
 import tanstackQueryPlugin from "@tanstack/eslint-plugin-query";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -19,6 +20,7 @@ export function tanstackQuery() {
     // 要素が増えても落とさないよう配列のまま扱う。upstream の name は付け替える。
     tanstackQueryPlugin.configs["flat/recommended-strict"].map((config) => ({
       ...config,
+      files: [GLOB_SRC],
       name: name("tanstack-query"),
     })),
   );

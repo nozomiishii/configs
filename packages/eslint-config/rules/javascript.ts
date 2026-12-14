@@ -1,5 +1,6 @@
 import eslintConfigJavascript from "@eslint/js";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -10,7 +11,7 @@ import { name } from "../utils/name";
 export function javascript() {
   return defineConfig([
     {
-      files: ["**/*.{js,cjs,mjs,ts,cts,mts,jsx,tsx}"],
+      files: [GLOB_SRC],
       name: name("javascript"),
       plugins: {
         js: eslintConfigJavascript,

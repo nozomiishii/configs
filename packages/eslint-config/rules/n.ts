@@ -1,5 +1,6 @@
 import eslintPluginN from "eslint-plugin-n";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 const config = eslintPluginN.configs["flat/recommended-module"];
@@ -13,6 +14,7 @@ export function n() {
   return defineConfig([
     {
       ...config,
+      files: [GLOB_SRC],
       name: name("n"),
       rules: {
         ...config.rules,
@@ -42,6 +44,7 @@ export function n() {
     },
 
     {
+      files: [GLOB_SRC],
       // env.server.ts のように分割した場合も例外にする
       ignores: ["**/env.ts", "**/env.*.ts"],
       name: name("n/no-process-env"),
