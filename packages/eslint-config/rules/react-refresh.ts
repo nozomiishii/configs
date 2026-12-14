@@ -1,5 +1,6 @@
 import eslintPluginReactRefresh from "eslint-plugin-react-refresh";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -20,6 +21,7 @@ export function reactRefresh(target: ReactRefreshTarget = "recommended") {
   return defineConfig([
     {
       ...eslintPluginReactRefresh.configs[target],
+      files: [GLOB_SRC],
       name: name("react-refresh"),
     },
   ]);

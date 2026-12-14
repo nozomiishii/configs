@@ -1,5 +1,6 @@
 import eslintPluginEslintComments from "@eslint-community/eslint-plugin-eslint-comments/configs";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 const configs = eslintPluginEslintComments.recommended;
@@ -12,6 +13,7 @@ export function eslintComments() {
   return defineConfig([
     {
       ...configs,
+      files: [GLOB_SRC],
       name: name("eslint-comments"),
       rules: {
         ...configs.rules,

@@ -1,5 +1,6 @@
 import tanstackRouterPlugin from "@tanstack/eslint-plugin-router";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -17,6 +18,7 @@ export function tanstackRouter() {
     // 要素が増えても落とさないよう配列のまま扱う。upstream は name を持たない。
     tanstackRouterPlugin.configs["flat/recommended"].map((config) => ({
       ...config,
+      files: [GLOB_SRC],
       name: name("tanstack-router"),
     })),
   );

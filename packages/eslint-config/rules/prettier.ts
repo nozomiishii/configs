@@ -1,5 +1,6 @@
 import eslintConfigPrettier from "eslint-config-prettier/flat";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -11,10 +12,12 @@ export function prettier() {
   return defineConfig([
     {
       ...eslintConfigPrettier,
+      files: [GLOB_SRC],
       name: name("prettier"),
     },
 
     {
+      files: [GLOB_SRC],
       name: name("prettier/overrides"),
       rules: {
         /**

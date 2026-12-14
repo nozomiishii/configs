@@ -13,6 +13,7 @@ import {
   reactRefresh,
   storybook,
 } from "../rules";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 import { base } from "./base";
 
@@ -27,6 +28,7 @@ export function nextjs(options: Options = {}) {
     ...base(options),
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.node,
       },
@@ -36,6 +38,7 @@ export function nextjs(options: Options = {}) {
     n(),
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.browser,
       },
@@ -72,6 +75,7 @@ export function nextjs(options: Options = {}) {
 
       @see https://next-intl-docs.vercel.app/docs/workflows/linting#consistent-usage-of-navigation-apis
       */
+      files: [GLOB_SRC],
       name: name("next-intl"),
       rules: {
         "no-restricted-imports": [

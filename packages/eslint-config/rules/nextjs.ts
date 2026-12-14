@@ -1,5 +1,6 @@
 import eslintPluginNext from "@next/eslint-plugin-next";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -16,6 +17,7 @@ export function _nextjs() {
   return defineConfig([
     {
       ...eslintPluginNext.configs.recommended,
+      files: [GLOB_SRC],
       name: name("nextjs"),
     },
   ]);

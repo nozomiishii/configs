@@ -1,5 +1,6 @@
 import eslintPluginReact from "@eslint-react/eslint-plugin";
 import { defineConfig } from "eslint/config";
+import { GLOB_JS, GLOB_JSX, GLOB_TS, GLOB_TSX } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -12,7 +13,7 @@ export function react() {
     {
       // https://github.com/Rel1cx/eslint-react/blob/main/packages/plugins/eslint-plugin/src/configs/recommended-type-checked.ts
       ...eslintPluginReact.configs["recommended-type-checked"],
-      files: ["**/*.{ts,cts,mts,tsx}"],
+      files: [GLOB_TS, GLOB_TSX],
       name: name("react/recommended-type-checked"),
     },
 
@@ -25,7 +26,7 @@ export function react() {
     */
     {
       ...eslintPluginReact.configs.recommended,
-      files: ["**/*.{js,cjs,mjs,jsx}"],
+      files: [GLOB_JS, GLOB_JSX],
       name: name("react/recommended-js"),
     },
   ]);

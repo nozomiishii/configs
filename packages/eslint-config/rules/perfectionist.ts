@@ -1,5 +1,6 @@
 import eslintPluginPerfectionist from "eslint-plugin-perfectionist";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -10,6 +11,7 @@ import { name } from "../utils/name";
 export function perfectionist() {
   return defineConfig([
     {
+      files: [GLOB_SRC],
       name: name("perfectionist"),
       plugins: {
         perfectionist: eslintPluginPerfectionist,

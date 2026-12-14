@@ -1,6 +1,7 @@
 import eslintPluginUnicorn from "eslint-plugin-unicorn";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -11,6 +12,7 @@ import { name } from "../utils/name";
 export function unicorn() {
   return defineConfig([
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.builtin,
       },

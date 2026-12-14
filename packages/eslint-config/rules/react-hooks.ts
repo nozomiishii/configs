@@ -1,5 +1,6 @@
 import eslintPluginReactHooks from "eslint-plugin-react-hooks";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -11,6 +12,7 @@ export function reactHooks() {
   return defineConfig([
     {
       ...eslintPluginReactHooks.configs.flat.recommended,
+      files: [GLOB_SRC],
       name: name("react-hooks"),
     },
   ]);

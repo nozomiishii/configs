@@ -1,6 +1,7 @@
 import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
 import { defineConfig } from "eslint/config";
 import type { BetterTailwindcssOptions } from "../types";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -11,6 +12,7 @@ import { name } from "../utils/name";
 export function betterTailwindcss(options?: BetterTailwindcssOptions) {
   return defineConfig([
     {
+      files: [GLOB_SRC],
       name: name("tailwindcss"),
       plugins: {
         "better-tailwindcss": eslintPluginBetterTailwindcss,

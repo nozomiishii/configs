@@ -1,6 +1,7 @@
 import type { ESLint } from "eslint";
 import eslintPluginStorybook from "eslint-plugin-storybook";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC_EXT } from "../utils/globs";
 import { name } from "../utils/name";
 
 const [, storiesConfig, addonsConfig] = eslintPluginStorybook.configs["flat/recommended"];
@@ -58,7 +59,7 @@ export function storybook() {
       @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-top-level-side-effects.md
       @see https://github.com/sindresorhus/eslint-plugin-unicorn/pull/3915
       */
-      files: ["**/.storybook/**"],
+      files: [`**/.storybook/**/*.${GLOB_SRC_EXT}`],
       name: name("storybook/config-files"),
       rules: {
         "unicorn/no-top-level-side-effects": "off",

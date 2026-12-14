@@ -1,5 +1,6 @@
 import eslintPluginPlaywright from "eslint-plugin-playwright";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC_EXT } from "../utils/globs";
 import { name } from "../utils/name";
 
 const config = eslintPluginPlaywright.configs["flat/recommended"];
@@ -13,7 +14,7 @@ export function playwright() {
   return defineConfig([
     {
       ...config,
-      files: ["**/e2e/**"],
+      files: [`**/e2e/**/*.${GLOB_SRC_EXT}`],
       name: name("playwright"),
       rules: {
         ...config.rules,
