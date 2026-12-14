@@ -8,7 +8,13 @@ import { init as initPrettier } from "@nozomiishii/prettier-config/init";
 import { defineCommand } from "citty";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { type AgentName, detect, type DetectOptions, getUserAgent } from "package-manager-detector";
+import {
+  type Agent,
+  detect,
+  type DetectOptions,
+  getUserAgent,
+  resolveCommand,
+} from "package-manager-detector";
 
 const exec = promisify(execFile);
 
@@ -111,11 +117,11 @@ export async function resolvePackageManager(
   cwd: string,
   // 探索の終端。省略時はファイルシステムのルートまで遡る。
   stopDir?: DetectOptions["stopDir"],
-): Promise<{ agent: AgentName; source: "project" | "runner" }> {
+): Promise<{ agent: Agent; source: "project" | "runner" }> {
   const detected = await detect(stopDir === undefined ? { cwd } : { cwd, stopDir });
 
   if (detected !== null) {
-    return { agent: detected.name, source: "project" };
+    return { agent: detected.agent, source: "project" };
   }
 
   // lockfile も packageManager フィールドも無い → nozo を起動したランナーを使う
@@ -205,7 +211,13 @@ const initCommand = defineCommand({
     installSpinner.start(`Installing devDependencies with ${agent}`);
 
     try {
-      await exec(agent, ["install"], { cwd });
+      const resolved = resolveCommand(agent, "install", []);
+
+      if (resolved === null) {
+        throw new Error(`Unsupported package manager: ${agent}`);
+      }
+
+      await exec(resolved.command, resolved.args, { cwd });
       installSpinner.stop("Installed");
     } catch (error) {
       installSpinner.stop("Install failed");
