@@ -29,7 +29,7 @@ Add scripts to `package.json` (rules in the preset are set to error so `--frail`
 }
 ```
 
-Run checks:
+Run checks (add `.remarkignore` if you want to exclude generated directories such as `dist/`):
 
 ```bash
 pnpm lint:md
@@ -46,13 +46,7 @@ export default {
 };
 ```
 
-## Rules
-
-### `no-ordered-list`
-
-Disallows ordered lists (`1.`, `2.`, `1)`). Use unordered lists (`-`) instead so inserting items does not require renumbering.
-
-Code blocks and inline code are parsed via mdast and are not flagged. Where numbering is required (such as legal clauses), allow it locally with a standard `remark-lint` comment:
+Where an exception is needed locally, disable individual rules with standard `remark-lint` comments:
 
 ```markdown
 <!--lint disable no-ordered-list-->
@@ -62,6 +56,34 @@ Code blocks and inline code are parsed via mdast and are not flagged. Where numb
 
 <!--lint enable no-ordered-list-->
 ```
+
+## Rules
+
+Code blocks and inline code are parsed via mdast and are not flagged.
+
+### `no-ordered-list`
+
+Disallows ordered lists (`1.`, `2.`, `1)`). Use unordered lists (`-`) instead.
+
+### `no-strong`
+
+Disallows bold (`**...**`) emphasis. Express structure with headings, lists, or tables.
+
+### `no-em-dash`
+
+Disallows em dashes (`—`).
+
+### `no-emoji`
+
+Disallows emoji characters.
+
+### `no-raw-encoded-url`
+
+Disallows raw percent-encoded URLs (`https://example.com/%E3%81%82` or `<https://example.com/%E3%81%82>`). Use labeled Markdown links (`[label](url)`) instead.
+
+### `no-frontmatter-updated`
+
+Disallows the `updated` field in YAML frontmatter. Rely on Git history instead.
 
 ## License
 

@@ -22,7 +22,8 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "README.ja.md"
   ],
   "type": "module",
   "main": "./dist/index.js",
@@ -42,6 +43,7 @@
     "dev": "tsdown --watch --sourcemap",
     "format": "pnpm oxfmt . --check",
     "lint": "eslint --max-warnings=0 .",
+    "lint:fix": "eslint --max-warnings=0 --fix .",
     "prepublishOnly": "pnpm run build",
     "test": "vitest run",
     "tsc": "tsc"

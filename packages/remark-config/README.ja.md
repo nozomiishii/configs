@@ -29,7 +29,7 @@ export { default } from "@nozomiishii/remark-config";
 }
 ```
 
-検査を実行する:
+検査を実行する（`dist/` などの生成物を除外したい場合は `.remarkignore` を置く）:
 
 ```bash
 pnpm lint:md
@@ -46,13 +46,7 @@ export default {
 };
 ```
 
-## ルール
-
-### `no-ordered-list`
-
-番号付きリスト（`1.`、`2.`、`1)`）を禁止し、箇条書き（`-`）での記述を促す。項目の差し込み時に番号を振り直す手間を防ぐためのルール。
-
-コードブロックやインラインコード内の番号は mdast で区別されるため誤検知しない。法務文書の条文など番号が必要な箇所は、`remark-lint` 標準のコメントで局所的に許可できる:
+局所的に許可したい箇所は、`remark-lint` 標準のコメントでルールごとに無効化できる:
 
 ```markdown
 <!--lint disable no-ordered-list-->
@@ -62,6 +56,34 @@ export default {
 
 <!--lint enable no-ordered-list-->
 ```
+
+## ルール
+
+コードブロックやインラインコード内の記述は mdast で区別されるため誤検知しない。
+
+### `no-ordered-list`
+
+番号付きリスト（`1.`、`2.`、`1)`）を禁止し、箇条書き（`-`）での記述を促す。
+
+### `no-strong`
+
+太字（`**...**`）による装飾を禁止する。強調や構造は見出し・箇条書き・表で表す。
+
+### `no-em-dash`
+
+em dash（`—`）による装飾を禁止する。
+
+### `no-emoji`
+
+絵文字による装飾を禁止する。
+
+### `no-raw-encoded-url`
+
+パーセントエンコードされた生 URL（`https://example.com/%E3%81%82` や `<https://example.com/%E3%81%82>`）を禁止し、内容が分かるラベル付きの Markdown リンク（`[ラベル](URL)`）を促す。
+
+### `no-frontmatter-updated`
+
+YAML frontmatter 内の `updated` フィールドを禁止する。更新履歴は Git に任せる。
 
 ## License
 
