@@ -15,7 +15,7 @@ function isRawEncodedLink(url: string, text: string): boolean {
   return normalizedText === normalizedUrl || `http://${normalizedText}` === normalizedUrl;
 }
 
-// パーセントエンコードされた生 URL を禁止し、ラベル付きリンクを促す。
+// `https://.../%E3%81%82` のようなエンコード済み URL の直貼りを禁止し、`[ラベル](URL)` 形式での記述を促す。
 export const noRawEncodedUrl = lintRule<Root>(
   {
     origin: "remark-lint:no-raw-encoded-url",
@@ -31,7 +31,7 @@ export const noRawEncodedUrl = lintRule<Root>(
         isRawEncodedLink(node.url, firstChild.value)
       ) {
         file.message(
-          "Unexpected raw percent-encoded URL; write a labeled link `[label](url)`",
+          "Avoid pasting encoded URLs as-is; write a labeled link `[label](url)`",
           node.position ? node : parent,
         );
       }

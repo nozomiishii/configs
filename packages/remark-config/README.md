@@ -73,17 +73,9 @@ Disallows bold (`**...**`) emphasis. Express structure with headings, lists, or 
 
 Disallows em dashes (`—`).
 
-### `no-emoji`
-
-Disallows emoji characters.
-
 ### `no-raw-encoded-url`
 
-Disallows raw percent-encoded URLs (`https://example.com/%E3%81%82` or `<https://example.com/%E3%81%82>`). Use labeled Markdown links (`[label](url)`) instead.
-
-### `no-frontmatter-updated`
-
-Disallows the `updated` field in YAML frontmatter. Rely on Git history instead.
+Disallows pasting encoded URLs (e.g., `https://.../%E3%81%82`) as-is; write them as `[label](url)` instead.
 
 ## License
 

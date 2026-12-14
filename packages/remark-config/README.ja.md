@@ -73,17 +73,9 @@ export default {
 
 em dash（`—`）による装飾を禁止する。
 
-### `no-emoji`
-
-絵文字による装飾を禁止する。
-
 ### `no-raw-encoded-url`
 
-パーセントエンコードされた生 URL（`https://example.com/%E3%81%82` や `<https://example.com/%E3%81%82>`）を禁止し、内容が分かるラベル付きの Markdown リンク（`[ラベル](URL)`）を促す。
-
-### `no-frontmatter-updated`
-
-YAML frontmatter 内の `updated` フィールドを禁止する。更新履歴は Git に任せる。
+`https://.../%E3%81%82` のようなエンコード済み URL の直貼りを禁止し、`[ラベル](URL)` 形式での記述を促す。
 
 ## License
 

@@ -9,16 +9,15 @@ async function lint(markdown: string) {
 }
 
 describe("preset 構成", () => {
-  test("文書規約の 6 ルールをすべて error として検知する", async () => {
+  test("文書規約の 4 ルールをすべて error として検知する", async () => {
     const markdown = [
       "---",
       "tags: [doc]",
-      '"updated": 2026-01-01',
       "---",
       "",
       "1. 番号付きリスト",
       "",
-      "**太字** と em dash — と絵文字 🚀 1️⃣ 🇯🇵",
+      "**太字** と em dash —",
       "",
       "https://example.com/%E3%81%82",
       "<https://example.com/%e3%81%84>",
@@ -29,8 +28,6 @@ describe("preset 構成", () => {
 
     expect(messages.map((message) => [message.ruleId, message.fatal])).toStrictEqual([
       ["no-em-dash", true],
-      ["no-emoji", true],
-      ["no-frontmatter-updated", true],
       ["no-ordered-list", true],
       ["no-raw-encoded-url", true],
       ["no-raw-encoded-url", true],
@@ -47,26 +44,24 @@ describe("preset 構成", () => {
     expect(messages[0]?.line).toBe(1);
   });
 
-  test("規約に沿った記述・プレーン記号・コード内の記述は検知しない", async () => {
+  test("規約に沿った記述やコード内の記述は検知しない", async () => {
     const markdown = [
       "---",
       "tags: [doc]",
       "aliases: []",
-      "# updated: 2026-01-01",
-      "updated_at: 2026-01-01",
       "---",
       "",
-      "- 箇条書き（Copyright © 2026 / Next.js™ / A ↔ B）",
+      "- 箇条書き",
       "- [ラベル付き](https://example.com/%E3%81%82)",
       "- https://example.com/plain",
       "- <https://example.com/plain>",
       "",
       "```md",
       "1. コードブロック内",
-      "**太字** — 🚀 https://example.com/%E3%81%82",
+      "**太字** — https://example.com/%E3%81%82",
       "```",
       "",
-      "インラインコード `**太字** — 🚀 https://example.com/%E3%81%82` も対象外",
+      "インラインコード `**太字** — https://example.com/%E3%81%82` も対象外",
     ].join("\n");
 
     const messages = await lint(markdown);
