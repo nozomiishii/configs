@@ -10,6 +10,8 @@ export { jsdoc } from "./jsdoc";
 
 export { jsxA11yX } from "./jsx-a11y-x";
 
+export { _markdown } from "./markdown";
+
 export { n } from "./n";
 
 export { _nextjs } from "./nextjs";

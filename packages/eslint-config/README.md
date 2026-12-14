@@ -34,7 +34,7 @@ Pick from these presets:
 
 ## Presets
 
-Every preset builds on a shared `base` (the framework- and runtime-agnostic
+Every JS/TS preset builds on a shared `base` (the framework- and runtime-agnostic
 language foundation) and appends Prettier last. The generated
 `eslint.config.ts` spreads the preset you picked:
 
@@ -46,6 +46,41 @@ export default defineConfig([...node()]);
 
 `base()` is exported as the shared foundation (without Prettier; each preset
 adds it).
+
+`markdown()` is exported as a standalone preset independent of `base()` (uses
+`@eslint/markdown` with `doc/*` documentation style rules). It works standalone
+or alongside `node()` and other presets, and per-file rule exceptions stay in
+one place via `files` in `eslint.config.ts` (when combining with a JS/TS preset,
+scope JS/TS overrides with `files: [GLOB_SRC]`):
+
+```ts
+import { defineConfig, GLOB_SRC, markdown, node } from "@nozomiishii/eslint-config";
+
+export default defineConfig([
+  ...node(),
+  ...markdown(),
+  {
+    files: [GLOB_SRC],
+    name: "project/overrides",
+    rules: {},
+  },
+  {
+    files: ["docs/legal/**/*.md"],
+    rules: {
+      "doc/no-ordered-list": "off",
+    },
+  },
+]);
+```
+
+Rules included in `markdown()`:
+
+- `doc/no-ordered-list`: disallows ordered lists (`1.`, `2.`); use unordered lists (`-`) instead
+- `doc/no-strong`: disallows bold (`**...**`) emphasis
+- `doc/no-em-dash`: disallows em dashes (`—`)
+- `doc/no-emoji`: disallows emoji characters
+- `doc/no-raw-encoded-url`: disallows raw percent-encoded URLs; use labeled links `[label](url)`
+- `doc/no-frontmatter-updated`: disallows the `updated` field in YAML frontmatter
 
 ## Docs
 

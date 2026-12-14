@@ -32,7 +32,7 @@ preset は次から選ぶ:
 
 ## preset
 
-どの preset も共有の `base`（フレームワーク・ランタイム非依存の言語土台）を元に組み、末尾でそれぞれ prettier を一度だけ付ける。生成された `eslint.config.ts` は選んだ preset を spread する:
+JS / TS 向けのどの preset も共有の `base`（フレームワーク・ランタイム非依存の言語土台）を元に組み、末尾でそれぞれ prettier を一度だけ付ける。生成された `eslint.config.ts` は選んだ preset を spread する:
 
 ```ts
 import { defineConfig, node } from "@nozomiishii/eslint-config";
@@ -41,6 +41,37 @@ export default defineConfig([...node()]);
 ```
 
 `base()` は共有の土台として export している（prettier は含めず、各 preset が付ける）。
+
+Markdown 検査用の `markdown()` は `base()` とは独立した preset として export している（`@eslint/markdown` と文書規約ルール `doc/*` を組み込む）。単体でも `node()` などの既存 preset と並べても使え、例外が必要なファイルは `eslint.config.ts` の `files` 指定でルール単位に 1 箇所で管理できる（既存 preset と併用するとき、JS / TS 向けの上書きには `files: [GLOB_SRC]` を付ける）:
+
+```ts
+import { defineConfig, GLOB_SRC, markdown, node } from "@nozomiishii/eslint-config";
+
+export default defineConfig([
+  ...node(),
+  ...markdown(),
+  {
+    files: [GLOB_SRC],
+    name: "project/overrides",
+    rules: {},
+  },
+  {
+    files: ["docs/legal/**/*.md"],
+    rules: {
+      "doc/no-ordered-list": "off",
+    },
+  },
+]);
+```
+
+`markdown()` に含まれるルール:
+
+- `doc/no-ordered-list`: 番号付きリスト（`1.` `2.`）を禁止し、`-` の箇条書きを促す
+- `doc/no-strong`: 太字（`**...**`）による装飾を禁止する
+- `doc/no-em-dash`: em dash（`—`）による装飾を禁止する
+- `doc/no-emoji`: 絵文字による装飾を禁止する
+- `doc/no-raw-encoded-url`: パーセントエンコードされた生 URL を禁止し、ラベル付きリンクを促す
+- `doc/no-frontmatter-updated`: YAML frontmatter の `updated` フィールドを禁止する
 
 ## ドキュメント
 
