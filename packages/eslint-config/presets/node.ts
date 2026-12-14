@@ -2,6 +2,7 @@ import { defineConfig } from "eslint/config";
 import globals from "globals";
 import type { Options } from "../types";
 import { n, prettier } from "../rules";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 import { base } from "./base";
 
@@ -14,6 +15,7 @@ export function node(options: Options = {}) {
     ...base(options),
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.node,
       },

@@ -15,6 +15,7 @@ import {
   tanstackQuery,
   tanstackRouter,
 } from "../rules";
+import { GLOB_SRC, GLOB_SRC_EXT, GLOB_TS, GLOB_TSX } from "../utils/globs";
 import { name } from "../utils/name";
 import { base } from "./base";
 
@@ -73,6 +74,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.node,
       },
@@ -82,6 +84,7 @@ export function tanstackStart(options: Options = {}) {
     n(),
 
     {
+      files: [GLOB_SRC],
       languageOptions: {
         globals: globals.browser,
       },
@@ -103,7 +106,7 @@ export function tanstackStart(options: Options = {}) {
     // ここから下は TanStack の書き方に合わせた他 plugin の調整。
     // 上書き対象より後に置く必要がある。
     {
-      files: ["**/*.{ts,cts,mts,tsx}"],
+      files: [GLOB_TS, GLOB_TSX],
       name: name("tanstack-start/only-throw-error"),
       rules: {
         /**
@@ -129,6 +132,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
+      files: [GLOB_SRC],
       name: name("tanstack-start/sort-objects"),
       rules: {
         /**
@@ -155,6 +159,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
+      files: [GLOB_SRC],
       // env.client.ts のように分割した場合も例外にする
       ignores: ["**/env.ts", "**/env.*.ts"],
       name: name("tanstack-start/import-meta-env"),
@@ -177,7 +182,7 @@ export function tanstackStart(options: Options = {}) {
     },
 
     {
-      files: ["**/src/routes/**"],
+      files: [`**/src/routes/**/*.${GLOB_SRC_EXT}`],
       name: name("tanstack-start/filename-case"),
       rules: {
         /**
@@ -196,7 +201,7 @@ export function tanstackStart(options: Options = {}) {
 
       @see https://tanstack.com/router/latest/docs/api/file-based-routing
       */
-      files: ["**/src/routes/**"],
+      files: [`**/src/routes/**/*.${GLOB_SRC_EXT}`],
       name: name("tanstack-start/react-refresh"),
       rules: {
         /**

@@ -36,10 +36,11 @@ aliases:
 
 既定で `**/env.ts` と `**/env.*.ts` を除外しています（[公式ドキュメント](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-process-env.md)）。
 
-子プロセスへ渡すなど一部の変数だけ許可したいときは、off にせず `allowedVariables` で指定します。既定の除外を打ち消さないよう `ignores` も併記します。
+子プロセスへ渡すなど一部の変数だけ許可したいときは、off にせず `allowedVariables` で指定します。既定の除外を打ち消さないよう `ignores` も併記し、`GLOB_SRC` は `@nozomiishii/eslint-config` から import します。
 
 ```ts
 {
+  files: [GLOB_SRC],
   ignores: ["**/env.ts", "**/env.*.ts"],
   name: "project/overrides",
   rules: {

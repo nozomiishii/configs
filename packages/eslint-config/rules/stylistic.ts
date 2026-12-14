@@ -1,5 +1,6 @@
 import eslintPluginStylistic from "@stylistic/eslint-plugin";
 import { defineConfig } from "eslint/config";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -10,6 +11,7 @@ import { name } from "../utils/name";
 export function stylistic() {
   return defineConfig([
     {
+      files: [GLOB_SRC],
       name: name("stylistic"),
       plugins: {
         "@stylistic": eslintPluginStylistic,

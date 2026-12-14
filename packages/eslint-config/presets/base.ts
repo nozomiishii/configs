@@ -14,6 +14,7 @@ import {
   unicorn,
   vitest,
 } from "../rules";
+import { GLOB_SRC } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -41,6 +42,7 @@ export function base(options: Options = {}) {
     @see https://eslint.org/docs/latest/use/configure/rules
     */
     {
+      files: [GLOB_SRC],
       linterOptions: { noInlineConfig: true },
       name: name("linterOptions"),
     },

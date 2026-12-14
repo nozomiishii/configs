@@ -1,6 +1,7 @@
 import { defineConfig } from "eslint/config";
 import tseslint from "typescript-eslint";
 import type { TypescriptOptions } from "../types";
+import { GLOB_JS, GLOB_JSX, GLOB_SRC, GLOB_TS, GLOB_TSX } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -12,12 +13,15 @@ import { name } from "../utils/name";
 */
 export function typescript({ tsconfigRootDir }: TypescriptOptions = {}) {
   return defineConfig([
-    // typescript-eslint/baseとtypescript-eslint/eslint-recommendedの設定がダブってるからなんとかしたい
-    //
-    // https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/configs/flat/strict-type-checked.ts
-    tseslint.configs.strictTypeChecked,
-    // https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/configs/flat/stylistic-type-checked.ts
-    tseslint.configs.stylisticTypeChecked,
+    {
+      // typescript-eslint/baseとtypescript-eslint/eslint-recommendedの設定がダブってるからなんとかしたい
+      //
+      // https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/configs/flat/strict-type-checked.ts
+      // https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/configs/flat/stylistic-type-checked.ts
+      extends: [tseslint.configs.strictTypeChecked, tseslint.configs.stylisticTypeChecked],
+      files: [GLOB_SRC],
+      name: name("typescript/recommended"),
+    },
 
     /**
     型を見る rule を動かすための設定。
@@ -27,6 +31,7 @@ export function typescript({ tsconfigRootDir }: TypescriptOptions = {}) {
     @see https://typescript-eslint.io/packages/parser/#projectservice
     */
     {
+      files: [GLOB_SRC],
       languageOptions: {
         parserOptions: {
           projectService: true,
@@ -42,13 +47,13 @@ export function typescript({ tsconfigRootDir }: TypescriptOptions = {}) {
     @see https://typescript-eslint.io/troubleshooting/typed-linting/#how-do-i-disable-type-checked-linting-for-a-file
     */
     {
-      files: ["**/*.{js,cjs,mjs,jsx}"],
       ...tseslint.configs.disableTypeChecked,
+      files: [GLOB_JS, GLOB_JSX],
       name: name("typescript/disable-type-checked-js"),
     },
 
     {
-      files: ["**/*.{ts,cts,mts,tsx}"],
+      files: [GLOB_TS, GLOB_TSX],
       name: name("typescript"),
       rules: {
         // Method shorthand syntaxではなくObject property syntaxで関数の型定義する
