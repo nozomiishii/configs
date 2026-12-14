@@ -69,9 +69,7 @@ export default defineConfig([
 - `doc/no-ordered-list`: 番号付きリスト（`1.` `2.`）を禁止し、`-` の箇条書きを促す
 - `doc/no-strong`: 太字（`**...**`）による装飾を禁止する
 - `doc/no-em-dash`: em dash（`—`）による装飾を禁止する
-- `doc/no-emoji`: 絵文字による装飾を禁止する
-- `doc/no-raw-encoded-url`: パーセントエンコードされた生 URL を禁止し、ラベル付きリンクを促す
-- `doc/no-frontmatter-updated`: YAML frontmatter の `updated` フィールドを禁止する
+- `doc/no-raw-encoded-url`: `https://.../%E3%81%82` のようなエンコード済み URL の直貼りを禁止し、`[ラベル](URL)` 形式での記述を促す
 
 ## ドキュメント
 

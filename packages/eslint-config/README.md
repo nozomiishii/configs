@@ -78,9 +78,7 @@ Rules included in `markdown()`:
 - `doc/no-ordered-list`: disallows ordered lists (`1.`, `2.`); use unordered lists (`-`) instead
 - `doc/no-strong`: disallows bold (`**...**`) emphasis
 - `doc/no-em-dash`: disallows em dashes (`—`)
-- `doc/no-emoji`: disallows emoji characters
-- `doc/no-raw-encoded-url`: disallows raw percent-encoded URLs; use labeled links `[label](url)`
-- `doc/no-frontmatter-updated`: disallows the `updated` field in YAML frontmatter
+- `doc/no-raw-encoded-url`: disallows pasting encoded URLs (e.g., `https://.../%E3%81%82`) as-is; write them as `[label](url)` instead
 
 ## Docs
 

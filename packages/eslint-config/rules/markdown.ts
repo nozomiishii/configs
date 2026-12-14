@@ -5,9 +5,7 @@ import { defineConfig } from "eslint/config";
 import { GLOB_MARKDOWN } from "../utils/globs";
 import { name } from "../utils/name";
 
-const emojiRegex = /\p{RGI_Emoji}/v;
 const percentEncodedRegex = /%[0-9A-F]{2}/i;
-const frontmatterUpdatedRegex = /^["']?updated["']?\s*:(?=\s|$)/m;
 
 type DocNode = Parameters<DocRuleContext["sourceCode"]["getParent"]>[0];
 type DocRule = MarkdownRuleDefinition<{ MessageIds: "unexpected" }>;
@@ -60,44 +58,6 @@ const docRules: Record<string, DocRule> = {
       type: "suggestion",
     },
   },
-  "no-emoji": {
-    create(context) {
-      return {
-        text(node) {
-          if (emojiRegex.test(node.value)) {
-            reportNode(context, node);
-          }
-        },
-      };
-    },
-    meta: {
-      docs: { description: "Disallow emoji characters in Markdown text" },
-      messages: {
-        unexpected: "Unexpected emoji; express emphasis with headings, lists, or tables",
-      },
-      schema: [],
-      type: "suggestion",
-    },
-  },
-  "no-frontmatter-updated": {
-    create(context) {
-      return {
-        yaml(node) {
-          if (frontmatterUpdatedRegex.test(node.value)) {
-            reportNode(context, node);
-          }
-        },
-      };
-    },
-    meta: {
-      docs: { description: "Disallow `updated` field in YAML frontmatter" },
-      messages: {
-        unexpected: "Unexpected `updated` field in frontmatter; rely on Git history instead",
-      },
-      schema: [],
-      type: "suggestion",
-    },
-  },
   "no-ordered-list": {
     create(context) {
       return {
@@ -134,9 +94,9 @@ const docRules: Record<string, DocRule> = {
       };
     },
     meta: {
-      docs: { description: "Disallow raw percent-encoded URLs without a descriptive label" },
+      docs: { description: "Disallow pasting encoded URLs without a link label" },
       messages: {
-        unexpected: "Unexpected raw percent-encoded URL; write a labeled link `[label](url)`",
+        unexpected: "Avoid pasting encoded URLs as-is; write a labeled link `[label](url)`",
       },
       schema: [],
       type: "suggestion",
@@ -193,22 +153,12 @@ export function _markdown() {
         "doc/no-em-dash": "error",
 
         /**
-        絵文字による装飾を禁止する。
-        */
-        "doc/no-emoji": "error",
-
-        /**
-        YAML frontmatter の `updated` フィールドを禁止する。
-        */
-        "doc/no-frontmatter-updated": "error",
-
-        /**
         番号付きリスト（`1.` `2.`）を禁止し、`-` の箇条書きを促す。
         */
         "doc/no-ordered-list": "error",
 
         /**
-        パーセントエンコードされた生 URL を禁止し、ラベル付きリンクを促す。
+        `https://.../%E3%81%82` のようなエンコード済み URL の直貼りを禁止し、`[ラベル](URL)` 形式での記述を促す。
         */
         "doc/no-raw-encoded-url": "error",
 
