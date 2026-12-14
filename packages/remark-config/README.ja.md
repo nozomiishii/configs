@@ -1,0 +1,110 @@
+# @nozomiishii/remark-config
+
+[English](./README.md) | 日本語
+
+共通の [remark](https://remark.js.org) lint プリセット。
+
+<!-- Main Image -->
+<br>
+<div align="center">
+  <img src="https://media.giphy.com/media/SJJIVTh7YV9MtuRFTL/giphy.gif" alt="Coding" width="480" />
+</div>
+<div align="right">
+  <small>via Jimmy Arca on GIPHY</small>
+</div>
+<br>
+
+## インストール
+
+```bash
+pnpm add -D remark-cli @nozomiishii/remark-config
+```
+
+## 使い方
+
+`.remarkrc.js` を作成する（`package.json` に `"type": "module"` が必要。`remark-cli` は `.remarkrc.ts` を自動検出しない）:
+
+```js
+export { default } from "@nozomiishii/remark-config";
+```
+
+`package.json` の `scripts` に追加する（プリセット内のルールは error 設定のため `--frail` は不要。単一ファイル指定時に Markdown 本文が標準出力へ流れないよう `--no-stdout` を付ける）:
+
+```json
+{
+  "scripts": {
+    "remark": "remark --no-stdout",
+    "lint:md": "pnpm remark ."
+  }
+}
+```
+
+検査を実行する（`dist/` などの生成物を除外したい場合は `.remarkignore` を置く）:
+
+```bash
+pnpm lint:md
+pnpm remark README.md
+```
+
+## カスタマイズ
+
+ルートまたは対象サブフォルダに `.remarkrc.js` を置くと、配下の Markdown に適用するルールを上書きできる（サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットも一緒に読み込む）:
+
+```text
+repo/
+├── .remarkrc.js              ← repo 全体のデフォルト
+├── README.md                 ← ルートの .remarkrc.js が効く
+└── docs/
+    ├── guide.md              ← ルートの .remarkrc.js が効く
+    └── legal/
+        ├── .remarkrc.js      ← docs/legal/ 配下はこっちだけ効く
+        └── terms.md          ← no-ordered-list が off になる
+```
+
+```js
+// 例: docs/legal/.remarkrc.js
+import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";
+
+export default {
+  plugins: [remarkConfig, [noOrderedList, false]],
+};
+```
+
+ファイル内の特定箇所だけ許可したい場合は、`remark-lint` 標準のコメントでルールごとに無効化できる:
+
+```markdown
+<!--lint disable no-ordered-list-->
+
+1. 第一条
+2. 第二条
+
+<!--lint enable no-ordered-list-->
+```
+
+## ドキュメント
+
+remark を採用した設計判断は [Markdown の lint は remark で行う](https://github.com/nozomiishii/configs/blob/main/packages/remark-config/docs/Markdown%E3%81%AElint%E3%81%AFremark%E3%81%A7%E8%A1%8C%E3%81%86.md) にまとめている。
+
+## ルール
+
+コードブロックやインラインコード内の記述は mdast で区別されるため誤検知しない。
+
+### `no-ordered-list`
+
+番号付きリスト（`1.`、`2.`、`1)`）を禁止し、箇条書き（`-`）での記述を促す。
+
+### `no-strong`
+
+太字（`**...**`、`__...__`）による装飾を禁止する。強調や構造は見出し・箇条書き・表で表す。
+
+### `no-em-dash`
+
+em dash（`—`）の使用を禁止する。強調や区切りは見出し・箇条書き・表や句読点で表す。
+
+### `no-raw-encoded-url`
+
+`https://.../%E3%81%82` のようなエンコード済み URL の直貼りを禁止し、`[ラベル](URL)` 形式での記述を促す。
+
+## License
+
+MIT

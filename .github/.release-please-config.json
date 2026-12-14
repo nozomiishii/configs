@@ -53,6 +53,10 @@
       "release-type": "node",
       "component": "@nozomiishii/prettier-config"
     },
+    "packages/remark-config": {
+      "release-type": "node",
+      "component": "@nozomiishii/remark-config"
+    },
     "packages/tsconfig": {
       "release-type": "node",
       "component": "@nozomiishii/tsconfig"
@@ -77,6 +81,7 @@
         "@nozomiishii/oxfmt-config",
         "@nozomiishii/postinstall",
         "@nozomiishii/prettier-config",
+        "@nozomiishii/remark-config",
         "@nozomiishii/tsconfig",
         "nozo"
       ]

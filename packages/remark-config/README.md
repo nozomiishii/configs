@@ -1,0 +1,110 @@
+# @nozomiishii/remark-config
+
+English | [日本語](./README.ja.md)
+
+Shared [remark](https://remark.js.org) lint preset.
+
+<!-- Main Image -->
+<br>
+<div align="center">
+  <img src="https://media.giphy.com/media/SJJIVTh7YV9MtuRFTL/giphy.gif" alt="Coding" width="480" />
+</div>
+<div align="right">
+  <small>via Jimmy Arca on GIPHY</small>
+</div>
+<br>
+
+## Install
+
+```bash
+pnpm add -D remark-cli @nozomiishii/remark-config
+```
+
+## Usage
+
+Create `.remarkrc.js` (requires `"type": "module"` in `package.json`; `remark-cli` does not auto-detect `.remarkrc.ts`):
+
+```js
+export { default } from "@nozomiishii/remark-config";
+```
+
+Add scripts to `package.json` (rules in the preset are set to error so `--frail` is not needed; `--no-stdout` prevents printing the full Markdown document when checking a single file):
+
+```json
+{
+  "scripts": {
+    "remark": "remark --no-stdout",
+    "lint:md": "pnpm remark ."
+  }
+}
+```
+
+Run checks (add `.remarkignore` if you want to exclude generated directories such as `dist/`):
+
+```bash
+pnpm lint:md
+pnpm remark README.md
+```
+
+## Customize
+
+Place a `.remarkrc.js` in the project root or in a subfolder to override rules for files under that directory (a subfolder `.remarkrc.js` replaces rather than merges parent configs, so include the base preset as well):
+
+```text
+repo/
+├── .remarkrc.js              <- default for the repo
+├── README.md                 <- uses root .remarkrc.js
+└── docs/
+    ├── guide.md              <- uses root .remarkrc.js
+    └── legal/
+        ├── .remarkrc.js      <- only this config applies under docs/legal/
+        └── terms.md          <- no-ordered-list is disabled here
+```
+
+```js
+// Example: docs/legal/.remarkrc.js
+import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";
+
+export default {
+  plugins: [remarkConfig, [noOrderedList, false]],
+};
+```
+
+Where an exception is needed for a specific block, disable individual rules with standard `remark-lint` comments:
+
+```markdown
+<!--lint disable no-ordered-list-->
+
+1. First clause
+2. Second clause
+
+<!--lint enable no-ordered-list-->
+```
+
+## Docs
+
+The design decision behind choosing remark is documented in [Markdown の lint は remark で行う](https://github.com/nozomiishii/configs/blob/main/packages/remark-config/docs/Markdown%E3%81%AElint%E3%81%AFremark%E3%81%A7%E8%A1%8C%E3%81%86.md) (Japanese).
+
+## Rules
+
+Code blocks and inline code are parsed via mdast and are not flagged.
+
+### `no-ordered-list`
+
+Disallows ordered lists (`1.`, `2.`, `1)`). Use unordered lists (`-`) instead.
+
+### `no-strong`
+
+Disallows bold (`**...**`, `__...__`) emphasis. Express structure with headings, lists, or tables.
+
+### `no-em-dash`
+
+Disallows em dashes (`—`). Express emphasis or separation with headings, lists, tables, or punctuation instead.
+
+### `no-raw-encoded-url`
+
+Disallows pasting encoded URLs (e.g., `https://.../%E3%81%82`) as-is; write them as `[label](url)` instead.
+
+## License
+
+MIT
