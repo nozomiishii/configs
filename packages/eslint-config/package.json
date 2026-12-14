@@ -25,6 +25,7 @@
     "bin",
     "dist",
     "index.ts",
+    "plugins",
     "presets",
     "rules",
     "starters",
