@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.9.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.8.2...@nozomiishii/tsconfig-v2.9.0) (2026-12-15)
+
+
+### Miscellaneous
+
+* update dependency @types/node to v26.6.12 ([#3140](https://github.com/nozomiishii/configs/issues/3140)) ([ecf2e91](https://github.com/nozomiishii/configs/commit/ecf2e915d5e8baa55df85537f6cb39aef03519d7))
+* update dependency eslint to v10.17.0 ([#3158](https://github.com/nozomiishii/configs/issues/3158)) ([8305033](https://github.com/nozomiishii/configs/commit/8305033e02fe361f931a4374b5e7b935b2e0e961))
+* update pnpm to v12.25.1 ([#3102](https://github.com/nozomiishii/configs/issues/3102)) ([57d2e4a](https://github.com/nozomiishii/configs/commit/57d2e4aeee028b576aaccb243db5a6763391720c))
+* update pnpm to v12.26.0 ([#3112](https://github.com/nozomiishii/configs/issues/3112)) ([040c7a0](https://github.com/nozomiishii/configs/commit/040c7a05eedf29dd1d6923b02314742932e48e11))
+* update pnpm to v12.28.0 ([#3127](https://github.com/nozomiishii/configs/issues/3127)) ([f4cc097](https://github.com/nozomiishii/configs/commit/f4cc0977b8d07a8b3e9fcd9b191532afab5f57c2))
+* update pnpm to v12.29.0 ([#3144](https://github.com/nozomiishii/configs/issues/3144)) ([5413a09](https://github.com/nozomiishii/configs/commit/5413a09b0fcc532bda6c822521e6ca3b04c2436b))
+
 ## [2.8.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.8.1...@nozomiishii/tsconfig-v2.8.2) (2026-12-02)
 
 ### Miscellaneous

@@ -1,14 +1,14 @@
 {
-  ".": "2.8.2",
-  "packages/commitlint-config": "2.8.2",
-  "packages/cspell-config": "2.8.2",
-  "packages/eslint-config": "2.8.2",
-  "packages/lefthook-config": "2.8.2",
-  "packages/markdownlint-cli2-config": "2.8.2",
-  "packages/oxfmt-config": "2.8.2",
-  "packages/prettier-config": "2.8.2",
-  "packages/remark-config": "2.8.2",
-  "packages/tsconfig": "2.8.2",
-  "packages/postinstall": "2.8.2",
-  "packages/nozo": "2.8.2"
+  ".": "2.9.0",
+  "packages/commitlint-config": "2.9.0",
+  "packages/cspell-config": "2.9.0",
+  "packages/eslint-config": "2.9.0",
+  "packages/lefthook-config": "2.9.0",
+  "packages/markdownlint-cli2-config": "2.9.0",
+  "packages/oxfmt-config": "2.9.0",
+  "packages/prettier-config": "2.9.0",
+  "packages/remark-config": "2.9.0",
+  "packages/tsconfig": "2.9.0",
+  "packages/postinstall": "2.9.0",
+  "packages/nozo": "2.9.0"
 }
