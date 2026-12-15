@@ -87,3 +87,14 @@ test("prefers project config over the launching runner", async () => {
     source: "project",
   });
 });
+
+// Yarn v2+ のランナーから起動されたときはバージョン付き Agent を返す。
+test("yarn v2 以降のランナーでは yarn@berry を返す", async () => {
+  const cwd = createTestProject();
+  stubUserAgent("yarn/4.5.0 npm/? node/v24 darwin arm64");
+
+  await expect(resolvePackageManager(cwd, cwd)).resolves.toStrictEqual({
+    agent: "yarn@berry",
+    source: "runner",
+  });
+});
