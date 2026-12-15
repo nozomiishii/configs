@@ -1,7 +1,7 @@
 import eslintPluginUnicorn from "eslint-plugin-unicorn";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
-import { GLOB_SRC } from "../utils/globs";
+import { GLOB_SRC, GLOB_TS, GLOB_TSX } from "../utils/globs";
 import { name } from "../utils/name";
 
 /**
@@ -76,6 +76,19 @@ export function unicorn() {
         @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/text-encoding-identifier-case.md
         */
         "unicorn/text-encoding-identifier-case": ["error", { withDash: true }],
+      },
+    },
+    {
+      files: [GLOB_TS, GLOB_TSX],
+      name: name("unicorn/typescript"),
+      rules: {
+        /**
+        TypeScript ファイルでは @typescript-eslint/prefer-regexp-exec と重複するため off
+
+        @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-regexp-exec.md
+        @see https://typescript-eslint.io/rules/prefer-regexp-exec
+        */
+        "unicorn/prefer-regexp-exec": "off",
       },
     },
   ]);
