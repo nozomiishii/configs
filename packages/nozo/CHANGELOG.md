@@ -6,6 +6,7 @@
 
 - update dependency @types/node to v26.6.12 ([#3140](https://github.com/nozomiishii/configs/issues/3140)) ([ecf2e91](https://github.com/nozomiishii/configs/commit/ecf2e915d5e8baa55df85537f6cb39aef03519d7))
 - update dependency eslint to v10.17.0 ([#3158](https://github.com/nozomiishii/configs/issues/3158)) ([8305033](https://github.com/nozomiishii/configs/commit/8305033e02fe361f931a4374b5e7b935b2e0e961))
+- update dependency package-manager-detector to v1.10.0 ([#3100](https://github.com/nozomiishii/configs/issues/3100)) ([7122beb](https://github.com/nozomiishii/configs/commit/7122beb214d1c7d1564217ff8ea3a29adb93375b))
 - update dependency tsdown to v0.23.10 ([#3142](https://github.com/nozomiishii/configs/issues/3142)) ([e53da46](https://github.com/nozomiishii/configs/commit/e53da46abf0bf74b755f263484c3dda68ef090cc))
 - update dependency tsdown to v0.23.8 ([#3109](https://github.com/nozomiishii/configs/issues/3109)) ([a565a11](https://github.com/nozomiishii/configs/commit/a565a11827adb6b707d960e7696faff98b10eb05))
 - update dependency tsdown to v0.23.9 ([#3133](https://github.com/nozomiishii/configs/issues/3133)) ([70cf6d8](https://github.com/nozomiishii/configs/commit/70cf6d8c7968da06f65003f6d58462d31564a2b1))
