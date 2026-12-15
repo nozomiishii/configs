@@ -1,7 +1,6 @@
 import type { ESLint } from "eslint";
 import eslintPluginStorybook from "eslint-plugin-storybook";
 import { defineConfig } from "eslint/config";
-import { GLOB_SRC_EXT } from "../utils/globs";
 import { name } from "../utils/name";
 
 const [, storiesConfig, addonsConfig] = eslintPluginStorybook.configs["flat/recommended"];
@@ -47,22 +46,6 @@ export function storybook() {
         https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/src/configs/flat/recommended.ts
         */
         ...addonsConfig?.rules,
-      },
-    },
-    {
-      /**
-      .storybook の preview や main は Storybook が読み込むエントリーポイントで、トップレベルで設定を組み立てる
-
-      TODO [eslint-plugin-unicorn@>78.0.0]: 既定でグローバル変数の書き換えだけを報告する版に上げたら、この除外を消す
-
-      @see https://storybook.js.org/docs/configure
-      @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-top-level-side-effects.md
-      @see https://github.com/sindresorhus/eslint-plugin-unicorn/pull/3915
-      */
-      files: [`**/.storybook/**/*.${GLOB_SRC_EXT}`],
-      name: name("storybook/config-files"),
-      rules: {
-        "unicorn/no-top-level-side-effects": "off",
       },
     },
   ]);
