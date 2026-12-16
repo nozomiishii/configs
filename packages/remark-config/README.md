@@ -93,17 +93,27 @@ Code blocks and inline code are parsed via mdast and are not flagged.
 
 Disallows ordered lists (`1.`, `2.`, `1)`). Use unordered lists (`-`) instead.
 
+- Reading top to bottom already communicates sequence, so explicit numbers are usually redundant.
+- Inserting, removing, or reordering steps shifts numbers and creates noisy diffs, making procedures brittle to change.
+
 ### `no-strong`
 
 Disallows bold (`**...**`, `__...__`) emphasis. Express structure with headings, lists, or tables.
+
+- Bold text encourages skimming only the highlighted words and skipping the surrounding explanation.
+- If a point deserves emphasis, conveying it structurally with headings, lists, or tables is clearer than inline styling.
 
 ### `no-em-dash`
 
 Disallows em dashes (`—`). Express emphasis or separation with headings, lists, tables, or punctuation instead.
 
+- Em dashes stand out as an AI-generated writing pattern and make prose read unnaturally.
+
 ### `no-raw-encoded-url`
 
 Disallows pasting encoded URLs (e.g., `https://.../%E3%81%82`) as-is; write them as `[label](url)` instead.
+
+- Bare percent-encoded URLs hide what the link points to unless opened, slowing down code and doc reviews.
 
 ## License
 
