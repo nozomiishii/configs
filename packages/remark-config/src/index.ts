@@ -2,6 +2,7 @@ import type { Preset } from "unified";
 import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import remarkLint from "remark-lint";
+import remarkLintFencedCodeFlag from "remark-lint-fenced-code-flag";
 import { noEmDash } from "./rules/no-em-dash";
 import { noOrderedList } from "./rules/no-ordered-list";
 import { noRawEncodedUrl } from "./rules/no-raw-encoded-url";
@@ -19,6 +20,7 @@ const preset: Preset = {
     remarkFrontmatter,
     remarkGfm,
     remarkLint,
+    [remarkLintFencedCodeFlag, ["error"]],
     [noEmDash, ["error"]],
     [noOrderedList, ["error"]],
     [noRawEncodedUrl, ["error"]],
@@ -28,10 +30,4 @@ const preset: Preset = {
 
 export default preset;
 
-export { noEmDash } from "./rules/no-em-dash";
-
-export { noOrderedList } from "./rules/no-ordered-list";
-
-export { noRawEncodedUrl } from "./rules/no-raw-encoded-url";
-
-export { noStrong } from "./rules/no-strong";
+export { noEmDash, noOrderedList, noRawEncodedUrl, noStrong, remarkLintFencedCodeFlag };

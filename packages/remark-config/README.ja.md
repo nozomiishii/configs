@@ -89,6 +89,12 @@ remark を採用した設計判断は [Markdown の lint は remark で行う](h
 
 コードブロックやインラインコード内の記述は mdast で区別されるため誤検知しない。
 
+### `fenced-code-flag`
+
+コードブロックに `ts`・`bash`・`text` などの言語指定を必須にする。公式の [`remark-lint-fenced-code-flag`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-fenced-code-flag) を有効化している。
+
+- 言語指定を付けることで、Markdown のプレビューやエディタ上で適切なシンタックスハイライトが効くようになる。
+
 ### `no-ordered-list`
 
 番号付きリスト（`1.`、`2.`、`1)`）を禁止し、箇条書き（`-`）での記述を促す。

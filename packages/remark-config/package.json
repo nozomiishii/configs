@@ -52,6 +52,7 @@
     "remark-frontmatter": "5.0.0",
     "remark-gfm": "4.0.1",
     "remark-lint": "10.0.1",
+    "remark-lint-fenced-code-flag": "4.2.0",
     "unified": "11.0.5",
     "unified-lint-rule": "3.0.1",
     "unist-util-visit": "5.2.0"

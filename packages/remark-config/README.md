@@ -87,7 +87,13 @@ The design decision behind choosing remark is documented in [Markdown „ÅÆ lint „
 
 ## Rules
 
-Code blocks and inline code are parsed via mdast and are not flagged.
+Content inside code blocks and inline code is distinguished via mdast and does not trigger false positives.
+
+### `fenced-code-flag`
+
+Requires a language flag such as `ts`, `bash`, or `text` on fenced code blocks via [`remark-lint-fenced-code-flag`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-fenced-code-flag).
+
+- Specifying a language enables proper syntax highlighting in Markdown previews and editors.
 
 ### `no-ordered-list`
 
