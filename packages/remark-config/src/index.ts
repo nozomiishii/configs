@@ -30,12 +30,4 @@ const preset: Preset = {
 
 export default preset;
 
-export { noEmDash } from "./rules/no-em-dash";
-
-export { noOrderedList } from "./rules/no-ordered-list";
-
-export { noRawEncodedUrl } from "./rules/no-raw-encoded-url";
-
-export { noStrong } from "./rules/no-strong";
-
-export { default as remarkLintFencedCodeFlag } from "remark-lint-fenced-code-flag";
+export { noEmDash, noOrderedList, noRawEncodedUrl, noStrong, remarkLintFencedCodeFlag };

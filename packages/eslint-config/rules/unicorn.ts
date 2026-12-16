@@ -58,7 +58,7 @@ export function unicorn() {
 
         @see https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-export-from.md
         */
-        "unicorn/prefer-export-from": "error",
+        "unicorn/prefer-export-from": ["error", { checkUsedVariables: false }],
 
         /**
         ガード句の最後の 1 段まで三項演算に畳ませるので、早期 return で分けた分岐の並びが崩れて読みにくくなるため off
