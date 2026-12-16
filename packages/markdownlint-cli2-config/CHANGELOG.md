@@ -39,7 +39,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v2.7.2...@nozomiishii/markdownlint-cli2-config-v2.8.0) (2026-10-20)
 
@@ -100,7 +100,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v2.3.1...@nozomiishii/markdownlint-cli2-config-v2.4.0) (2026-09-02)
 
@@ -116,7 +116,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v2.2.0...@nozomiishii/markdownlint-cli2-config-v2.3.0) (2026-08-25)
 
@@ -143,13 +143,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v2.0.0...@nozomiishii/markdownlint-cli2-config-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.13.0...@nozomiishii/markdownlint-cli2-config-v2.0.0) (2026-08-08)
 
@@ -202,7 +202,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.9.2...@nozomiishii/markdownlint-cli2-config-v1.10.0) (2026-07-01)
 
@@ -214,7 +214,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.9.0...@nozomiishii/markdownlint-cli2-config-v1.9.1) (2026-06-24)
 
@@ -228,7 +228,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.7.0...@nozomiishii/markdownlint-cli2-config-v1.8.0) (2026-06-18)
 
@@ -250,7 +250,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.5.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.5.0...@nozomiishii/markdownlint-cli2-config-v1.5.1) (2026-06-03)
 
@@ -262,7 +262,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.3.0...@nozomiishii/markdownlint-cli2-config-v1.4.0) (2026-05-31)
 
@@ -275,7 +275,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.2.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.1.1...@nozomiishii/markdownlint-cli2-config-v1.2.0) (2026-05-27)
 
@@ -290,7 +290,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.0.3...@nozomiishii/markdownlint-cli2-config-v1.1.0) (2026-05-20)
 
@@ -304,7 +304,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v1.0.1...@nozomiishii/markdownlint-cli2-config-v1.0.2) (2026-05-12)
 
@@ -324,7 +324,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/markdownlint-cli2-config:** Synchronize configs versions
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
 
 ## [0.4.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v0.4.1...@nozomiishii/markdownlint-cli2-config-v0.4.2) (2026-05-09)
 
@@ -343,11 +343,11 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -362,7 +362,7 @@
 ### Miscellaneous
 
 - add provenance to publishConfig for all packages ([#1973](https://github.com/nozomiishii/configs/issues/1973)) ([165ef9b](https://github.com/nozomiishii/configs/commit/165ef9b1232b74a1e62222cf0683c2be413e8252))
-- **markdownlint-cli2-config:** migrate to TypeScript source with tsdown build ([#2066](https://github.com/nozomiishii/configs/issues/2066)) ([7cf2abd](https://github.com/nozomiishii/configs/commit/7cf2abd4c7c9e42b271b728a9b660a41092b17c9))
+- markdownlint-cli2-config: migrate to TypeScript source with tsdown build ([#2066](https://github.com/nozomiishii/configs/issues/2066)) ([7cf2abd](https://github.com/nozomiishii/configs/commit/7cf2abd4c7c9e42b271b728a9b660a41092b17c9))
 - release main ([#2031](https://github.com/nozomiishii/configs/issues/2031)) ([ba1c8b0](https://github.com/nozomiishii/configs/commit/ba1c8b0d0373eb1cc65bc89702ba1a41f5923e6b))
 - update dependency markdownlint-cli2 to v0.21.0 ([#1868](https://github.com/nozomiishii/configs/issues/1868)) ([043c83f](https://github.com/nozomiishii/configs/commit/043c83f83b5c8b754b9c6d4c67231b40eec15147))
 - update dependency markdownlint-cli2 to v0.22.0 ([#1977](https://github.com/nozomiishii/configs/issues/1977)) ([b5929e4](https://github.com/nozomiishii/configs/commit/b5929e42c1c22b1dffe6a122ec179ad5ad645260))
@@ -371,7 +371,7 @@
 - update dependency tsdown to v0.21.9 ([#2085](https://github.com/nozomiishii/configs/issues/2085)) ([eaeb311](https://github.com/nozomiishii/configs/commit/eaeb311df48848207f0a3ae5aa051eece4bfa278))
 - update dependency typescript to v6.0.3 ([#2088](https://github.com/nozomiishii/configs/issues/2088)) ([25e9e34](https://github.com/nozomiishii/configs/commit/25e9e34004a9069de68430008b4daca34bcac000))
 - update pnpm to v10.28.1 ([#1783](https://github.com/nozomiishii/configs/issues/1783)) ([8ab851f](https://github.com/nozomiishii/configs/commit/8ab851f5b517d1a6aaf5f1a551712a9d08291fc8))
-- update pnpm to v10.28.2 [security] ([#1803](https://github.com/nozomiishii/configs/issues/1803)) ([3bf99c7](https://github.com/nozomiishii/configs/commit/3bf99c70bf15d71c797480c5fc213c83b42cd9a3))
+- update pnpm to v10.28.2 \[security] ([#1803](https://github.com/nozomiishii/configs/issues/1803)) ([3bf99c7](https://github.com/nozomiishii/configs/commit/3bf99c70bf15d71c797480c5fc213c83b42cd9a3))
 - update pnpm to v10.29.1 ([#1847](https://github.com/nozomiishii/configs/issues/1847)) ([331b504](https://github.com/nozomiishii/configs/commit/331b5045e0f62b613394d1a8bdd0da18c711399f))
 - update pnpm to v10.29.2 ([#1849](https://github.com/nozomiishii/configs/issues/1849)) ([180c37e](https://github.com/nozomiishii/configs/commit/180c37e71c139f6dabe0dc62a7e227095c263fb6))
 - update pnpm to v10.29.3 ([#1859](https://github.com/nozomiishii/configs/issues/1859)) ([a32b59f](https://github.com/nozomiishii/configs/commit/a32b59f56b170dd7f0dbf16718ed4806261e3910))

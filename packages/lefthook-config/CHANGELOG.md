@@ -40,7 +40,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.7.2...@nozomiishii/lefthook-config-v2.8.0) (2026-10-20)
 
@@ -107,7 +107,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.3.1...@nozomiishii/lefthook-config-v2.4.0) (2026-09-02)
 
@@ -128,7 +128,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.2.0...@nozomiishii/lefthook-config-v2.3.0) (2026-08-25)
 
@@ -153,13 +153,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.0.0...@nozomiishii/lefthook-config-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v1.13.0...@nozomiishii/lefthook-config-v2.0.0) (2026-08-08)
 
@@ -219,7 +219,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v1.9.2...@nozomiishii/lefthook-config-v1.10.0) (2026-07-01)
 
@@ -236,7 +236,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v1.9.0...@nozomiishii/lefthook-config-v1.9.1) (2026-06-24)
 
@@ -253,7 +253,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v1.7.0...@nozomiishii/lefthook-config-v1.8.0) (2026-06-18)
 
@@ -374,7 +374,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/lefthook-config:** Synchronize configs versions
+- @nozomiishii/lefthook-config: Synchronize configs versions
 
 ## [0.7.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.7.1...@nozomiishii/lefthook-config-v0.7.2) (2026-05-09)
 
@@ -394,36 +394,36 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **lefthook-config:** add nozo-lefthook-init bin and remove starter subpath ([#2160](https://github.com/nozomiishii/configs/issues/2160))
+- lefthook-config: add nozo-lefthook-init bin and remove starter subpath ([#2160](https://github.com/nozomiishii/configs/issues/2160))
 
 ### Features
 
-- **lefthook-config:** add nozo-lefthook-init bin and remove starter subpath ([#2160](https://github.com/nozomiishii/configs/issues/2160)) ([062414d](https://github.com/nozomiishii/configs/commit/062414dfb8bce77178498fed9185c6f9dc006282))
+- lefthook-config: add nozo-lefthook-init bin and remove starter subpath ([#2160](https://github.com/nozomiishii/configs/issues/2160)) ([062414d](https://github.com/nozomiishii/configs/commit/062414dfb8bce77178498fed9185c6f9dc006282))
 
 ## [0.6.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.5.0...@nozomiishii/lefthook-config-v0.6.0) (2026-05-02)
 
 ### ⚠ BREAKING CHANGES
 
-- **lefthook-config:** Consumers must replace node_modules/@nozomiishii/lefthook-config/index.yaml with node_modules/@nozomiishii/lefthook-config/recommended.yaml in their lefthook.yaml extends list.
+- lefthook-config: Consumers must replace node_modules/@nozomiishii/lefthook-config/index.yaml with node_modules/@nozomiishii/lefthook-config/recommended.yaml in their lefthook.yaml extends list.
 
 ### Features
 
-- **lefthook-config:** expose starter.yaml for manual setup and tooling ([#2156](https://github.com/nozomiishii/configs/issues/2156)) ([a20db41](https://github.com/nozomiishii/configs/commit/a20db419988977e507f6a738f58cad0d7fed1b1f))
-- **lefthook-config:** rename index.yaml to recommended.yaml ([#2155](https://github.com/nozomiishii/configs/issues/2155)) ([dee24d0](https://github.com/nozomiishii/configs/commit/dee24d08c1d4f85a48d30c8b7cfa0af593094ed8))
+- lefthook-config: expose starter.yaml for manual setup and tooling ([#2156](https://github.com/nozomiishii/configs/issues/2156)) ([a20db41](https://github.com/nozomiishii/configs/commit/a20db419988977e507f6a738f58cad0d7fed1b1f))
+- lefthook-config: rename index.yaml to recommended.yaml ([#2155](https://github.com/nozomiishii/configs/issues/2155)) ([dee24d0](https://github.com/nozomiishii/configs/commit/dee24d08c1d4f85a48d30c8b7cfa0af593094ed8))
 
 ## [0.5.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.4.1...@nozomiishii/lefthook-config-v0.5.0) (2026-05-01)
 
 ### ⚠ BREAKING CHANGES
 
-- **lefthook-config:** pre-commit fragments for prettier, markdown, storybook and the .spec-test guard are removed. Consumers cherry- picking those paths must point at their own project hooks. The yaml extension fragment moved from hooks/pre-commit/lint/file-extension/yaml.yaml to hooks/pre-commit/yaml.yaml and is now included by default when extending index.yaml.
-- **prettier-config:** The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- lefthook-config: pre-commit fragments for prettier, markdown, storybook and the .spec-test guard are removed. Consumers cherry- picking those paths must point at their own project hooks. The yaml extension fragment moved from hooks/pre-commit/lint/file-extension/yaml.yaml to hooks/pre-commit/yaml.yaml and is now included by default when extending index.yaml.
+- prettier-config: The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **lefthook-config:** tighten preset and drop redundant pre-commit fragments ([#2149](https://github.com/nozomiishii/configs/issues/2149)) ([7557145](https://github.com/nozomiishii/configs/commit/755714524f4f0d03407bd4a538225819d1ab302d)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
-- **prettier-config:** change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- lefthook-config: tighten preset and drop redundant pre-commit fragments ([#2149](https://github.com/nozomiishii/configs/issues/2149)) ([7557145](https://github.com/nozomiishii/configs/commit/755714524f4f0d03407bd4a538225819d1ab302d)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
+- prettier-config: change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -432,20 +432,20 @@
 ### Miscellaneous
 
 - drop cspell from repo root and lefthook ([#2127](https://github.com/nozomiishii/configs/issues/2127)) ([bd17bca](https://github.com/nozomiishii/configs/commit/bd17bcab853fd4691c64e0d7a45bb38e51642229)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
-- **lefthook-config:** rename "C pattern" to "preset + fragments" ([#2150](https://github.com/nozomiishii/configs/issues/2150)) ([0889b7a](https://github.com/nozomiishii/configs/commit/0889b7a2da715ea2ce559bce00a0460f17345ec0))
+- lefthook-config: rename "C pattern" to "preset + fragments" ([#2150](https://github.com/nozomiishii/configs/issues/2150)) ([0889b7a](https://github.com/nozomiishii/configs/commit/0889b7a2da715ea2ce559bce00a0460f17345ec0))
 - update dependency git-harvest to v0.1.23 ([#2135](https://github.com/nozomiishii/configs/issues/2135)) ([5210d59](https://github.com/nozomiishii/configs/commit/5210d590ed0b5b704b20e34ff72c39a1dd2d6739))
 
 ## [0.4.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.4.0...@nozomiishii/lefthook-config-v0.4.1) (2026-04-29)
 
 ### Features
 
-- **lefthook-config:** ship nozo-git-harvest shim ([#2124](https://github.com/nozomiishii/configs/issues/2124)) ([256ae89](https://github.com/nozomiishii/configs/commit/256ae8918527fd7c86ca118be332a808b75f5095)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
+- lefthook-config: ship nozo-git-harvest shim ([#2124](https://github.com/nozomiishii/configs/issues/2124)) ([256ae89](https://github.com/nozomiishii/configs/commit/256ae8918527fd7c86ca118be332a808b75f5095)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
 
 ## [0.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.3.7...@nozomiishii/lefthook-config-v0.4.0) (2026-04-28)
 
 ### ⚠ BREAKING CHANGES
 
-- bin field changes from a single setup script ("bin": "bin/cli.sh") to a namespaced map ({ "nozo-commitlint": "bin/cli.mjs" }). Consumers who previously ran pnpx @nozomiishii/commitlint-config@latest to scaffold a commitlint config now need a different mechanism (planned for nozo init in a follow-up PR).
+- bin field changes from a single setup script ("bin": "bin/cli.sh") to a namespaced map ({ "nozo-commitlint": "bin/cli.mjs" }). Consumers who previously ran pnpx @nozomiishii/commitlint-config\@latest to scaffold a commitlint config now need a different mechanism (planned for nozo init in a follow-up PR).
 
 ### Features
 
@@ -455,7 +455,7 @@
 
 ### Miscellaneous
 
-- **lefthook-config:** remove pre-push format-check job ([#2117](https://github.com/nozomiishii/configs/issues/2117)) ([3febb99](https://github.com/nozomiishii/configs/commit/3febb99a767923e071e592cc67a7a3af0e32fc9c))
+- lefthook-config: remove pre-push format-check job ([#2117](https://github.com/nozomiishii/configs/issues/2117)) ([3febb99](https://github.com/nozomiishii/configs/commit/3febb99a767923e071e592cc67a7a3af0e32fc9c))
 - release main ([#2031](https://github.com/nozomiishii/configs/issues/2031)) ([ba1c8b0](https://github.com/nozomiishii/configs/commit/ba1c8b0d0373eb1cc65bc89702ba1a41f5923e6b))
 - update dependency lefthook to v2.1.5 ([#2045](https://github.com/nozomiishii/configs/issues/2045)) ([36a86c7](https://github.com/nozomiishii/configs/commit/36a86c71ac524c87d5a223f1af2b13cd4a5b7d0f))
 - update dependency lefthook to v2.1.6 ([#2083](https://github.com/nozomiishii/configs/issues/2083)) ([c98897a](https://github.com/nozomiishii/configs/commit/c98897aa4437c0e97e4c2bbeb75efb09b86e85c1))
@@ -467,31 +467,31 @@
 ### Bug Fixes
 
 - add pre-push format check and scope format CI to all PRs ([#2015](https://github.com/nozomiishii/configs/issues/2015)) ([9553977](https://github.com/nozomiishii/configs/commit/955397758214088e7808d81fab5056f132ca3337))
-- **lefthook-config:** add --frozen-lockfile to post-merge pnpm install ([#1999](https://github.com/nozomiishii/configs/issues/1999)) ([ab9fc5e](https://github.com/nozomiishii/configs/commit/ab9fc5efc025e4bc6103a7e53308b4dad789fec1))
+- lefthook-config: add --frozen-lockfile to post-merge pnpm install ([#1999](https://github.com/nozomiishii/configs/issues/1999)) ([ab9fc5e](https://github.com/nozomiishii/configs/commit/ab9fc5efc025e4bc6103a7e53308b4dad789fec1))
 
 ## [0.3.5](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.3.4...@nozomiishii/lefthook-config-v0.3.5) (2026-03-26)
 
 ### Bug Fixes
 
-- **lefthook-config:** resolve exit status 1 and improve squash merge detection ([#1987](https://github.com/nozomiishii/configs/issues/1987)) ([6ff2334](https://github.com/nozomiishii/configs/commit/6ff23340356e73d99beb4dbed84116ff86e46368))
+- lefthook-config: resolve exit status 1 and improve squash merge detection ([#1987](https://github.com/nozomiishii/configs/issues/1987)) ([6ff2334](https://github.com/nozomiishii/configs/commit/6ff23340356e73d99beb4dbed84116ff86e46368))
 
 ## [0.3.4](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.3.3...@nozomiishii/lefthook-config-v0.3.4) (2026-03-26)
 
 ### Bug Fixes
 
-- **lefthook-config:** resolve exit status 1 in cleanup-merged script ([#1983](https://github.com/nozomiishii/configs/issues/1983)) ([08caae1](https://github.com/nozomiishii/configs/commit/08caae155b6b8dd29ce33b9b009d06f1a458334c))
+- lefthook-config: resolve exit status 1 in cleanup-merged script ([#1983](https://github.com/nozomiishii/configs/issues/1983)) ([08caae1](https://github.com/nozomiishii/configs/commit/08caae155b6b8dd29ce33b9b009d06f1a458334c))
 
 ## [0.3.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.3.2...@nozomiishii/lefthook-config-v0.3.3) (2026-03-26)
 
 ### Bug Fixes
 
-- **lefthook-config:** detect squash-merged branches in cleanup-merged script ([#1980](https://github.com/nozomiishii/configs/issues/1980)) ([308ddf8](https://github.com/nozomiishii/configs/commit/308ddf83aee855d4c247d929e2798cef9d4787e6))
+- lefthook-config: detect squash-merged branches in cleanup-merged script ([#1980](https://github.com/nozomiishii/configs/issues/1980)) ([308ddf8](https://github.com/nozomiishii/configs/commit/308ddf83aee855d4c247d929e2798cef9d4787e6))
 
 ## [0.3.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.3.1...@nozomiishii/lefthook-config-v0.3.2) (2026-03-25)
 
 ### Features
 
-- **lefthook-config:** extract cleanup-merged into external shell script ([#1978](https://github.com/nozomiishii/configs/issues/1978)) ([2707166](https://github.com/nozomiishii/configs/commit/2707166fc38f41a64522e2a592403065febdb022))
+- lefthook-config: extract cleanup-merged into external shell script ([#1978](https://github.com/nozomiishii/configs/issues/1978)) ([2707166](https://github.com/nozomiishii/configs/commit/2707166fc38f41a64522e2a592403065febdb022))
 
 ## [0.3.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v0.3.0...@nozomiishii/lefthook-config-v0.3.1) (2026-01-19)
 

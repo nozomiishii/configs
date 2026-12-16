@@ -356,13 +356,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/eslint-config:** Synchronize configs versions
+- @nozomiishii/eslint-config: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.0.0...@nozomiishii/eslint-config-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/eslint-config:** Synchronize configs versions
+- @nozomiishii/eslint-config: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v1.13.0...@nozomiishii/eslint-config-v2.0.0) (2026-08-08)
 
@@ -763,7 +763,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/eslint-config:** Synchronize configs versions
+- @nozomiishii/eslint-config: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v1.0.1...@nozomiishii/eslint-config-v1.0.2) (2026-05-12)
 
@@ -822,11 +822,11 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **eslint-config:** replace legacy bash scaffold with nozo-eslint-init bin ([#2163](https://github.com/nozomiishii/configs/issues/2163))
+- eslint-config: replace legacy bash scaffold with nozo-eslint-init bin ([#2163](https://github.com/nozomiishii/configs/issues/2163))
 
 ### Features
 
-- **eslint-config:** replace legacy bash scaffold with nozo-eslint-init bin ([#2163](https://github.com/nozomiishii/configs/issues/2163)) ([60da90a](https://github.com/nozomiishii/configs/commit/60da90ab20d5f334983357ad52af34ecf5cf74f4))
+- eslint-config: replace legacy bash scaffold with nozo-eslint-init bin ([#2163](https://github.com/nozomiishii/configs/issues/2163)) ([60da90a](https://github.com/nozomiishii/configs/commit/60da90ab20d5f334983357ad52af34ecf5cf74f4))
 
 ### Miscellaneous
 
@@ -841,7 +841,7 @@
 
 ### Features
 
-- **eslint-config:** switch typegen API and add named rule exports ([#2171](https://github.com/nozomiishii/configs/issues/2171)) ([0cc65e5](https://github.com/nozomiishii/configs/commit/0cc65e5b37319612a843e029753ac284bc4f5ba9))
+- eslint-config: switch typegen API and add named rule exports ([#2171](https://github.com/nozomiishii/configs/issues/2171)) ([0cc65e5](https://github.com/nozomiishii/configs/commit/0cc65e5b37319612a843e029753ac284bc4f5ba9))
 
 ### Miscellaneous
 
@@ -851,11 +851,11 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **eslint-config:** consumers will see new lint errors on any existing eslint-disable comments in their code. To opt out per file, add a flat config override that turns the no-use rule off for the matching files glob.
+- eslint-config: consumers will see new lint errors on any existing eslint-disable comments in their code. To opt out per file, add a flat config override that turns the no-use rule off for the matching files glob.
 
 ### Features
 
-- **eslint-config:** ban eslint-disable comments via no-use rule ([#2158](https://github.com/nozomiishii/configs/issues/2158)) ([429edd0](https://github.com/nozomiishii/configs/commit/429edd00f3267d27359f66782559f04b426b6f25))
+- eslint-config: ban eslint-disable comments via no-use rule ([#2158](https://github.com/nozomiishii/configs/issues/2158)) ([429edd0](https://github.com/nozomiishii/configs/commit/429edd00f3267d27359f66782559f04b426b6f25))
 
 ### Miscellaneous
 
@@ -866,14 +866,14 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- prettier-config: The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **eslint-config:** enforce .test.{ts,tsx} via vitest/consistent-test-filename ([#2130](https://github.com/nozomiishii/configs/issues/2130)) ([50cf240](https://github.com/nozomiishii/configs/commit/50cf24066671a4f80c2297aa44b198e60fdc0d08))
-- **prettier-config:** change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- eslint-config: enforce .test.{ts,tsx} via vitest/consistent-test-filename ([#2130](https://github.com/nozomiishii/configs/issues/2130)) ([50cf240](https://github.com/nozomiishii/configs/commit/50cf24066671a4f80c2297aa44b198e60fdc0d08))
+- prettier-config: change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -889,7 +889,7 @@
 
 ### Miscellaneous
 
-- **commitlint-config:** migrate to TypeScript source with tsdown build ([#2061](https://github.com/nozomiishii/configs/issues/2061)) ([b394ec0](https://github.com/nozomiishii/configs/commit/b394ec0b9e70624cc7311b72309e786315b9aed2))
+- commitlint-config: migrate to TypeScript source with tsdown build ([#2061](https://github.com/nozomiishii/configs/issues/2061)) ([b394ec0](https://github.com/nozomiishii/configs/commit/b394ec0b9e70624cc7311b72309e786315b9aed2))
 - release main ([#2031](https://github.com/nozomiishii/configs/issues/2031)) ([ba1c8b0](https://github.com/nozomiishii/configs/commit/ba1c8b0d0373eb1cc65bc89702ba1a41f5923e6b))
 - update dependency @eslint-react/eslint-plugin to v4 ([#2036](https://github.com/nozomiishii/configs/issues/2036)) ([32eec90](https://github.com/nozomiishii/configs/commit/32eec902357f32f5044fcc5576b61feb34131448))
 - update dependency @eslint-react/eslint-plugin to v4.2.3 ([#2040](https://github.com/nozomiishii/configs/issues/2040)) ([f5405d8](https://github.com/nozomiishii/configs/commit/f5405d8ffac606b3ed5472829115c3b7517f6236))
@@ -928,7 +928,7 @@
 
 ### Bug Fixes
 
-- **eslint-config:** remove completed defineConfig migration task from TODO ([#2017](https://github.com/nozomiishii/configs/issues/2017)) ([dc26fa3](https://github.com/nozomiishii/configs/commit/dc26fa3dee74304e5a68a4c2dd9c85cd2a65450e))
+- eslint-config: remove completed defineConfig migration task from TODO ([#2017](https://github.com/nozomiishii/configs/issues/2017)) ([dc26fa3](https://github.com/nozomiishii/configs/commit/dc26fa3dee74304e5a68a4c2dd9c85cd2a65450e))
 
 ## [0.6.12](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v0.6.11...@nozomiishii/eslint-config-v0.6.12) (2026-03-17)
 
@@ -1115,37 +1115,37 @@
 - add jsdoc rules to eslint ([992efc5](https://github.com/nozomiishii/configs/commit/992efc59a2cf6246fcb68159e044fc7168d446bb))
 - add padding-line-between-statements for switch, throw, and while ([1338f0f](https://github.com/nozomiishii/configs/commit/1338f0f25a763e6d9b37f6a97af6846c5ce564e8))
 - apply eslint-plugin-perfectionist instead of eslint-plugin-sort to sorting rules ([beabc83](https://github.com/nozomiishii/configs/commit/beabc83ead3749270477d036f874f7507459e191))
-- **eslint:** restrict the usage of global variables from @types/jest ([ac7fa84](https://github.com/nozomiishii/configs/commit/ac7fa84623ff0ed7dad21524ef4ab0777e82d767))
-- **prettier:** update prettier version to v3 ([3ca3f49](https://github.com/nozomiishii/configs/commit/3ca3f49e8418f0507084983740bab3596a9f6460))
-- **prettier:** update prettier version to v3 ([26239c9](https://github.com/nozomiishii/configs/commit/26239c9361d60734a5a13f635c4161de80bffbaa))
+- eslint: restrict the usage of global variables from @types/jest ([ac7fa84](https://github.com/nozomiishii/configs/commit/ac7fa84623ff0ed7dad21524ef4ab0777e82d767))
+- prettier: update prettier version to v3 ([3ca3f49](https://github.com/nozomiishii/configs/commit/3ca3f49e8418f0507084983740bab3596a9f6460))
+- prettier: update prettier version to v3 ([26239c9](https://github.com/nozomiishii/configs/commit/26239c9361d60734a5a13f635c4161de80bffbaa))
 
 ### Bug Fixes
 
 - add line break rule for "for" statement ([44d705f](https://github.com/nozomiishii/configs/commit/44d705f736646b59ce2ea0445e39b29a9582800d))
 - add line break rules ([d6aaab5](https://github.com/nozomiishii/configs/commit/d6aaab5256481eb6e2928375ba672c187f678bea))
 - add testing library rules for react hooks ([8cb8203](https://github.com/nozomiishii/configs/commit/8cb8203e9cbc0a2eb1f2cf6b5e124acba82e578e))
-- **deps:** update dependency @next/eslint-plugin-next to v13.4.10 ([#116](https://github.com/nozomiishii/configs/issues/116)) ([9b0a9a1](https://github.com/nozomiishii/configs/commit/9b0a9a1b011836e9ea649d0e558a14f495d0e5a6))
-- **deps:** update dependency @next/eslint-plugin-next to v13.4.11 ([#126](https://github.com/nozomiishii/configs/issues/126)) ([d600ded](https://github.com/nozomiishii/configs/commit/d600ded73ede27d1a992a1930e3b4d6f41d65da3))
-- **deps:** update dependency @next/eslint-plugin-next to v13.4.12 ([#127](https://github.com/nozomiishii/configs/issues/127)) ([18e3e12](https://github.com/nozomiishii/configs/commit/18e3e125c16d0402114917cdd155f6e84053208a))
-- **deps:** update dependency @next/eslint-plugin-next to v13.4.9 ([#104](https://github.com/nozomiishii/configs/issues/104)) ([94037f0](https://github.com/nozomiishii/configs/commit/94037f0c5ceb329ec5b5873b873ea69f634d6f5e))
-- **deps:** update dependency eslint to v8.44.0 ([#96](https://github.com/nozomiishii/configs/issues/96)) ([93351d8](https://github.com/nozomiishii/configs/commit/93351d82827143e0cf0a1aa50e9591c9c1b07b16))
-- **deps:** update dependency eslint to v8.45.0 ([#117](https://github.com/nozomiishii/configs/issues/117)) ([a54f123](https://github.com/nozomiishii/configs/commit/a54f1237d89988b5897b8cbce94464a5bed52111))
-- **deps:** update dependency eslint to v8.46.0 ([#138](https://github.com/nozomiishii/configs/issues/138)) ([6c7562c](https://github.com/nozomiishii/configs/commit/6c7562ca0d73fa09e1c78e822d8e96f613e8e667))
-- **deps:** update dependency eslint-config-airbnb-typescript to v17.1.0 ([#114](https://github.com/nozomiishii/configs/issues/114)) ([584268b](https://github.com/nozomiishii/configs/commit/584268bc3b04d6bd605ed68fd920b48d97dd8da9))
-- **deps:** update dependency eslint-config-prettier to v8.9.0 ([#136](https://github.com/nozomiishii/configs/issues/136)) ([4b734bf](https://github.com/nozomiishii/configs/commit/4b734bf1ebc8d43baa0173348d27c2b07eddc850))
-- **deps:** update dependency eslint-define-config to v1.22.0 ([#140](https://github.com/nozomiishii/configs/issues/140)) ([d1bf499](https://github.com/nozomiishii/configs/commit/d1bf499c42439500750b644b969ffd48e8d45ffb))
-- **deps:** update dependency eslint-plugin-import to v2.28.0 ([#137](https://github.com/nozomiishii/configs/issues/137)) ([7aa46be](https://github.com/nozomiishii/configs/commit/7aa46be7e20fd331adedcb1294f4e00eaa7f64ec))
-- **deps:** update dependency eslint-plugin-playwright to v0.15.3 ([#100](https://github.com/nozomiishii/configs/issues/100)) ([65cb772](https://github.com/nozomiishii/configs/commit/65cb772617b906bd8572b029a76b6181705f9032))
-- **deps:** update dependency eslint-plugin-react to v7.33.0 ([#125](https://github.com/nozomiishii/configs/issues/125)) ([2a005cf](https://github.com/nozomiishii/configs/commit/2a005cfee8d35aefdbd33634a7fbe75127a3fb70))
-- **deps:** update dependency eslint-plugin-react to v7.33.1 ([#139](https://github.com/nozomiishii/configs/issues/139)) ([9659aed](https://github.com/nozomiishii/configs/commit/9659aed88fadb4e8934d67697c99eca3aee0ac35))
-- **deps:** update dependency eslint-plugin-storybook to v0.6.13 ([#124](https://github.com/nozomiishii/configs/issues/124)) ([7e9d311](https://github.com/nozomiishii/configs/commit/7e9d31199d08bf7df1d12c206134c61b42c1112b))
-- **deps:** update dependency eslint-plugin-unicorn to v48 ([#118](https://github.com/nozomiishii/configs/issues/118)) ([44db7de](https://github.com/nozomiishii/configs/commit/44db7de74d87fcf1811ed8a69b73d7f04c1f0261))
-- **deps:** update dependency eslint-plugin-unicorn to v48.0.1 ([#134](https://github.com/nozomiishii/configs/issues/134)) ([1613680](https://github.com/nozomiishii/configs/commit/161368030e06bb483e40bcf2316e24748368ccb3))
-- **deps:** update dependency eslint-plugin-vitest to v0.2.8 ([#135](https://github.com/nozomiishii/configs/issues/135)) ([68ff75c](https://github.com/nozomiishii/configs/commit/68ff75cc19403f4160f2a69b70e1664a09fa55b5))
-- **deps:** update eslint ([#98](https://github.com/nozomiishii/configs/issues/98)) ([865aee5](https://github.com/nozomiishii/configs/commit/865aee5cf7b0636f00a01aba621cbf5a09febefa))
-- **deps:** update eslint to v5.62.0 ([#109](https://github.com/nozomiishii/configs/issues/109)) ([25a6bfc](https://github.com/nozomiishii/configs/commit/25a6bfc52c97180b5af77bec61473910def8def7))
-- **deps:** update eslint to v6.2.0 ([#132](https://github.com/nozomiishii/configs/issues/132)) ([4199bde](https://github.com/nozomiishii/configs/commit/4199bde472aba2ed3fcb6a4f130cbffe4c519788))
-- **deps:** update eslint to v6.2.1 ([#143](https://github.com/nozomiishii/configs/issues/143)) ([2c4606f](https://github.com/nozomiishii/configs/commit/2c4606f0dd9b0db2617f8cfc3862c53ea9254b93))
+- deps: update dependency @next/eslint-plugin-next to v13.4.10 ([#116](https://github.com/nozomiishii/configs/issues/116)) ([9b0a9a1](https://github.com/nozomiishii/configs/commit/9b0a9a1b011836e9ea649d0e558a14f495d0e5a6))
+- deps: update dependency @next/eslint-plugin-next to v13.4.11 ([#126](https://github.com/nozomiishii/configs/issues/126)) ([d600ded](https://github.com/nozomiishii/configs/commit/d600ded73ede27d1a992a1930e3b4d6f41d65da3))
+- deps: update dependency @next/eslint-plugin-next to v13.4.12 ([#127](https://github.com/nozomiishii/configs/issues/127)) ([18e3e12](https://github.com/nozomiishii/configs/commit/18e3e125c16d0402114917cdd155f6e84053208a))
+- deps: update dependency @next/eslint-plugin-next to v13.4.9 ([#104](https://github.com/nozomiishii/configs/issues/104)) ([94037f0](https://github.com/nozomiishii/configs/commit/94037f0c5ceb329ec5b5873b873ea69f634d6f5e))
+- deps: update dependency eslint to v8.44.0 ([#96](https://github.com/nozomiishii/configs/issues/96)) ([93351d8](https://github.com/nozomiishii/configs/commit/93351d82827143e0cf0a1aa50e9591c9c1b07b16))
+- deps: update dependency eslint to v8.45.0 ([#117](https://github.com/nozomiishii/configs/issues/117)) ([a54f123](https://github.com/nozomiishii/configs/commit/a54f1237d89988b5897b8cbce94464a5bed52111))
+- deps: update dependency eslint to v8.46.0 ([#138](https://github.com/nozomiishii/configs/issues/138)) ([6c7562c](https://github.com/nozomiishii/configs/commit/6c7562ca0d73fa09e1c78e822d8e96f613e8e667))
+- deps: update dependency eslint-config-airbnb-typescript to v17.1.0 ([#114](https://github.com/nozomiishii/configs/issues/114)) ([584268b](https://github.com/nozomiishii/configs/commit/584268bc3b04d6bd605ed68fd920b48d97dd8da9))
+- deps: update dependency eslint-config-prettier to v8.9.0 ([#136](https://github.com/nozomiishii/configs/issues/136)) ([4b734bf](https://github.com/nozomiishii/configs/commit/4b734bf1ebc8d43baa0173348d27c2b07eddc850))
+- deps: update dependency eslint-define-config to v1.22.0 ([#140](https://github.com/nozomiishii/configs/issues/140)) ([d1bf499](https://github.com/nozomiishii/configs/commit/d1bf499c42439500750b644b969ffd48e8d45ffb))
+- deps: update dependency eslint-plugin-import to v2.28.0 ([#137](https://github.com/nozomiishii/configs/issues/137)) ([7aa46be](https://github.com/nozomiishii/configs/commit/7aa46be7e20fd331adedcb1294f4e00eaa7f64ec))
+- deps: update dependency eslint-plugin-playwright to v0.15.3 ([#100](https://github.com/nozomiishii/configs/issues/100)) ([65cb772](https://github.com/nozomiishii/configs/commit/65cb772617b906bd8572b029a76b6181705f9032))
+- deps: update dependency eslint-plugin-react to v7.33.0 ([#125](https://github.com/nozomiishii/configs/issues/125)) ([2a005cf](https://github.com/nozomiishii/configs/commit/2a005cfee8d35aefdbd33634a7fbe75127a3fb70))
+- deps: update dependency eslint-plugin-react to v7.33.1 ([#139](https://github.com/nozomiishii/configs/issues/139)) ([9659aed](https://github.com/nozomiishii/configs/commit/9659aed88fadb4e8934d67697c99eca3aee0ac35))
+- deps: update dependency eslint-plugin-storybook to v0.6.13 ([#124](https://github.com/nozomiishii/configs/issues/124)) ([7e9d311](https://github.com/nozomiishii/configs/commit/7e9d31199d08bf7df1d12c206134c61b42c1112b))
+- deps: update dependency eslint-plugin-unicorn to v48 ([#118](https://github.com/nozomiishii/configs/issues/118)) ([44db7de](https://github.com/nozomiishii/configs/commit/44db7de74d87fcf1811ed8a69b73d7f04c1f0261))
+- deps: update dependency eslint-plugin-unicorn to v48.0.1 ([#134](https://github.com/nozomiishii/configs/issues/134)) ([1613680](https://github.com/nozomiishii/configs/commit/161368030e06bb483e40bcf2316e24748368ccb3))
+- deps: update dependency eslint-plugin-vitest to v0.2.8 ([#135](https://github.com/nozomiishii/configs/issues/135)) ([68ff75c](https://github.com/nozomiishii/configs/commit/68ff75cc19403f4160f2a69b70e1664a09fa55b5))
+- deps: update eslint ([#98](https://github.com/nozomiishii/configs/issues/98)) ([865aee5](https://github.com/nozomiishii/configs/commit/865aee5cf7b0636f00a01aba621cbf5a09febefa))
+- deps: update eslint to v5.62.0 ([#109](https://github.com/nozomiishii/configs/issues/109)) ([25a6bfc](https://github.com/nozomiishii/configs/commit/25a6bfc52c97180b5af77bec61473910def8def7))
+- deps: update eslint to v6.2.0 ([#132](https://github.com/nozomiishii/configs/issues/132)) ([4199bde](https://github.com/nozomiishii/configs/commit/4199bde472aba2ed3fcb6a4f130cbffe4c519788))
+- deps: update eslint to v6.2.1 ([#143](https://github.com/nozomiishii/configs/issues/143)) ([2c4606f](https://github.com/nozomiishii/configs/commit/2c4606f0dd9b0db2617f8cfc3862c53ea9254b93))
 - downgrade eslint-plugin-tailwindcss to 3.13.1 ([87e3599](https://github.com/nozomiishii/configs/commit/87e3599c55fefde76bfff9ed9f2f6e07929c4289))
 - import/no-extraneous-dependencies in storybook ([4377b92](https://github.com/nozomiishii/configs/commit/4377b92167d97a96071018aab9a54c60193c9b7f))
 - remove testing-library from eslint default config ([7ed25fa](https://github.com/nozomiishii/configs/commit/7ed25fa5b12234e1d7464086f69653523a1bfff0))

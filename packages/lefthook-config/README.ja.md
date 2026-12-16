@@ -4,7 +4,7 @@
 
 共通の [lefthook](https://github.com/evilmartians/lefthook) 設定。
 
-このパッケージは **プリセット + フラグメント** 構成を採用しています: 薄いプリセット（`recommended.yaml`）が再利用可能なフラグメント（`hooks/<hook>/<job>.yaml`）を `extends` で取り込む形です。利用側はプリセット全体を取り込むことも、個別のフラグメントだけを cherry-pick することもできます。
+このパッケージはプリセット + フラグメント構成を採用しています: 薄いプリセット（`recommended.yaml`）が再利用可能なフラグメント（`hooks/<hook>/<job>.yaml`）を `extends` で取り込む形です。利用側はプリセット全体を取り込むことも、個別のフラグメントだけを cherry-pick することもできます。
 
 <!-- Main Image -->
 <br>
@@ -55,10 +55,10 @@ extends:
 
 ## 利用可能なフラグメント
 
-- `hooks/commit-msg/commitlint.yaml` — `nozo-commitlint`（`@nozomiishii/commitlint-config` が提供）を実行
-- `hooks/post-merge/update-node-modules.yaml` — pnpm > bun > npm > yarn
-- `hooks/post-merge/cleanup-worktrees-and-branches.yaml` — このパッケージが提供する `nozo-git-harvest` shim 経由で [`git-harvest`](https://github.com/nozomiishii/git-harvest) を実行
-- `hooks/pre-commit/yaml.yaml` — ステージしたファイルが `.yml` 拡張子だった場合にコミットを失敗させる（`.yaml` を強制）
+- `hooks/commit-msg/commitlint.yaml`: `nozo-commitlint`（`@nozomiishii/commitlint-config` が提供）を実行
+- `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
+- `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: このパッケージが提供する `nozo-git-harvest` shim 経由で [`git-harvest`](https://github.com/nozomiishii/git-harvest) を実行
+- `hooks/pre-commit/yaml.yaml`: ステージしたファイルが `.yml` 拡張子だった場合にコミットを失敗させる（`.yaml` を強制）
 
 ## 設定を書く際のルール（重要）
 
@@ -83,7 +83,7 @@ extends:
   - node_modules/@nozomiishii/lefthook-config/hooks/commit-msg/commitlint.yaml
 ```
 
-どちらか一方を選ぶこと: プリセットを使うか、フラグメントを cherry-pick するか — 両方やらない。
+プリセットを使うか、フラグメントを cherry-pick するかのどちらか一方を選び、両方は指定しないこと。
 
 ### Rule 3: shim のバイナリは namespace 付きにする
 

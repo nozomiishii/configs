@@ -39,7 +39,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v2.7.2...@nozomiishii/commitlint-config-v2.8.0) (2026-10-20)
 
@@ -104,7 +104,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v2.3.1...@nozomiishii/commitlint-config-v2.4.0) (2026-09-02)
 
@@ -124,7 +124,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v2.2.0...@nozomiishii/commitlint-config-v2.3.0) (2026-08-25)
 
@@ -153,13 +153,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v2.0.0...@nozomiishii/commitlint-config-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v1.13.0...@nozomiishii/commitlint-config-v2.0.0) (2026-08-08)
 
@@ -218,7 +218,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v1.9.2...@nozomiishii/commitlint-config-v1.10.0) (2026-07-01)
 
@@ -236,7 +236,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v1.9.0...@nozomiishii/commitlint-config-v1.9.1) (2026-06-24)
 
@@ -252,7 +252,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v1.7.0...@nozomiishii/commitlint-config-v1.8.0) (2026-06-18)
 
@@ -321,7 +321,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v1.0.3...@nozomiishii/commitlint-config-v1.1.0) (2026-05-20)
 
@@ -337,7 +337,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v1.0.1...@nozomiishii/commitlint-config-v1.0.2) (2026-05-12)
 
@@ -366,7 +366,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/commitlint-config:** Synchronize configs versions
+- @nozomiishii/commitlint-config: Synchronize configs versions
 
 ## [0.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v0.2.3...@nozomiishii/commitlint-config-v0.3.0) (2026-05-09)
 
@@ -393,7 +393,7 @@
 
 ### Features
 
-- **commitlint-config:** add nozo-commitlint-init bin ([#2162](https://github.com/nozomiishii/configs/issues/2162)) ([5016610](https://github.com/nozomiishii/configs/commit/50166102d0a5f6be802af19f7a5418062cb32c1f))
+- commitlint-config: add nozo-commitlint-init bin ([#2162](https://github.com/nozomiishii/configs/issues/2162)) ([5016610](https://github.com/nozomiishii/configs/commit/50166102d0a5f6be802af19f7a5418062cb32c1f))
 
 ## [0.2.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v0.2.0...@nozomiishii/commitlint-config-v0.2.1) (2026-05-03)
 
@@ -405,14 +405,14 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **commitlint-config:** rule renamed from `body-ascii-only` to `commit-message-ascii-only`. The new rule also fires when non-ASCII appears in the footer or in note text, not just the body.
-- **commitlint-config:** rule renamed from `body-ascii-only` to `commit-message-ascii-only`. The new rule also fires when non-ASCII appears in the footer or in note text, not just the body.
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- commitlint-config: rule renamed from `body-ascii-only` to `commit-message-ascii-only`. The new rule also fires when non-ASCII appears in the footer or in note text, not just the body.
+- commitlint-config: rule renamed from `body-ascii-only` to `commit-message-ascii-only`. The new rule also fires when non-ASCII appears in the footer or in note text, not just the body.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **commitlint-config:** rename body-ascii-only to commit-message-ascii-only ([#2147](https://github.com/nozomiishii/configs/issues/2147)) ([fc1bbf9](https://github.com/nozomiishii/configs/commit/fc1bbf95213eff33e03c842473bb84c516cef5bf))
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- commitlint-config: rename body-ascii-only to commit-message-ascii-only ([#2147](https://github.com/nozomiishii/configs/issues/2147)) ([fc1bbf9](https://github.com/nozomiishii/configs/commit/fc1bbf95213eff33e03c842473bb84c516cef5bf))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -420,13 +420,13 @@
 
 ### Miscellaneous
 
-- **commitlint-config:** add vitest tests for commit-message-ascii-only ([#2148](https://github.com/nozomiishii/configs/issues/2148)) ([7f80831](https://github.com/nozomiishii/configs/commit/7f808312173fa771ee6e37a082afd7599a26cfc1))
+- commitlint-config: add vitest tests for commit-message-ascii-only ([#2148](https://github.com/nozomiishii/configs/issues/2148)) ([7f80831](https://github.com/nozomiishii/configs/commit/7f808312173fa771ee6e37a082afd7599a26cfc1))
 
 ## [0.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v0.0.11...@nozomiishii/commitlint-config-v0.1.0) (2026-04-28)
 
 ### ⚠ BREAKING CHANGES
 
-- bin field changes from a single setup script ("bin": "bin/cli.sh") to a namespaced map ({ "nozo-commitlint": "bin/cli.mjs" }). Consumers who previously ran pnpx @nozomiishii/commitlint-config@latest to scaffold a commitlint config now need a different mechanism (planned for nozo init in a follow-up PR).
+- bin field changes from a single setup script ("bin": "bin/cli.sh") to a namespaced map ({ "nozo-commitlint": "bin/cli.mjs" }). Consumers who previously ran pnpx @nozomiishii/commitlint-config\@latest to scaffold a commitlint config now need a different mechanism (planned for nozo init in a follow-up PR).
 
 ### Features
 
@@ -440,11 +440,11 @@
 
 ### Features
 
-- **commitlint-config:** add body-ascii-only rule ([#2094](https://github.com/nozomiishii/configs/issues/2094)) ([cf870b9](https://github.com/nozomiishii/configs/commit/cf870b9cf722a01f6843ab4b536ac68ddd60010a))
+- commitlint-config: add body-ascii-only rule ([#2094](https://github.com/nozomiishii/configs/issues/2094)) ([cf870b9](https://github.com/nozomiishii/configs/commit/cf870b9cf722a01f6843ab4b536ac68ddd60010a))
 
 ### Miscellaneous
 
-- **commitlint-config:** migrate to TypeScript source with tsdown build ([#2061](https://github.com/nozomiishii/configs/issues/2061)) ([b394ec0](https://github.com/nozomiishii/configs/commit/b394ec0b9e70624cc7311b72309e786315b9aed2))
+- commitlint-config: migrate to TypeScript source with tsdown build ([#2061](https://github.com/nozomiishii/configs/issues/2061)) ([b394ec0](https://github.com/nozomiishii/configs/commit/b394ec0b9e70624cc7311b72309e786315b9aed2))
 - release main ([#2031](https://github.com/nozomiishii/configs/issues/2031)) ([ba1c8b0](https://github.com/nozomiishii/configs/commit/ba1c8b0d0373eb1cc65bc89702ba1a41f5923e6b))
 - update dependency tsdown to v0.21.10 ([#2112](https://github.com/nozomiishii/configs/issues/2112)) ([21939bb](https://github.com/nozomiishii/configs/commit/21939bb55da1202f1e84eaed0f10a07c65c23e41))
 - update dependency tsdown to v0.21.8 ([#2070](https://github.com/nozomiishii/configs/issues/2070)) ([bdcdeab](https://github.com/nozomiishii/configs/commit/bdcdeab2a83cfef17629d63b621b431a9399cd56))
@@ -457,7 +457,7 @@
 
 ### Features
 
-- **commitlint-config:** restrict commit types to feat, fix, and chore ([#2027](https://github.com/nozomiishii/configs/issues/2027)) ([47ba00c](https://github.com/nozomiishii/configs/commit/47ba00c950861b2ca68e4e557f6264a3ad404e63))
+- commitlint-config: restrict commit types to feat, fix, and chore ([#2027](https://github.com/nozomiishii/configs/issues/2027)) ([47ba00c](https://github.com/nozomiishii/configs/commit/47ba00c950861b2ca68e4e557f6264a3ad404e63))
 
 ## [0.0.9](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v0.0.8...@nozomiishii/commitlint-config-v0.0.9) (2026-01-19)
 

@@ -37,7 +37,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/nozo-v2.7.2...nozo-v2.8.0) (2026-10-20)
 
@@ -110,7 +110,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/nozo-v2.3.1...nozo-v2.4.0) (2026-09-02)
 
@@ -130,7 +130,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/nozo-v2.2.0...nozo-v2.3.0) (2026-08-25)
 
@@ -161,13 +161,13 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/nozo-v2.0.0...nozo-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/nozo-v1.13.0...nozo-v2.0.0) (2026-08-08)
 
@@ -229,7 +229,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/nozo-v1.9.2...nozo-v1.10.0) (2026-07-01)
 
@@ -242,7 +242,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/nozo-v1.9.0...nozo-v1.9.1) (2026-06-24)
 
@@ -259,7 +259,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/nozo-v1.7.0...nozo-v1.8.0) (2026-06-18)
 
@@ -337,7 +337,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/nozo-v1.0.3...nozo-v1.1.0) (2026-05-20)
 
@@ -354,7 +354,7 @@
 
 ### Miscellaneous
 
-- **nozo:** Synchronize configs versions
+- nozo: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/nozo-v1.0.1...nozo-v1.0.2) (2026-05-12)
 
@@ -395,7 +395,7 @@
 
 ### Features
 
-- **nozo:** switch init command to spawn dispatcher and cover all configs ([#2192](https://github.com/nozomiishii/configs/issues/2192)) ([41e25b1](https://github.com/nozomiishii/configs/commit/41e25b13fbaa496e9294e6398cfb5aeecce12577))
+- nozo: switch init command to spawn dispatcher and cover all configs ([#2192](https://github.com/nozomiishii/configs/issues/2192)) ([41e25b1](https://github.com/nozomiishii/configs/commit/41e25b13fbaa496e9294e6398cfb5aeecce12577))
 
 ### Miscellaneous
 
@@ -418,17 +418,17 @@
 
 ### Features
 
-- **nozo:** implement init command for lefthook scaffolding ([#2157](https://github.com/nozomiishii/configs/issues/2157)) ([85a00fe](https://github.com/nozomiishii/configs/commit/85a00febcfbea39e04a1283c54683e1265b37660))
+- nozo: implement init command for lefthook scaffolding ([#2157](https://github.com/nozomiishii/configs/issues/2157)) ([85a00fe](https://github.com/nozomiishii/configs/commit/85a00febcfbea39e04a1283c54683e1265b37660))
 
 ## [0.4.0](https://github.com/nozomiishii/configs/compare/nozo-v0.3.0...nozo-v0.4.0) (2026-05-01)
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -438,7 +438,7 @@
 
 ### ⚠ BREAKING CHANGES
 
-- bin field changes from a single setup script ("bin": "bin/cli.sh") to a namespaced map ({ "nozo-commitlint": "bin/cli.mjs" }). Consumers who previously ran pnpx @nozomiishii/commitlint-config@latest to scaffold a commitlint config now need a different mechanism (planned for nozo init in a follow-up PR).
+- bin field changes from a single setup script ("bin": "bin/cli.sh") to a namespaced map ({ "nozo-commitlint": "bin/cli.mjs" }). Consumers who previously ran pnpx @nozomiishii/commitlint-config\@latest to scaffold a commitlint config now need a different mechanism (planned for nozo init in a follow-up PR).
 
 ### Features
 

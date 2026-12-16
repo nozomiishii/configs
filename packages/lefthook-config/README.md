@@ -4,7 +4,7 @@ English | [日本語](./README.ja.md)
 
 Shared [lefthook](https://github.com/evilmartians/lefthook) config.
 
-This package follows a **preset + fragments** layout: a thin preset
+This package follows a preset + fragments layout: a thin preset
 (`recommended.yaml`) that `extends` reusable fragments
 (`hooks/<hook>/<job>.yaml`). Consumers can either pull the whole preset
 or cherry-pick individual fragments.
@@ -64,10 +64,10 @@ extends:
 
 ## Available fragments
 
-- `hooks/commit-msg/commitlint.yaml` — runs `nozo-commitlint` (provided by `@nozomiishii/commitlint-config`)
-- `hooks/post-merge/update-node-modules.yaml` — pnpm > bun > npm > yarn
-- `hooks/post-merge/cleanup-worktrees-and-branches.yaml` — runs [`git-harvest`](https://github.com/nozomiishii/git-harvest) via the `nozo-git-harvest` shim shipped by this package
-- `hooks/pre-commit/yaml.yaml` — fails the commit when staged files use the `.yml` extension (enforces `.yaml`)
+- `hooks/commit-msg/commitlint.yaml`: runs `nozo-commitlint` (provided by `@nozomiishii/commitlint-config`)
+- `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
+- `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: runs [`git-harvest`](https://github.com/nozomiishii/git-harvest) via the `nozo-git-harvest` shim shipped by this package
+- `hooks/pre-commit/yaml.yaml`: fails the commit when staged files use the `.yml` extension (enforces `.yaml`)
 
 ## Authoring rules (important)
 
@@ -92,7 +92,7 @@ extends:
   - node_modules/@nozomiishii/lefthook-config/hooks/commit-msg/commitlint.yaml
 ```
 
-Pick one: either the preset, or cherry-pick fragments — not both.
+Pick either the preset or cherry-picked fragments, not both.
 
 ### Rule 3: shim binaries are namespaced
 
@@ -110,4 +110,4 @@ run: node_modules/.bin/nozo run commitlint --edit "{1}"
 
 ### Rule 5: each shim lives where its config package lives
 
-Most runtime tools have their own `@nozomiishii/<x>-config` package, and that package ships the `nozo-<x>` shim (e.g. `@nozomiishii/commitlint-config` ships `nozo-commitlint`). `lefthook-config` itself is the exception: it composes a few auxiliary runtimes (currently `git-harvest`) that don't have a dedicated config package, so it ships those shims (`nozo-git-harvest`) directly. The principle is "one shim per runtime, owned by exactly one package" — never duplicate.
+Most runtime tools have their own `@nozomiishii/<x>-config` package, and that package ships the `nozo-<x>` shim (e.g. `@nozomiishii/commitlint-config` ships `nozo-commitlint`). `lefthook-config` itself is the exception: it composes a few auxiliary runtimes (currently `git-harvest`) that don't have a dedicated config package, so it ships those shims (`nozo-git-harvest`) directly. The principle is "one shim per runtime, owned by exactly one package"; never duplicate.

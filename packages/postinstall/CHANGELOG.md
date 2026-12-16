@@ -36,7 +36,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.7.2...@nozomiishii/postinstall-v2.8.0) (2026-10-20)
 
@@ -99,7 +99,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.3.1...@nozomiishii/postinstall-v2.4.0) (2026-09-02)
 
@@ -119,7 +119,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.2.0...@nozomiishii/postinstall-v2.3.0) (2026-08-25)
 
@@ -146,13 +146,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.0.0...@nozomiishii/postinstall-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.13.0...@nozomiishii/postinstall-v2.0.0) (2026-08-08)
 
@@ -214,7 +214,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.9.2...@nozomiishii/postinstall-v1.10.0) (2026-07-01)
 
@@ -226,7 +226,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.9.0...@nozomiishii/postinstall-v1.9.1) (2026-06-24)
 
@@ -242,7 +242,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.7.0...@nozomiishii/postinstall-v1.8.0) (2026-06-18)
 
@@ -276,7 +276,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [1.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.3.0...@nozomiishii/postinstall-v1.4.0) (2026-05-31)
 
@@ -305,7 +305,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.0.3...@nozomiishii/postinstall-v1.1.0) (2026-05-20)
 
@@ -320,7 +320,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v1.0.1...@nozomiishii/postinstall-v1.0.2) (2026-05-12)
 
@@ -349,7 +349,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/postinstall:** Synchronize configs versions
+- @nozomiishii/postinstall: Synchronize configs versions
 
 ## [0.1.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v0.1.2...@nozomiishii/postinstall-v0.1.3) (2026-05-09)
 
@@ -372,28 +372,28 @@
 
 ### Features
 
-- **postinstall:** add nozo-postinstall-init bin ([#2165](https://github.com/nozomiishii/configs/issues/2165)) ([31bd58d](https://github.com/nozomiishii/configs/commit/31bd58dd9c64e14cad6cf89f118dcc0ca28ca5b2))
+- postinstall: add nozo-postinstall-init bin ([#2165](https://github.com/nozomiishii/configs/issues/2165)) ([31bd58d](https://github.com/nozomiishii/configs/commit/31bd58dd9c64e14cad6cf89f118dcc0ca28ca5b2))
 
 ## [0.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v0.0.8...@nozomiishii/postinstall-v0.1.0) (2026-05-01)
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
 - add Japanese READMEs for shared config packages ([#2151](https://github.com/nozomiishii/configs/issues/2151)) ([b5e96f1](https://github.com/nozomiishii/configs/commit/b5e96f1cb4ad35725b44cf9b19cd01b02d798fa9))
-- **postinstall:** always use --force on lefthook install ([#2133](https://github.com/nozomiishii/configs/issues/2133)) ([53beef0](https://github.com/nozomiishii/configs/commit/53beef0693879f28a99bbf88fc3f6a12ebf97de6))
+- postinstall: always use --force on lefthook install ([#2133](https://github.com/nozomiishii/configs/issues/2133)) ([53beef0](https://github.com/nozomiishii/configs/commit/53beef0693879f28a99bbf88fc3f6a12ebf97de6))
 
 ## [0.0.8](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v0.0.7...@nozomiishii/postinstall-v0.0.8) (2026-04-27)
 
 ### Bug Fixes
 
-- **postinstall:** increase build test timeout to avoid CI flakiness ([#2096](https://github.com/nozomiishii/configs/issues/2096)) ([a88ffb9](https://github.com/nozomiishii/configs/commit/a88ffb9c75e83e16f5a69998169cd71abf336fe6))
+- postinstall: increase build test timeout to avoid CI flakiness ([#2096](https://github.com/nozomiishii/configs/issues/2096)) ([a88ffb9](https://github.com/nozomiishii/configs/commit/a88ffb9c75e83e16f5a69998169cd71abf336fe6))
 
 ### Miscellaneous
 
@@ -414,7 +414,7 @@
 
 ### Bug Fixes
 
-- **postinstall:** disable sourcemap in production build ([#2013](https://github.com/nozomiishii/configs/issues/2013)) ([801065b](https://github.com/nozomiishii/configs/commit/801065bfc22116339e911635f26a4451b926d496))
+- postinstall: disable sourcemap in production build ([#2013](https://github.com/nozomiishii/configs/issues/2013)) ([801065b](https://github.com/nozomiishii/configs/commit/801065bfc22116339e911635f26a4451b926d496))
 
 ## [0.0.6](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v0.0.5...@nozomiishii/postinstall-v0.0.6) (2025-09-02)
 

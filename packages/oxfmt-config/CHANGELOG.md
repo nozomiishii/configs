@@ -39,7 +39,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/oxfmt-config:** Synchronize configs versions
+- @nozomiishii/oxfmt-config: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.7.2...@nozomiishii/oxfmt-config-v2.8.0) (2026-10-20)
 
@@ -133,7 +133,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/oxfmt-config:** Synchronize configs versions
+- @nozomiishii/oxfmt-config: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.2.0...@nozomiishii/oxfmt-config-v2.3.0) (2026-08-25)
 
