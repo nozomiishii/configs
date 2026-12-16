@@ -1,6 +1,6 @@
 {
   "name": "@nozomiishii/eslint-config",
-  "version": "2.9.0",
+  "version": "2.10.0",
   "description": "Nozomi's Recommended eslint config",
   "keywords": [
     "config",
