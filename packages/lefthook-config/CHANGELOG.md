@@ -2,10 +2,9 @@
 
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.9.0...@nozomiishii/lefthook-config-v2.10.0) (2026-12-16)
 
-
 ### Miscellaneous
 
-* resolve remark lint errors and adopt shared release-please workflow ([#3166](https://github.com/nozomiishii/configs/issues/3166)) ([82e3002](https://github.com/nozomiishii/configs/commit/82e3002cdb1fd1330078150b198ab09229ff879e))
+- resolve remark lint errors and adopt shared release-please workflow ([#3166](https://github.com/nozomiishii/configs/issues/3166)) ([82e3002](https://github.com/nozomiishii/configs/commit/82e3002cdb1fd1330078150b198ab09229ff879e))
 
 ## [2.9.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.8.2...@nozomiishii/lefthook-config-v2.9.0) (2026-12-15)
 
