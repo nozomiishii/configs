@@ -20,135 +20,23 @@ defaults:
 jobs:
   release-please:
     if: github.actor != 'nektos/act'
-
-    runs-on: ubuntu-slim
-    timeout-minutes: 10
-
-    permissions:
-      contents: write # required by release-please-action to create release tags and commits
-      issues: write # kept to match release-please's documented permission set (avoids divergence-debugging later)
-      pull-requests: write # required by release-please-action to open the release PR
-
-    outputs:
-      prs: ${{ steps.release-please.outputs.prs }}
-      releases_created: ${{ steps.release-please.outputs.releases_created }}
-      paths_released: ${{ steps.release-please.outputs.paths_released }}
+    permissions: {}
+    uses: nozomiishii/workflows/.github/workflows/release-please.yaml@bf19a8e4ee241b830e947544bddc2206fe8f7d88 # v4.7.0
+    with:
       # No umbrella tag exists (root `.` sets skip-github-release by design), but
       # linked-versions syncs all components onto one commit, so the `nozo` tag reliably
       # pins the publish job to the release commit.
-      tag_name: ${{ steps.release-please.outputs['packages/nozo--tag_name'] }}
-
-    steps:
-      - name: Load secrets from 1Password
-        id: secrets
-        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5.0.2
-        with:
-          # renovate: datasource=docker depName=1password/op versioning=semver
-          version: "2.43.0"
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          APP_ID: op://nozomiishii-ci/github/APP_ID
-          APP_PRIVATE_KEY: op://nozomiishii-ci/github/APP_PRIVATE_KEY
-
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ steps.secrets.outputs.APP_ID }}
-          private-key: ${{ steps.secrets.outputs.APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-issues: write # kept to match release-please's documented permission set (avoids divergence-debugging later)
-          permission-pull-requests: write
-          # GitHub requires workflows:write to create a release/tag on a commit that is
-          # not the current branch head. release-please tags the (already-merged, now
-          # non-head) release commit, so without this the create-release call returns
-          # 403 "Resource not accessible by integration".
-          permission-workflows: write
-
-      - name: Run release-please
-        id: release-please
-        uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
-        with:
-          config-file: .github/.release-please-config.json
-          manifest-file: .github/.release-please-manifest.json
-          token: ${{ steps.app-token.outputs.token }}
-
-      - name: Echo release-please outputs
-        if: steps.release-please.outputs
-        env:
-          RELEASE_PLEASE_OUTPUTS: ${{ toJson(steps.release-please) }}
-        run: echo "$RELEASE_PLEASE_OUTPUTS"
-
-  format:
-    needs: release-please
-
-    if: needs.release-please.outputs.prs && needs.release-please.outputs.prs != '[]'
-
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-
-    permissions:
-      contents: write # required to push the formatted CHANGELOG commit back to the release-please PR branch
-
-    steps:
-      - name: Load secrets from 1Password
-        id: secrets
-        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5.0.2
-        with:
-          # renovate: datasource=docker depName=1password/op versioning=semver
-          version: "2.43.0"
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          APP_ID: op://nozomiishii-ci/github/APP_ID
-          APP_PRIVATE_KEY: op://nozomiishii-ci/github/APP_PRIVATE_KEY
-
-      - name: Generate GitHub App token
-        id: app-token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ steps.secrets.outputs.APP_ID }}
-          private-key: ${{ steps.secrets.outputs.APP_PRIVATE_KEY }}
-          permission-contents: write
-
-      - name: Checkout release-please Pull Request
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ fromJson(needs.release-please.outputs.prs)[0].headBranchName }}
-          persist-credentials: false # auth は後段の `gh auth setup-git` で配線する
-
-      - name: Setup mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Configure Git user
-        run: |
-          git config --global user.name 'nozomiishii-ci[bot]'
-          git config --global user.email 'nozomiishii-ci[bot]@users.noreply.github.com'
-
-      - name: Format CHANGELOG.md
-        run: |
-          pnpm fix:md
-          pnpm format:fix
-
-      - name: Commit and push
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          gh auth setup-git
-          git add '*.md' '**/*.md'
-          git diff --cached --quiet && echo 'No changes to commit' && exit 0
-          git commit -m 'chore: format CHANGELOG.md' --no-verify
-          git push
+      tag-component: packages/nozo
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
   publish:
     needs: release-please
 
     permissions:
+      contents: read # required by actions/checkout to fetch repository code
       # https://docs.npmjs.com/trusted-publishers
-      id-token: write # Required for OIDC
-      contents: read
+      id-token: write # required by npm publish for OIDC-based trusted publishing to the npm registry
 
     if: needs.release-please.outputs.releases_created == 'true'
 

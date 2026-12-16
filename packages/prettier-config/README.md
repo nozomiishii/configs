@@ -49,13 +49,13 @@ invite drift between the two. Prettier 3.x already honors `.gitignore`
 automatically, so most ignore needs are covered without a dedicated file.
 
 For the same reason, the Prettier 3.6 `checkIgnorePragma` option
-(`@noformat` / `@noprettier`) is **not** adopted: it adds another opt-out
+(`@noformat` / `@noprettier`) is not adopted: it adds another opt-out
 surface without removing the `.prettierignore` problem.
 
 ### Experimental options
 
 Prettier's `experimental*` options (e.g. `experimentalOperatorPosition`,
-`experimentalTernaries`) are **not** adopted, now or in the future. We
+`experimentalTernaries`) are not adopted, now or in the future. We
 wait for them to stabilize and become defaults. Formatting is fine as
-long as it's consistent — there is no value in chasing experimental
+long as it's consistent, and there is no value in chasing experimental
 output changes.

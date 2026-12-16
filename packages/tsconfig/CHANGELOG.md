@@ -29,7 +29,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.7.2...@nozomiishii/tsconfig-v2.8.0) (2026-10-20)
 
@@ -95,7 +95,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.3.1...@nozomiishii/tsconfig-v2.4.0) (2026-09-02)
 
@@ -111,7 +111,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.2.0...@nozomiishii/tsconfig-v2.3.0) (2026-08-25)
 
@@ -198,7 +198,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.9.0...@nozomiishii/tsconfig-v1.9.1) (2026-06-24)
 
@@ -211,7 +211,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.7.0...@nozomiishii/tsconfig-v1.8.0) (2026-06-18)
 
@@ -232,7 +232,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.5.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.5.0...@nozomiishii/tsconfig-v1.5.1) (2026-06-03)
 
@@ -244,7 +244,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.3.0...@nozomiishii/tsconfig-v1.4.0) (2026-05-31)
 
@@ -256,7 +256,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.2.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.1.1...@nozomiishii/tsconfig-v1.2.0) (2026-05-27)
 
@@ -271,7 +271,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.0.3...@nozomiishii/tsconfig-v1.1.0) (2026-05-20)
 
@@ -285,7 +285,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v1.0.1...@nozomiishii/tsconfig-v1.0.2) (2026-05-12)
 
@@ -304,7 +304,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/tsconfig:** Synchronize configs versions
+- @nozomiishii/tsconfig: Synchronize configs versions
 
 ## [0.1.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v0.1.1...@nozomiishii/tsconfig-v0.1.2) (2026-05-09)
 
@@ -323,12 +323,12 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **tsconfig:** 以下により consumer 側で型エラーが発生しうる。
+- tsconfig: 以下により consumer 側で型エラーが発生しうる。
 
 ### Features
 
-- **tsconfig:** apply config audit findings (breaking) ([#2145](https://github.com/nozomiishii/configs/issues/2145)) ([44918fe](https://github.com/nozomiishii/configs/commit/44918fe25cc9e601b834dfb5b0f667f9e5032e14)), closes [#2126](https://github.com/nozomiishii/configs/issues/2126)
-- **tsconfig:** apply config audit findings (non-breaking) ([#2144](https://github.com/nozomiishii/configs/issues/2144)) ([96093d1](https://github.com/nozomiishii/configs/commit/96093d12da961607bcc6eb2007a84234a35a1a94)), closes [#2126](https://github.com/nozomiishii/configs/issues/2126)
+- tsconfig: apply config audit findings (breaking) ([#2145](https://github.com/nozomiishii/configs/issues/2145)) ([44918fe](https://github.com/nozomiishii/configs/commit/44918fe25cc9e601b834dfb5b0f667f9e5032e14)), closes [#2126](https://github.com/nozomiishii/configs/issues/2126)
+- tsconfig: apply config audit findings (non-breaking) ([#2144](https://github.com/nozomiishii/configs/issues/2144)) ([96093d1](https://github.com/nozomiishii/configs/commit/96093d12da961607bcc6eb2007a84234a35a1a94)), closes [#2126](https://github.com/nozomiishii/configs/issues/2126)
 
 ### Bug Fixes
 
@@ -349,7 +349,7 @@
 - update pnpm to v10.27.0 ([#1728](https://github.com/nozomiishii/configs/issues/1728)) ([5a736a0](https://github.com/nozomiishii/configs/commit/5a736a07edf9e48fa7209459186ac326e66183fd))
 - update pnpm to v10.28.0 ([#1750](https://github.com/nozomiishii/configs/issues/1750)) ([49b3342](https://github.com/nozomiishii/configs/commit/49b3342096a5091f3990c1742fea44d55d75cd17))
 - update pnpm to v10.28.1 ([#1783](https://github.com/nozomiishii/configs/issues/1783)) ([8ab851f](https://github.com/nozomiishii/configs/commit/8ab851f5b517d1a6aaf5f1a551712a9d08291fc8))
-- update pnpm to v10.28.2 [security] ([#1803](https://github.com/nozomiishii/configs/issues/1803)) ([3bf99c7](https://github.com/nozomiishii/configs/commit/3bf99c70bf15d71c797480c5fc213c83b42cd9a3))
+- update pnpm to v10.28.2 \[security] ([#1803](https://github.com/nozomiishii/configs/issues/1803)) ([3bf99c7](https://github.com/nozomiishii/configs/commit/3bf99c70bf15d71c797480c5fc213c83b42cd9a3))
 - update pnpm to v10.29.1 ([#1847](https://github.com/nozomiishii/configs/issues/1847)) ([331b504](https://github.com/nozomiishii/configs/commit/331b5045e0f62b613394d1a8bdd0da18c711399f))
 - update pnpm to v10.29.2 ([#1849](https://github.com/nozomiishii/configs/issues/1849)) ([180c37e](https://github.com/nozomiishii/configs/commit/180c37e71c139f6dabe0dc62a7e227095c263fb6))
 - update pnpm to v10.29.3 ([#1859](https://github.com/nozomiishii/configs/issues/1859)) ([a32b59f](https://github.com/nozomiishii/configs/commit/a32b59f56b170dd7f0dbf16718ed4806261e3910))

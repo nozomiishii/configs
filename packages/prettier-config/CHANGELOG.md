@@ -38,7 +38,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v2.7.2...@nozomiishii/prettier-config-v2.8.0) (2026-10-20)
 
@@ -104,7 +104,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [2.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v2.3.1...@nozomiishii/prettier-config-v2.4.0) (2026-09-02)
 
@@ -124,7 +124,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v2.2.0...@nozomiishii/prettier-config-v2.3.0) (2026-08-25)
 
@@ -151,13 +151,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v2.0.0...@nozomiishii/prettier-config-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v1.13.0...@nozomiishii/prettier-config-v2.0.0) (2026-08-08)
 
@@ -220,7 +220,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v1.9.2...@nozomiishii/prettier-config-v1.10.0) (2026-07-01)
 
@@ -235,7 +235,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v1.9.0...@nozomiishii/prettier-config-v1.9.1) (2026-06-24)
 
@@ -251,7 +251,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v1.7.0...@nozomiishii/prettier-config-v1.8.0) (2026-06-18)
 
@@ -315,7 +315,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v1.0.3...@nozomiishii/prettier-config-v1.1.0) (2026-05-20)
 
@@ -335,7 +335,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v1.0.1...@nozomiishii/prettier-config-v1.0.2) (2026-05-12)
 
@@ -363,7 +363,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/prettier-config:** Synchronize configs versions
+- @nozomiishii/prettier-config: Synchronize configs versions
 
 ## [0.9.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v0.9.1...@nozomiishii/prettier-config-v0.9.2) (2026-05-09)
 
@@ -375,7 +375,7 @@
 
 ### Bug Fixes
 
-- **prettier-config:** pass plugin object directly to drop hoist dependency ([#2195](https://github.com/nozomiishii/configs/issues/2195)) ([3fad67a](https://github.com/nozomiishii/configs/commit/3fad67a2ca5aa8591cc21ced4bf7b7da8ce87f3b))
+- prettier-config: pass plugin object directly to drop hoist dependency ([#2195](https://github.com/nozomiishii/configs/issues/2195)) ([3fad67a](https://github.com/nozomiishii/configs/commit/3fad67a2ca5aa8591cc21ced4bf7b7da8ce87f3b))
 
 ### Miscellaneous
 
@@ -386,25 +386,25 @@
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** replace legacy bash scaffold with nozo-prettier-init bin ([#2164](https://github.com/nozomiishii/configs/issues/2164))
+- prettier-config: replace legacy bash scaffold with nozo-prettier-init bin ([#2164](https://github.com/nozomiishii/configs/issues/2164))
 
 ### Features
 
-- **prettier-config:** replace legacy bash scaffold with nozo-prettier-init bin ([#2164](https://github.com/nozomiishii/configs/issues/2164)) ([c54e969](https://github.com/nozomiishii/configs/commit/c54e969fe3799487deb5991d1b1785b9bbd99210))
+- prettier-config: replace legacy bash scaffold with nozo-prettier-init bin ([#2164](https://github.com/nozomiishii/configs/issues/2164)) ([c54e969](https://github.com/nozomiishii/configs/commit/c54e969fe3799487deb5991d1b1785b9bbd99210))
 
 ## [0.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v0.7.3...@nozomiishii/prettier-config-v0.8.0) (2026-05-01)
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- prettier-config: The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **prettier-config:** apply config audit findings ([#2123](https://github.com/nozomiishii/configs/issues/2123)) ([75ad0db](https://github.com/nozomiishii/configs/commit/75ad0db0c635412d8e687afdef34452a28fca677))
-- **prettier-config:** apply config audit findings ([#2139](https://github.com/nozomiishii/configs/issues/2139)) ([75ad0db](https://github.com/nozomiishii/configs/commit/75ad0db0c635412d8e687afdef34452a28fca677))
-- **prettier-config:** change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- prettier-config: apply config audit findings ([#2123](https://github.com/nozomiishii/configs/issues/2123)) ([75ad0db](https://github.com/nozomiishii/configs/commit/75ad0db0c635412d8e687afdef34452a28fca677))
+- prettier-config: apply config audit findings ([#2139](https://github.com/nozomiishii/configs/issues/2139)) ([75ad0db](https://github.com/nozomiishii/configs/commit/75ad0db0c635412d8e687afdef34452a28fca677))
+- prettier-config: change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -414,7 +414,7 @@
 
 ### Bug Fixes
 
-- **prettier-config:** migrate to TypeScript source with tsdown build ([#2063](https://github.com/nozomiishii/configs/issues/2063)) ([124a344](https://github.com/nozomiishii/configs/commit/124a344b674b272130b8634738cafc401644d559))
+- prettier-config: migrate to TypeScript source with tsdown build ([#2063](https://github.com/nozomiishii/configs/issues/2063)) ([124a344](https://github.com/nozomiishii/configs/commit/124a344b674b272130b8634738cafc401644d559))
 
 ### Miscellaneous
 

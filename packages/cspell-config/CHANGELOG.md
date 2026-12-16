@@ -36,7 +36,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [2.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v2.7.2...@nozomiishii/cspell-config-v2.8.0) (2026-10-20)
 
@@ -122,7 +122,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [2.3.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v2.2.0...@nozomiishii/cspell-config-v2.3.0) (2026-08-25)
 
@@ -145,13 +145,13 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [2.0.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v2.0.0...@nozomiishii/cspell-config-v2.0.1) (2026-08-09)
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [2.0.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.13.0...@nozomiishii/cspell-config-v2.0.0) (2026-08-08)
 
@@ -204,7 +204,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.9.2...@nozomiishii/cspell-config-v1.10.0) (2026-07-01)
 
@@ -217,7 +217,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.9.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.9.0...@nozomiishii/cspell-config-v1.9.1) (2026-06-24)
 
@@ -233,7 +233,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.8.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.7.0...@nozomiishii/cspell-config-v1.8.0) (2026-06-18)
 
@@ -267,7 +267,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.4.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.3.0...@nozomiishii/cspell-config-v1.4.0) (2026-05-31)
 
@@ -280,7 +280,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.2.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.1.1...@nozomiishii/cspell-config-v1.2.0) (2026-05-27)
 
@@ -295,7 +295,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.1.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.0.3...@nozomiishii/cspell-config-v1.1.0) (2026-05-20)
 
@@ -309,7 +309,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [1.0.2](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v1.0.1...@nozomiishii/cspell-config-v1.0.2) (2026-05-12)
 
@@ -329,7 +329,7 @@
 
 ### Miscellaneous
 
-- **@nozomiishii/cspell-config:** Synchronize configs versions
+- @nozomiishii/cspell-config: Synchronize configs versions
 
 ## [0.5.3](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v0.5.2...@nozomiishii/cspell-config-v0.5.3) (2026-05-09)
 
@@ -348,20 +348,20 @@
 
 ### Miscellaneous
 
-- **cspell-config:** emit bin shebang via tsdown banner ([#2177](https://github.com/nozomiishii/configs/issues/2177)) ([28e65f5](https://github.com/nozomiishii/configs/commit/28e65f50bf28960c9b85f380b6e4347ad34750cd))
+- cspell-config: emit bin shebang via tsdown banner ([#2177](https://github.com/nozomiishii/configs/issues/2177)) ([28e65f5](https://github.com/nozomiishii/configs/commit/28e65f50bf28960c9b85f380b6e4347ad34750cd))
 
 ## [0.5.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v0.4.6...@nozomiishii/cspell-config-v0.5.0) (2026-05-01)
 
 ### ⚠ BREAKING CHANGES
 
-- **prettier-config:** The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
-- **prettier-config:** The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
+- prettier-config: The printWidth default is changed from 119 to 100. Lines in the 100-119 range will be re-formatted in consumer codebases on the next format run.
+- prettier-config: The singleQuote default is changed from true to false. Consumer repositories will see string literals re-formatted from single to double quotes.
 
 ### Features
 
-- **cspell-config:** ship nozo-cspell shim ([#2129](https://github.com/nozomiishii/configs/issues/2129)) ([9ad7963](https://github.com/nozomiishii/configs/commit/9ad7963693e62c8ac70fb4d6618c657ceb424158)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
-- **prettier-config:** change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
-- **prettier-config:** revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
+- cspell-config: ship nozo-cspell shim ([#2129](https://github.com/nozomiishii/configs/issues/2129)) ([9ad7963](https://github.com/nozomiishii/configs/commit/9ad7963693e62c8ac70fb4d6618c657ceb424158)), closes [#2118](https://github.com/nozomiishii/configs/issues/2118)
+- prettier-config: change printWidth default from 119 to 100 ([#2141](https://github.com/nozomiishii/configs/issues/2141)) ([949e037](https://github.com/nozomiishii/configs/commit/949e037f45d4ccfd8647fceeea4338bd5b6f697e))
+- prettier-config: revert singleQuote to Prettier default ([#2140](https://github.com/nozomiishii/configs/issues/2140)) ([c2f2ff5](https://github.com/nozomiishii/configs/commit/c2f2ff5ef8f68d53e7caf67206e95b8c16a10037))
 
 ### Bug Fixes
 
@@ -376,13 +376,13 @@
 ### Miscellaneous
 
 - add provenance to publishConfig for all packages ([#1973](https://github.com/nozomiishii/configs/issues/1973)) ([165ef9b](https://github.com/nozomiishii/configs/commit/165ef9b1232b74a1e62222cf0683c2be413e8252))
-- **cspell-config:** migrate to TypeScript source with tsdown build ([#2067](https://github.com/nozomiishii/configs/issues/2067)) ([cac2488](https://github.com/nozomiishii/configs/commit/cac2488318b1f844c2c3085aa6c71d71979407c2))
+- cspell-config: migrate to TypeScript source with tsdown build ([#2067](https://github.com/nozomiishii/configs/issues/2067)) ([cac2488](https://github.com/nozomiishii/configs/commit/cac2488318b1f844c2c3085aa6c71d71979407c2))
 - release main ([#2031](https://github.com/nozomiishii/configs/issues/2031)) ([ba1c8b0](https://github.com/nozomiishii/configs/commit/ba1c8b0d0373eb1cc65bc89702ba1a41f5923e6b))
 - update dependency tsdown to v0.21.10 ([#2112](https://github.com/nozomiishii/configs/issues/2112)) ([21939bb](https://github.com/nozomiishii/configs/commit/21939bb55da1202f1e84eaed0f10a07c65c23e41))
 - update dependency tsdown to v0.21.9 ([#2085](https://github.com/nozomiishii/configs/issues/2085)) ([eaeb311](https://github.com/nozomiishii/configs/commit/eaeb311df48848207f0a3ae5aa051eece4bfa278))
 - update dependency typescript to v6.0.3 ([#2088](https://github.com/nozomiishii/configs/issues/2088)) ([25e9e34](https://github.com/nozomiishii/configs/commit/25e9e34004a9069de68430008b4daca34bcac000))
 - update pnpm to v10.28.1 ([#1783](https://github.com/nozomiishii/configs/issues/1783)) ([8ab851f](https://github.com/nozomiishii/configs/commit/8ab851f5b517d1a6aaf5f1a551712a9d08291fc8))
-- update pnpm to v10.28.2 [security] ([#1803](https://github.com/nozomiishii/configs/issues/1803)) ([3bf99c7](https://github.com/nozomiishii/configs/commit/3bf99c70bf15d71c797480c5fc213c83b42cd9a3))
+- update pnpm to v10.28.2 \[security] ([#1803](https://github.com/nozomiishii/configs/issues/1803)) ([3bf99c7](https://github.com/nozomiishii/configs/commit/3bf99c70bf15d71c797480c5fc213c83b42cd9a3))
 - update pnpm to v10.29.1 ([#1847](https://github.com/nozomiishii/configs/issues/1847)) ([331b504](https://github.com/nozomiishii/configs/commit/331b5045e0f62b613394d1a8bdd0da18c711399f))
 - update pnpm to v10.29.2 ([#1849](https://github.com/nozomiishii/configs/issues/1849)) ([180c37e](https://github.com/nozomiishii/configs/commit/180c37e71c139f6dabe0dc62a7e227095c263fb6))
 - update pnpm to v10.29.3 ([#1859](https://github.com/nozomiishii/configs/issues/1859)) ([a32b59f](https://github.com/nozomiishii/configs/commit/a32b59f56b170dd7f0dbf16718ed4806261e3910))
