@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.10.0](https://github.com/nozomiishii/configs/compare/nozo-v2.9.0...nozo-v2.10.0) (2026-12-16)
+
+### Miscellaneous
+
+- release 2.9.0 ([#3159](https://github.com/nozomiishii/configs/issues/3159)) ([74a374c](https://github.com/nozomiishii/configs/commit/74a374ca5708de0fdbedd30ffc9bc1cd2fe4c77f))
+- resolve remark lint errors and adopt shared release-please workflow ([#3166](https://github.com/nozomiishii/configs/issues/3166)) ([82e3002](https://github.com/nozomiishii/configs/commit/82e3002cdb1fd1330078150b198ab09229ff879e))
+
 ## [2.9.0](https://github.com/nozomiishii/configs/compare/nozo-v2.8.2...nozo-v2.9.0) (2026-12-15)
 
 ### Miscellaneous

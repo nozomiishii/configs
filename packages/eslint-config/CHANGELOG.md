@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.9.0...@nozomiishii/eslint-config-v2.10.0) (2026-12-16)
+
+### Features
+
+- add remark-lint-fenced-code-flag to remark-config ([#3161](https://github.com/nozomiishii/configs/issues/3161)) ([95f731b](https://github.com/nozomiishii/configs/commit/95f731b2498a046c12d69468dd0c73160323cc27))
+
+### Miscellaneous
+
+- resolve remark lint errors and adopt shared release-please workflow ([#3166](https://github.com/nozomiishii/configs/issues/3166)) ([82e3002](https://github.com/nozomiishii/configs/commit/82e3002cdb1fd1330078150b198ab09229ff879e))
+- update dependency eslint-plugin-jsdoc to v65.8.1 ([#3165](https://github.com/nozomiishii/configs/issues/3165)) ([8019b5c](https://github.com/nozomiishii/configs/commit/8019b5cfc0f5390e141d06206fca74d95f945cd5))
+
 ## [2.9.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.8.2...@nozomiishii/eslint-config-v2.9.0) (2026-12-15)
 
 ### Bug Fixes

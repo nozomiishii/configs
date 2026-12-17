@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/remark-config-v2.9.0...@nozomiishii/remark-config-v2.10.0) (2026-12-16)
+
+### Features
+
+- add remark-lint-fenced-code-flag to remark-config ([#3161](https://github.com/nozomiishii/configs/issues/3161)) ([95f731b](https://github.com/nozomiishii/configs/commit/95f731b2498a046c12d69468dd0c73160323cc27))
+
+### Miscellaneous
+
+- document rationale for remark-config lint rules ([#3163](https://github.com/nozomiishii/configs/issues/3163)) ([84a7d82](https://github.com/nozomiishii/configs/commit/84a7d82e9e180bbf545492490aa19ac2103d456b))
+
 ## [2.9.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/remark-config-v2.8.2...@nozomiishii/remark-config-v2.9.0) (2026-12-15)
 
 ### Features
