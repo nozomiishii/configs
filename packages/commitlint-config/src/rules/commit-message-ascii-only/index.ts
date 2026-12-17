@@ -10,8 +10,8 @@ type Parsed = Partial<Pick<CommitBase, "body" | "footer" | "header" | "notes">>;
 // conventional-commits-parser がその行から footer 開始と判定し、
 // body が空文字列となって ASCII チェックが素通りする問題があるため、
 // footer / notes も検査対象に含める。
-const rule = ({ body, footer, header, notes }: Parsed): readonly [boolean, string?] => {
-  const noteText = (notes ?? []).flatMap((n) => [n.title, n.text]).join("\n");
+const rule = ({ body, footer, header, notes = [] }: Parsed): readonly [boolean, string?] => {
+  const noteText = notes.flatMap((n) => [n.title, n.text]).join("\n");
   const text = [header, body, footer, noteText].filter(Boolean).join("\n");
 
   if (!text) {
