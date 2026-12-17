@@ -513,8 +513,8 @@ importers:
         specifier: 26.6.12
         version: 26.6.12
       '@types/which':
-        specifier: 3.0.4
-        version: 3.0.4
+        specifier: 3.0.5
+        version: 3.0.5
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
@@ -2156,8 +2156,8 @@ packages:
   '@types/unist@3.0.3':
     resolution: {integrity: sha512-ko/gIFJRv177XgZsZcBwnqJN5x/Gien8qNOn0D5bQU/zAzVf9Zt3BlcUiLqhV9y4ARk0GbT3tnUiPNgnTXzc/Q==}
 
-  '@types/which@3.0.4':
-    resolution: {integrity: sha512-liyfuo/106JdlgSchJzXEQCVArk0CvevqPote8F8HgWgJ3dRCcTHgJIsLDuee0kxk/mhbInzIZk3QWSZJ8R+2w==}
+  '@types/which@3.0.5':
+    resolution: {integrity: sha512-0XNhxZVvA5qKrcZdhbnITGC1lLML2UWsZKu1inFl0eUTcfELLb6KP5boNuUIMjZGydoBdAcq6S6cPjBouNPrzA==}
 
   '@typescript-eslint/eslint-plugin@8.75.0':
     resolution: {integrity: sha512-v5P+L8ewNJEfnuJ7wxiSeBGsMc+iExY2nqAk5Yc57VPWBtZTh6PpNvnUlZ+KqqeWGPKjOe6S+aHkZVePCzrA/Q==}
@@ -6447,7 +6447,7 @@ snapshots:
 
   '@types/unist@3.0.3': {}
 
-  '@types/which@3.0.4': {}
+  '@types/which@3.0.5': {}
 
   '@typescript-eslint/eslint-plugin@8.75.0(@typescript-eslint/parser@8.75.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)':
     dependencies:
