@@ -58,7 +58,7 @@ extends:
 
 ## Available fragments
 
-- `hooks/commit-msg/commitlint.yaml`: runs `nozo-commitlint` (provided by `@nozomiishii/commitlint-config`)
+- `hooks/commit-msg/commitlint.yaml`: runs `commitlint` (requires `@commitlint/cli` in the consumer's `devDependencies` and a `commitlint.config.*` file)
 - `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
 - `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: runs [`git-harvest`](https://github.com/nozomiishii/git-harvest) via the `nozo-git-harvest` shim shipped by this package
 - `hooks/pre-commit/yaml.yaml`: fails the commit when staged files use the `.yml` extension (enforces `.yaml`)
@@ -90,8 +90,8 @@ Pick either the preset or cherry-picked fragments, not both.
 
 ### Rule 3: shim binaries are namespaced
 
-Bins are in a flat namespace. `commitlint-config` exposes its shim as `nozo-commitlint`, not `commitlint`, to avoid colliding with `@commitlint/cli`'s own bin.
+Bins are in a flat namespace. Auxiliary shims shipped by this package (currently `nozo-git-harvest`) are prefixed with `nozo-` to avoid colliding with the underlying tool's own bin.
 
-### Rule 4: each shim lives where its config package lives
+### Rule 4: do not duplicate shims
 
-Most runtime tools have their own `@nozomiishii/<x>-config` package, and that package ships the `nozo-<x>` shim (e.g. `@nozomiishii/commitlint-config` ships `nozo-commitlint`). `lefthook-config` itself is the exception: it composes a few auxiliary runtimes (currently `git-harvest`) that don't have a dedicated config package, so it ships those shims (`nozo-git-harvest`) directly. The principle is "one shim per runtime, owned by exactly one package"; never duplicate.
+Auxiliary runtimes without a dedicated config package (currently `git-harvest`) are wrapped by a single shim here (`nozo-git-harvest`). The principle is "one shim per runtime, owned by exactly one package"; never duplicate.

@@ -28,6 +28,7 @@
     "prepare": "pnpm -r run build && (test -n \"$CI\" || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 || lefthook install --force)"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
     "@nozomiishii/commitlint-config": "workspace:*",
     "@nozomiishii/lefthook-config": "workspace:*",
     "@nozomiishii/oxfmt-config": "workspace:*",

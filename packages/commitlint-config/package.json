@@ -17,12 +17,7 @@
     "url": "https://github.com/nozomiishii/configs.git",
     "directory": "packages/commitlint-config"
   },
-  "bin": {
-    "commitlint": "./bin/nozo-commitlint.js",
-    "nozo-commitlint": "./bin/nozo-commitlint.js"
-  },
   "files": [
-    "bin",
     "dist",
     "README.md"
   ],
@@ -46,11 +41,11 @@
     "tsc": "tsc"
   },
   "dependencies": {
-    "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@commitlint/types": "21.3.0"
   },
   "devDependencies": {
+    "@commitlint/cli": "21.3.0",
     "@commitlint/lint": "21.3.0",
     "@nozomiishii/eslint-config": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
@@ -60,6 +55,9 @@
     "tsdown": "0.23.10",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": "21.3.0"
   },
   "devEngines": {
     "packageManager": {

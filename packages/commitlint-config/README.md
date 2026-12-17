@@ -17,10 +17,10 @@ Shared [commitlint](https://commitlint.js.org) config.
 ## Install
 
 ```bash
-pnpm add -D @nozomiishii/commitlint-config
+pnpm add -D @commitlint/cli @nozomiishii/commitlint-config
 ```
 
-To use with `@commitlint/cli` directly or pass `--config` explicitly, create `commitlint.config.ts`:
+Create `commitlint.config.ts`:
 
 ```ts
 export default { extends: ["@nozomiishii/commitlint-config"] };
@@ -35,12 +35,7 @@ export default { extends: ["@nozomiishii/commitlint-config"] };
 
 ### Overriding rules
 
-The bin always lints with the bundled config. To override it, pass `--config`
-explicitly:
-
-```sh
-commitlint --config commitlint.config.ts --edit .git/COMMIT_EDITMSG
-```
+Override rules in `commitlint.config.ts`:
 
 ```ts
 // commitlint.config.ts
@@ -54,51 +49,15 @@ export default {
 };
 ```
 
-## Bin
-
-The package ships a bin named `commitlint` that wraps the pinned
-`@commitlint/cli`. It works zero-config: unless `--config` is passed explicitly,
-it always uses the bundled config and never reads the project's
-`commitlint.config.*` nor any home / global config (this prevents stale global
-configs from being picked up in projects without a config).
-
-`nozo-commitlint` is published as an alias for the same wrapper. Prefer it in
-git hooks and CI, where the command should be unambiguous about which binary it
-runs.
-
-### With mise (no package manager required)
-
-Projects without a package.json can install the bin via
-[mise](https://mise.jdx.dev)'s npm backend:
-
-```toml
-# mise.toml
-[tools]
-"npm:@nozomiishii/commitlint-config" = "latest"
-```
+## Usage
 
 ```sh
 # Lint the most recent commit
-commitlint --last --verbose
+pnpm exec commitlint --last --verbose
 
 # Lint a specific commit-msg file
-commitlint --edit .git/COMMIT_EDITMSG
+pnpm exec commitlint --edit .git/COMMIT_EDITMSG
 ```
-
-### With pnpm dlx
-
-The bin name differs from the package name, so to run it without adding the
-package to your `devDependencies`, pass `--package`:
-
-```sh
-pnpm --package=@nozomiishii/commitlint-config dlx nozo-commitlint --last --verbose
-```
-
-### npm's flat installs
-
-`@commitlint/cli` publishes a `commitlint` bin of its own. mise and pnpm expose
-only this package's bin, but npm hoists the transitive one into
-`node_modules/.bin` and it can win the name. Under npm, call `nozo-commitlint`.
 
 To wire it into a commit-msg git hook, see
 [`@nozomiishii/lefthook-config`](../lefthook-config).
