@@ -33,7 +33,7 @@
     "@nozomiishii/oxfmt-config": "workspace:*",
     "@nozomiishii/postinstall": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "npkill": "1.0.0",
     "oxfmt": "0.83.0"
   },

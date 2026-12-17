@@ -57,13 +57,13 @@
     "@nozomiishii/tsconfig": "workspace:*",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "tsdown": "0.23.10",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
-    "lefthook": "2.3.2"
+    "lefthook": "2.3.3"
   },
   "devEngines": {
     "packageManager": {
