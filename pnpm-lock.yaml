@@ -191,9 +191,6 @@ importers:
       '@nozomiishii/lefthook-config':
         specifier: workspace:*
         version: link:packages/lefthook-config
-      '@nozomiishii/markdownlint-cli2-config':
-        specifier: workspace:*
-        version: link:packages/markdownlint-cli2-config
       '@nozomiishii/oxfmt-config':
         specifier: workspace:*
         version: link:packages/oxfmt-config
@@ -206,9 +203,6 @@ importers:
       lefthook:
         specifier: 2.3.2
         version: 2.3.2
-      markdownlint-cli2:
-        specifier: 0.24.2
-        version: 0.24.2(supports-color@9.4.0)
       node:
         specifier: runtime:26.15.0
         version: runtime:26.15.0
