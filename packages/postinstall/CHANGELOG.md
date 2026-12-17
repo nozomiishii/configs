@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.10.0...@nozomiishii/postinstall-v2.11.0) (2026-12-17)
+
+### Miscellaneous
+
+- @nozomiishii/postinstall: Synchronize configs versions
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/postinstall-v2.9.0...@nozomiishii/postinstall-v2.10.0) (2026-12-16)
 
 ### Miscellaneous

@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v2.10.0...@nozomiishii/markdownlint-cli2-config-v2.11.0) (2026-12-17)
+
+### Miscellaneous
+
+- @nozomiishii/markdownlint-cli2-config: Synchronize configs versions
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/markdownlint-cli2-config-v2.9.0...@nozomiishii/markdownlint-cli2-config-v2.10.0) (2026-12-16)
 
 ### Miscellaneous

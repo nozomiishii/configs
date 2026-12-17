@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.10.0...@nozomiishii/oxfmt-config-v2.11.0) (2026-12-17)
+
+### Miscellaneous
+
+- update dependency oxfmt to v0.83.0 ([#3175](https://github.com/nozomiishii/configs/issues/3175)) ([eff77b4](https://github.com/nozomiishii/configs/commit/eff77b4f8a4d4848b8755ddaea80e227b0c7f06b))
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.9.0...@nozomiishii/oxfmt-config-v2.10.0) (2026-12-16)
 
 ### Miscellaneous

@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.10.0...@nozomiishii/eslint-config-v2.11.0) (2026-12-17)
+
+### Miscellaneous
+
+- update dependency eslint-plugin-jsdoc to v65.8.2 ([#3171](https://github.com/nozomiishii/configs/issues/3171)) ([c62c128](https://github.com/nozomiishii/configs/commit/c62c1286964e907c7d75f250cc28e98c871d785b))
+- update dependency eslint-plugin-unicorn to v81 ([#3162](https://github.com/nozomiishii/configs/issues/3162)) ([d67f493](https://github.com/nozomiishii/configs/commit/d67f493aa2d3eeaa46ba9d6a8c1e4267e0c8de0b))
+- update dependency typescript-eslint to v8.76.0 ([#3176](https://github.com/nozomiishii/configs/issues/3176)) ([42e01d7](https://github.com/nozomiishii/configs/commit/42e01d7cfb8ce76e546cec6d18cdb8982a11a735))
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.9.0...@nozomiishii/eslint-config-v2.10.0) (2026-12-16)
 
 ### Features
