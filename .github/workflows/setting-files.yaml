@@ -16,6 +16,7 @@ concurrency:
 jobs:
   format-check:
     runs-on: ubuntu-slim
+    timeout-minutes: 15
 
     permissions:
       contents: read # required by actions/checkout to fetch repository code
