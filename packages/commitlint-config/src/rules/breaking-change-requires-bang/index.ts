@@ -6,10 +6,10 @@ type Parsed = Partial<Pick<CommitBase, "header" | "notes">>;
 
 // 破壊的変更は header の `!` で宣言する。`BREAKING CHANGE:` footer 単独は禁止。
 // GitHub の squash commit では footer が畳まれて見えず、想定外の major bump を招くため。
-const rule = ({ header, notes }: Parsed): readonly [boolean, string?] => {
+const rule = ({ header, notes = [] }: Parsed): readonly [boolean, string?] => {
   // header は commitlint 側で trim されないため、偶発的な先頭空白を除いて bang を判定する。
   const hasBang = /^\w+(?:\([^)]*\))?!:/.test((header ?? "").trimStart());
-  const hasBreaking = (notes ?? []).some((note) => /^BREAKING[ -]CHANGE$/.test(note.title));
+  const hasBreaking = notes.some((note) => /^BREAKING[ -]CHANGE$/.test(note.title));
 
   return [
     !hasBreaking || hasBang,
