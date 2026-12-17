@@ -16,13 +16,15 @@
 
 ## インストール
 
-[`nozo`](../nozo) CLI を使う:
-
 ```bash
-pnpx nozo init
+pnpm add -D @nozomiishii/commitlint-config
 ```
 
-これで `@nozomiishii/commitlint-config` が pin で `devDependencies` に追加され、shared config を re-export する `commitlint.config.ts` が生成される。
+`@commitlint/cli` を直接使う場合や `--config` を明示する場合は `commitlint.config.ts` を作成する:
+
+```ts
+export default { extends: ["@nozomiishii/commitlint-config"] };
+```
 
 ## デフォルト挙動
 

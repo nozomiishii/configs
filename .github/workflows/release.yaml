@@ -24,9 +24,9 @@ jobs:
     uses: nozomiishii/workflows/.github/workflows/release-please.yaml@bf19a8e4ee241b830e947544bddc2206fe8f7d88 # v4.7.0
     with:
       # No umbrella tag exists (root `.` sets skip-github-release by design), but
-      # linked-versions syncs all components onto one commit, so the `nozo` tag reliably
+      # linked-versions syncs all components onto one commit, so the `eslint-config` tag reliably
       # pins the publish job to the release commit.
-      tag-component: packages/nozo
+      tag-component: packages/eslint-config
     secrets:
       OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 

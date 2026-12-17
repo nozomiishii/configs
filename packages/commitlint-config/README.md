@@ -16,14 +16,15 @@ Shared [commitlint](https://commitlint.js.org) config.
 
 ## Install
 
-Use the [`nozo`](../nozo) CLI:
-
 ```bash
-pnpx nozo init
+pnpm add -D @nozomiishii/commitlint-config
 ```
 
-This adds `@nozomiishii/commitlint-config` to your `devDependencies` (pinned)
-and writes a `commitlint.config.ts` that re-exports the shared config.
+To use with `@commitlint/cli` directly or pass `--config` explicitly, create `commitlint.config.ts`:
+
+```ts
+export default { extends: ["@nozomiishii/commitlint-config"] };
+```
 
 ## Defaults
 

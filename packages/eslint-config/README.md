@@ -16,17 +16,11 @@ Shared [eslint](https://eslint.org/) config.
 
 ## Install
 
-Use the [`nozo`](../nozo) CLI:
-
 ```bash
-pnpx nozo init
+pnpm add -D @nozomiishii/eslint-config eslint typescript
 ```
 
-This adds `@nozomiishii/eslint-config`, `eslint`, and `typescript` to your
-`devDependencies` (pinned), adds `eslint` / `lint` / `lint:fix` scripts, and
-writes an `eslint.config.ts` that composes the preset you pick.
-
-Pick from these presets:
+Pick from these presets in `eslint.config.ts`:
 
 - `nextjs`: web apps, with React / Next.js / Tailwind / Storybook
 - `tanstack-start`: web apps, with React / TanStack Start (Vite) / TanStack Query / Tailwind / Storybook
@@ -35,8 +29,8 @@ Pick from these presets:
 ## Presets
 
 Every preset builds on a shared `base` (the framework- and runtime-agnostic
-language foundation) and appends Prettier last. The generated
-`eslint.config.ts` spreads the preset you picked:
+language foundation) and appends Prettier last. Create `eslint.config.ts` and
+spread the preset you picked:
 
 ```ts
 import { defineConfig, node } from "@nozomiishii/eslint-config";

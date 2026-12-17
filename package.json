@@ -25,13 +25,12 @@
     "format": "pnpm oxfmt --check '!packages/**' .",
     "format:fix": "pnpm oxfmt '!packages/**' .",
     "oxfmt": "oxfmt",
-    "prepare": "pnpm -r run build && postinstall"
+    "prepare": "pnpm -r run build && (test -n \"$CI\" || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 || lefthook install --force)"
   },
   "devDependencies": {
     "@nozomiishii/commitlint-config": "workspace:*",
     "@nozomiishii/lefthook-config": "workspace:*",
     "@nozomiishii/oxfmt-config": "workspace:*",
-    "@nozomiishii/postinstall": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
     "lefthook": "2.3.3",
     "npkill": "1.0.0",

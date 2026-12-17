@@ -5,7 +5,5 @@
   "packages/lefthook-config": "2.11.0",
   "packages/oxfmt-config": "2.11.0",
   "packages/remark-config": "2.11.0",
-  "packages/tsconfig": "2.11.0",
-  "packages/postinstall": "2.11.0",
-  "packages/nozo": "2.11.0"
+  "packages/tsconfig": "2.11.0"
 }

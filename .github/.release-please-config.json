@@ -37,10 +37,6 @@
       "release-type": "node",
       "component": "@nozomiishii/oxfmt-config"
     },
-    "packages/postinstall": {
-      "release-type": "node",
-      "component": "@nozomiishii/postinstall"
-    },
     "packages/remark-config": {
       "release-type": "node",
       "component": "@nozomiishii/remark-config"
@@ -48,10 +44,6 @@
     "packages/tsconfig": {
       "release-type": "node",
       "component": "@nozomiishii/tsconfig"
-    },
-    "packages/nozo": {
-      "release-type": "node",
-      "component": "nozo"
     }
   },
 
@@ -65,10 +57,8 @@
         "@nozomiishii/eslint-config",
         "@nozomiishii/lefthook-config",
         "@nozomiishii/oxfmt-config",
-        "@nozomiishii/postinstall",
         "@nozomiishii/remark-config",
-        "@nozomiishii/tsconfig",
-        "nozo"
+        "@nozomiishii/tsconfig"
       ]
     }
   ]

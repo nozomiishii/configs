@@ -13,10 +13,14 @@ Shared [oxfmt](https://oxc.rs/docs/guide/usage/formatter) config.
 
 ## Install
 
-Use the [`nozo`](../nozo) CLI:
-
 ```bash
-pnpx nozo init
+pnpm add -D @nozomiishii/oxfmt-config oxfmt
+```
+
+Create `oxfmt.config.ts`:
+
+```typescript
+export { default } from "@nozomiishii/oxfmt-config";
 ```
 
 ## Customize
