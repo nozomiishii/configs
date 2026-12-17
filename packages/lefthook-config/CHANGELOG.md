@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.10.0...@nozomiishii/lefthook-config-v2.11.0) (2026-12-17)
+
+
+### Miscellaneous
+
+* update dependency lefthook to v2.3.3 ([#3172](https://github.com/nozomiishii/configs/issues/3172)) ([c2a1b53](https://github.com/nozomiishii/configs/commit/c2a1b5382ab007554929c5ca2927de8491e04ca0))
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.9.0...@nozomiishii/lefthook-config-v2.10.0) (2026-12-16)
 
 ### Miscellaneous

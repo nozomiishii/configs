@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v2.10.0...@nozomiishii/cspell-config-v2.11.0) (2026-12-17)
+
+
+### Miscellaneous
+
+* **@nozomiishii/cspell-config:** Synchronize configs versions
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/cspell-config-v2.9.0...@nozomiishii/cspell-config-v2.10.0) (2026-12-16)
 
 ### Miscellaneous

@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v2.10.0...@nozomiishii/prettier-config-v2.11.0) (2026-12-17)
+
+
+### Miscellaneous
+
+* update dependency prettier to v3.10.3 ([#3173](https://github.com/nozomiishii/configs/issues/3173)) ([274d221](https://github.com/nozomiishii/configs/commit/274d2214db8e7831bb5219384d40524be953f60b))
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/prettier-config-v2.9.0...@nozomiishii/prettier-config-v2.10.0) (2026-12-16)
 
 ### Miscellaneous

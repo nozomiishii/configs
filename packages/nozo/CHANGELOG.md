@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/nozomiishii/configs/compare/nozo-v2.10.0...nozo-v2.11.0) (2026-12-17)
+
+
+### Miscellaneous
+
+* update dependency @types/which to v3.0.5 ([#3169](https://github.com/nozomiishii/configs/issues/3169)) ([e66fb72](https://github.com/nozomiishii/configs/commit/e66fb726bd7a3d3a77f3710117f6d98273036331))
+
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/nozo-v2.9.0...nozo-v2.10.0) (2026-12-16)
 
 ### Miscellaneous
