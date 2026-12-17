@@ -1,0 +1,58 @@
+/**
+Scaffold remark config dependency into the consumer project.
+
+既定プリセットは `nozo-remark` と共通 CI（`recommended.yaml`）の双方で自動適用されるため、
+ルール上書きが不要なプロジェクトへ空の `.remarkrc.*` は生成しない。
+*/
+import { existsSync } from "node:fs";
+import { readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+export interface InitOptions {
+  cwd: string;
+}
+
+interface PackageJson {
+  devDependencies?: Record<string, string>;
+  name: string;
+  version: string;
+}
+
+export async function init({ cwd }: InitOptions): Promise<void> {
+  const root = packageRoot();
+
+  const selfPkg = JSON.parse(
+    await readFile(path.join(root, "package.json"), "utf-8"),
+  ) as PackageJson;
+
+  const targetPath = path.resolve(cwd, "package.json");
+  const target = JSON.parse(await readFile(targetPath, "utf-8")) as PackageJson;
+
+  target.devDependencies = {
+    ...target.devDependencies,
+    [selfPkg.name]: selfPkg.version,
+  };
+
+  await writeFile(targetPath, `${JSON.stringify(target, null, 2)}\n`);
+}
+
+/**
+bundle後のチャンク位置に依存せず、package.jsonのあるパッケージルートを探す。
+tsdownはinitを `dist/init-<hash>.js` へホイストするため `../../` が固定で使えない。
+*/
+function packageRoot(): string {
+  let dir = path.dirname(fileURLToPath(import.meta.url));
+
+  while (!existsSync(path.join(dir, "package.json"))) {
+    const parent = path.dirname(dir);
+
+    if (parent === dir) {
+      throw new Error("package.json not found");
+    }
+
+    dir = parent;
+  }
+
+  return dir;
+}

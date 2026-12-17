@@ -20,7 +20,12 @@
     "url": "https://github.com/nozomiishii/configs.git",
     "directory": "packages/remark-config"
   },
+  "bin": {
+    "nozo-remark": "./bin/nozo-remark.js",
+    "nozo-remark-init": "./bin/nozo-remark-init.js"
+  },
   "files": [
+    "bin",
     "dist",
     "README.md",
     "README.ja.md"
@@ -32,6 +37,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./init": {
+      "types": "./dist/init/index.d.ts",
+      "default": "./dist/init/index.js"
     }
   },
   "publishConfig": {
@@ -45,10 +54,13 @@
     "lint": "eslint --max-warnings=0 .",
     "lint:fix": "eslint --max-warnings=0 --fix .",
     "prepublishOnly": "pnpm run build",
+    "test": "vitest run",
     "tsc": "tsc"
   },
   "dependencies": {
     "@types/mdast": "4.0.4",
+    "markdown-extensions": "2.0.0",
+    "remark": "15.0.1",
     "remark-frontmatter": "5.0.0",
     "remark-gfm": "4.0.1",
     "remark-lint": "10.0.1",
@@ -56,20 +68,19 @@
     "remark-lint-heading-increment": "4.0.1",
     "remark-lint-no-multiple-toplevel-headings": "4.0.1",
     "unified": "11.0.5",
+    "unified-engine": "11.3.0",
     "unified-lint-rule": "3.0.1",
-    "unist-util-visit": "5.2.0"
+    "unist-util-visit": "5.2.0",
+    "vfile": "6.0.3"
   },
   "devDependencies": {
     "@nozomiishii/eslint-config": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
     "@types/node": "26.6.12",
     "eslint": "10.17.0",
-    "remark-cli": "12.0.1",
     "tsdown": "0.23.10",
-    "typescript": "6.0.3"
-  },
-  "peerDependencies": {
-    "remark-cli": "12.0.1"
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "packageManager": {

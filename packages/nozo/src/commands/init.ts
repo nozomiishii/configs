@@ -5,6 +5,7 @@ import { init as initLefthook } from "@nozomiishii/lefthook-config/init";
 import { init as initOxfmt } from "@nozomiishii/oxfmt-config/init";
 import { init as initPostinstall } from "@nozomiishii/postinstall/init";
 import { init as initPrettier } from "@nozomiishii/prettier-config/init";
+import { init as initRemark } from "@nozomiishii/remark-config/init";
 import { defineCommand } from "citty";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -104,6 +105,11 @@ export const tools = {
     description: "Code formatting via Prettier",
     label: "@nozomiishii/prettier-config",
     run: initPrettier,
+  },
+  remark: {
+    description: "Markdown linting via remark",
+    label: "@nozomiishii/remark-config",
+    run: initRemark,
   },
 } as const satisfies Record<string, Tool>;
 

@@ -30,7 +30,7 @@ pnpx nozo init
 
 ## プリセット全体を使う
 
-`lefthook.yaml`:
+`lefthook.yaml`（`commitlint` と `remark` のフックを動かすため、利用側の `devDependencies` に `@nozomiishii/commitlint-config` と `@nozomiishii/remark-config` が必要です）:
 
 ```yaml
 extends:
@@ -58,6 +58,7 @@ extends:
 - `hooks/commit-msg/commitlint.yaml`: `nozo-commitlint`（`@nozomiishii/commitlint-config` が提供）を実行
 - `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
 - `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: このパッケージが提供する `nozo-git-harvest` shim 経由で [`git-harvest`](https://github.com/nozomiishii/git-harvest) を実行
+- `hooks/pre-commit/remark.yaml`: ステージした `.md` ファイルに対して `nozo-remark`（`@nozomiishii/remark-config` が提供）を実行
 - `hooks/pre-commit/yaml.yaml`: ステージしたファイルが `.yml` 拡張子だった場合にコミットを失敗させる（`.yaml` を強制）
 
 ## 設定を書く際のルール（重要）

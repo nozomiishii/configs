@@ -14,7 +14,7 @@ Markdown の文書規約チェックには `@nozomiishii/remark-config`（remark
 
 ## 方針
 
-- `@nozomiishii/remark-config` は共有プリセットのみを提供し、利用側が `remark-cli` と `.remarkrc.js` を組み合わせて検査します。
+- `@nozomiishii/remark-config` は共有プリセットと実行 CLI（`nozo-remark`）を提供し、`.remarkrc.*` が無いリポジトリでも既定プリセットで検査できる。
 - 整形や自動修正は扱わず検査専用とし、ルールはすべて `error`（fatal）で登録して `--frail` なしで終了コード 1 になるようにします。
 - ルールを局所的に許可したい場合は、対象フォルダにサブフォルダ用の `.remarkrc.js` を置くか、`<!--lint disable <rule>-->` コメントを使います。
 
@@ -37,7 +37,6 @@ Markdown の文書規約チェックには `@nozomiishii/remark-config`（remark
 
 - ESLint のようにルート設定ファイル 1 箇所で単一ファイルごとの例外を一覧管理することはできません。サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットを再度読み込んで上書きする必要があります。
 - `remark-lint` にはピンポイントの自動修正（`--fix`）が無く、違反は手動またはエージェントで修正します。
-- 共通 CI から `--no-config --use` で実行する場合、リポジトリ内の `.remarkrc.js` は参照されず、`<!--lint disable ...-->` コメントのみが例外として機能します。
 
 ## 見直しのタイミング
 

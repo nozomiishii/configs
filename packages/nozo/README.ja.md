@@ -33,6 +33,7 @@ npx -y nozo@latest init
 | [@nozomiishii/oxfmt-config](../oxfmt-config) | oxfmt preset |
 | [@nozomiishii/postinstall](../postinstall) | postinstall scaffolder |
 | [@nozomiishii/prettier-config](../prettier-config) | Prettier preset |
+| [@nozomiishii/remark-config](../remark-config) | remark による Markdown lint |
 | [@nozomiishii/tsconfig](../tsconfig) | TSConfig preset |
 
 ## License

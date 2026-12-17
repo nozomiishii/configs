@@ -16,53 +16,45 @@
 
 ## インストール
 
+[`nozo`](../nozo) CLI を使う:
+
 ```bash
-pnpm add -D remark-cli @nozomiishii/remark-config
+pnpx nozo init
 ```
+
+これで `@nozomiishii/remark-config` が pin で `devDependencies` に追加される。
 
 ## 使い方
 
-`.remarkrc.js` を作成する（`package.json` に `"type": "module"` が必要。`remark-cli` は `.remarkrc.ts` を自動検出しない）:
-
-```js
-export { default } from "@nozomiishii/remark-config";
-```
-
-`package.json` の `scripts` に追加する（プリセット内のルールは error 設定のため `--frail` は不要。単一ファイル指定時に Markdown 本文が標準出力へ流れないよう `--no-stdout` を付ける）:
-
-```json
-{
-  "scripts": {
-    "remark": "remark --no-stdout",
-    "lint:md": "pnpm remark ."
-  }
-}
-```
+このパッケージは `nozo-remark` CLI を同梱しており、`.remarkrc.*` が無いリポジトリでは `@nozomiishii/remark-config` を既定プリセットとしてそのまま検査できる。ルール上書きが不要なら設定ファイルは置かなくてよい。
 
 検査を実行する（`dist/` などの生成物を除外したい場合は `.remarkignore` を置く）:
 
 ```bash
-pnpm lint:md
-pnpm remark README.md
+pnpm exec nozo-remark
+pnpm exec nozo-remark README.md
+pnpm exec nozo-remark --verbose -- README.md
 ```
+
+[`@nozomiishii/lefthook-config`](../lefthook-config) の `pre-commit` フック向けに、`nozo-remark --stdin0` で `git diff -z` からの NUL 区切りパスを受け取り、シンボリックリンクを除外して検査できる。オプション一覧は `pnpm exec nozo-remark --help` を参照。
 
 ## カスタマイズ
 
-ルートまたは対象サブフォルダに `.remarkrc.js` を置くと、配下の Markdown に適用するルールを上書きできる（サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットも一緒に読み込む）:
+ルートまたは対象サブフォルダに `.remarkrc.mjs`（`package.json` に `"type": "module"` がある場合は `.remarkrc.js` も可）を置くと、配下の Markdown に適用するルールを上書きできる（サブフォルダの設定は親を自動継承しないため、ベースプリセットも一緒に読み込む）:
 
 ```text
 repo/
-├── .remarkrc.js              ← repo 全体のデフォルト
-├── README.md                 ← ルートの .remarkrc.js が効く
+├── .remarkrc.mjs             ← repo 全体のデフォルト
+├── README.md                 ← ルートの .remarkrc.mjs が効く
 └── docs/
-    ├── guide.md              ← ルートの .remarkrc.js が効く
+    ├── guide.md              ← ルートの .remarkrc.mjs が効く
     └── legal/
-        ├── .remarkrc.js      ← docs/legal/ 配下はこっちだけ効く
+        ├── .remarkrc.mjs     ← docs/legal/ 配下はこっちだけ効く
         └── terms.md          ← no-ordered-list が off になる
 ```
 
 ```js
-// 例: docs/legal/.remarkrc.js
+// 例: docs/legal/.remarkrc.mjs
 import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";
 
 export default {

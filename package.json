@@ -32,6 +32,7 @@
     "@nozomiishii/lefthook-config": "workspace:*",
     "@nozomiishii/oxfmt-config": "workspace:*",
     "@nozomiishii/postinstall": "workspace:*",
+    "@nozomiishii/remark-config": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
     "lefthook": "2.3.3",
     "npkill": "1.0.0",

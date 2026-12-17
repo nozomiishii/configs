@@ -39,7 +39,7 @@ without requiring consumers to add them as direct dependencies.
 
 ## Use the full preset
 
-`lefthook.yaml`:
+`lefthook.yaml` (requires `@nozomiishii/commitlint-config` and `@nozomiishii/remark-config` in consumer `devDependencies` for the commitlint and remark hooks):
 
 ```yaml
 extends:
@@ -67,6 +67,7 @@ extends:
 - `hooks/commit-msg/commitlint.yaml`: runs `nozo-commitlint` (provided by `@nozomiishii/commitlint-config`)
 - `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
 - `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: runs [`git-harvest`](https://github.com/nozomiishii/git-harvest) via the `nozo-git-harvest` shim shipped by this package
+- `hooks/pre-commit/remark.yaml`: runs `nozo-remark` (provided by `@nozomiishii/remark-config`) on staged `.md` files
 - `hooks/pre-commit/yaml.yaml`: fails the commit when staged files use the `.yml` extension (enforces `.yaml`)
 
 ## Authoring rules (important)

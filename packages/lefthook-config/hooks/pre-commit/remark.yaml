@@ -1,0 +1,9 @@
+pre-commit:
+  jobs:
+    # `{staged_files}` は unquoted で展開され空白入りファイル名を破壊するため、
+    # git diff -z を pipe して --stdin0 で受ける。
+    - name: remark
+      glob:
+        - "*.md"
+        - "**/*.md"
+      run: git diff --cached --name-only --diff-filter=ACMR -z -- '*.md' | node_modules/.bin/nozo-remark --stdin0

@@ -16,53 +16,45 @@ Shared [remark](https://remark.js.org) lint preset.
 
 ## Install
 
+Use the [`nozo`](../nozo) CLI:
+
 ```bash
-pnpm add -D remark-cli @nozomiishii/remark-config
+pnpx nozo init
 ```
+
+This adds `@nozomiishii/remark-config` (pinned) to `devDependencies`.
 
 ## Usage
 
-Create `.remarkrc.js` (requires `"type": "module"` in `package.json`; `remark-cli` does not auto-detect `.remarkrc.ts`):
-
-```js
-export { default } from "@nozomiishii/remark-config";
-```
-
-Add scripts to `package.json` (rules in the preset are set to error so `--frail` is not needed; `--no-stdout` prevents printing the full Markdown document when checking a single file):
-
-```json
-{
-  "scripts": {
-    "remark": "remark --no-stdout",
-    "lint:md": "pnpm remark ."
-  }
-}
-```
+This package ships the `nozo-remark` CLI, which uses `@nozomiishii/remark-config` as the fallback preset when no `.remarkrc.*` file is present. No config file is required unless you want to override rules.
 
 Run checks (add `.remarkignore` if you want to exclude generated directories such as `dist/`):
 
 ```bash
-pnpm lint:md
-pnpm remark README.md
+pnpm exec nozo-remark
+pnpm exec nozo-remark README.md
+pnpm exec nozo-remark --verbose -- README.md
 ```
+
+For `pre-commit` hooks via [`@nozomiishii/lefthook-config`](../lefthook-config), `nozo-remark --stdin0` accepts NUL-delimited file paths from `git diff -z` and skips symlinks. Run `pnpm exec nozo-remark --help` for options.
 
 ## Customize
 
-Place a `.remarkrc.js` in the project root or in a subfolder to override rules for files under that directory (a subfolder `.remarkrc.js` replaces rather than merges parent configs, so include the base preset as well):
+Place a `.remarkrc.mjs` (or `.remarkrc.js` when `"type": "module"` is set in `package.json`) in the project root or in a subfolder to override rules for files under that directory (a subfolder config replaces rather than merges parent configs, so include the base preset as well):
 
 ```text
 repo/
-├── .remarkrc.js              <- default for the repo
-├── README.md                 <- uses root .remarkrc.js
+├── .remarkrc.mjs             <- default for the repo
+├── README.md                 <- uses root .remarkrc.mjs
 └── docs/
-    ├── guide.md              <- uses root .remarkrc.js
+    ├── guide.md              <- uses root .remarkrc.mjs
     └── legal/
-        ├── .remarkrc.js      <- only this config applies under docs/legal/
+        ├── .remarkrc.mjs     <- only this config applies under docs/legal/
         └── terms.md          <- no-ordered-list is disabled here
 ```
 
 ```js
-// Example: docs/legal/.remarkrc.js
+// Example: docs/legal/.remarkrc.mjs
 import remarkConfig, { noOrderedList } from "@nozomiishii/remark-config";
 
 export default {
