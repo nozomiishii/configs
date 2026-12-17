@@ -19,22 +19,19 @@
     "directory": "packages/lefthook-config"
   },
   "bin": {
-    "nozo-git-harvest": "./bin/nozo-git-harvest.js",
-    "nozo-lefthook-init": "./bin/nozo-lefthook-init.js"
+    "nozo-git-harvest": "./bin/nozo-git-harvest.js"
   },
   "files": [
     "bin",
     "dist",
     "hooks",
     "recommended.yaml",
-    "starter.yaml",
     "README.md"
   ],
   "type": "module",
   "main": "recommended.yaml",
   "exports": {
-    ".": "./recommended.yaml",
-    "./init": "./dist/init/index.js"
+    ".": "./recommended.yaml"
   },
   "publishConfig": {
     "access": "public",
@@ -46,7 +43,6 @@
     "format": "pnpm oxfmt . --check",
     "lint": "eslint --max-warnings=0 .",
     "prepublishOnly": "pnpm run build",
-    "test": "vitest run",
     "tsc": "tsc"
   },
   "dependencies": {
@@ -59,8 +55,7 @@
     "eslint": "10.17.0",
     "lefthook": "2.3.3",
     "tsdown": "0.23.10",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
     "lefthook": "2.3.3"

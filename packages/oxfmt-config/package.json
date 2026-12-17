@@ -17,21 +17,15 @@
     "url": "https://github.com/nozomiishii/configs.git",
     "directory": "packages/oxfmt-config"
   },
-  "bin": {
-    "nozo-oxfmt-init": "./bin/nozo-oxfmt-init.js"
-  },
   "files": [
-    "bin",
     "dist",
-    "starter.ts",
     "README.md"
   ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js",
-    "./init": "./dist/init/index.js"
+    ".": "./dist/index.js"
   },
   "publishConfig": {
     "access": "public",
@@ -43,7 +37,6 @@
     "format": "pnpm oxfmt . --check",
     "lint": "eslint --max-warnings=0 .",
     "prepublishOnly": "pnpm run build",
-    "test": "vitest run",
     "tsc": "tsc"
   },
   "devDependencies": {
@@ -53,8 +46,7 @@
     "eslint": "10.17.0",
     "oxfmt": "0.83.0",
     "tsdown": "0.23.10",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
     "oxfmt": "0.83.0"

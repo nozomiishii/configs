@@ -21,15 +21,9 @@ or cherry-pick individual fragments.
 
 ## Install
 
-Use the [`nozo`](../nozo) CLI:
-
 ```sh
-pnpx nozo init
+pnpm add -D lefthook @nozomiishii/lefthook-config
 ```
-
-This adds `lefthook` and `@nozomiishii/lefthook-config` to your
-`devDependencies` (pinned) and writes a `lefthook.yaml` that extends the
-recommended preset.
 
 Auxiliary runtimes (currently `git-harvest`, used by the
 `cleanup-worktrees-and-branches` post-merge fragment) are wrapped by
@@ -98,16 +92,6 @@ Pick either the preset or cherry-picked fragments, not both.
 
 Bins are in a flat namespace. `commitlint-config` exposes its shim as `nozo-commitlint`, not `commitlint`, to avoid colliding with `@commitlint/cli`'s own bin.
 
-### Rule 4: hooks invoke shims directly, not via `nozo`
-
-```yaml
-# fast path
-run: node_modules/.bin/nozo-commitlint --edit "{1}"
-
-# extra spawn (lefthook -> nozo -> shim -> commitlint)
-run: node_modules/.bin/nozo run commitlint --edit "{1}"
-```
-
-### Rule 5: each shim lives where its config package lives
+### Rule 4: each shim lives where its config package lives
 
 Most runtime tools have their own `@nozomiishii/<x>-config` package, and that package ships the `nozo-<x>` shim (e.g. `@nozomiishii/commitlint-config` ships `nozo-commitlint`). `lefthook-config` itself is the exception: it composes a few auxiliary runtimes (currently `git-harvest`) that don't have a dedicated config package, so it ships those shims (`nozo-git-harvest`) directly. The principle is "one shim per runtime, owned by exactly one package"; never duplicate.

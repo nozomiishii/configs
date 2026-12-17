@@ -19,21 +19,18 @@
   },
   "bin": {
     "commitlint": "./bin/nozo-commitlint.js",
-    "nozo-commitlint": "./bin/nozo-commitlint.js",
-    "nozo-commitlint-init": "./bin/nozo-commitlint-init.js"
+    "nozo-commitlint": "./bin/nozo-commitlint.js"
   },
   "files": [
     "bin",
     "dist",
-    "starter.ts",
     "README.md"
   ],
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js",
-    "./init": "./dist/init/index.js"
+    ".": "./dist/index.js"
   },
   "publishConfig": {
     "access": "public",

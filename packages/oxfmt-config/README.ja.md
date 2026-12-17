@@ -13,10 +13,14 @@
 
 ## インストール
 
-[`nozo`](../nozo) CLI を使う:
-
 ```bash
-pnpx nozo init
+pnpm add -D @nozomiishii/oxfmt-config oxfmt
+```
+
+`oxfmt.config.ts` を作成する:
+
+```typescript
+export { default } from "@nozomiishii/oxfmt-config";
 ```
 
 ## カスタマイズ

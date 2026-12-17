@@ -18,16 +18,10 @@
     "url": "https://github.com/nozomiishii/configs.git",
     "directory": "packages/eslint-config"
   },
-  "bin": {
-    "nozo-eslint-init": "./bin/nozo-eslint-init.js"
-  },
   "files": [
-    "bin",
-    "dist",
     "index.ts",
     "presets",
     "rules",
-    "starters",
     "types",
     "utils",
     "eslint-typegen.d.ts",
@@ -37,15 +31,13 @@
   "type": "module",
   "main": "index.ts",
   "exports": {
-    ".": "./index.ts",
-    "./init": "./dist/init/index.js"
+    ".": "./index.ts"
   },
   "publishConfig": {
     "access": "public",
     "provenance": true
   },
   "scripts": {
-    "build": "tsdown",
     "check:ts": "tsc",
     "dev": "pnpm typegen && eslint --inspect-config",
     "eslint": "eslint --max-warnings=0",
@@ -54,8 +46,6 @@
     "lint": "pnpm eslint .",
     "lint:fix": "pnpm eslint . --fix",
     "prepare": "pnpm run typegen",
-    "prepublishOnly": "pnpm run build",
-    "test": "vitest run",
     "typegen": "node --import @swc-node/register/esm-register scripts/typegen.ts"
   },
   "dependencies": {
@@ -97,9 +87,7 @@
   },
   "devDependencies": {
     "eslint": "10.17.0",
-    "tsdown": "0.23.10",
-    "typescript": "6.0.3",
-    "vitest": "5.1.2"
+    "typescript": "6.0.3"
   },
   "peerDependencies": {
     "eslint": "10.17.0",

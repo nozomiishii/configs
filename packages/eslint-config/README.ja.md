@@ -16,15 +16,11 @@
 
 ## インストール
 
-[`nozo`](../nozo) CLI を使う:
-
 ```bash
-pnpx nozo init
+pnpm add -D @nozomiishii/eslint-config eslint typescript
 ```
 
-これで `@nozomiishii/eslint-config` / `eslint` / `typescript` が pin で `devDependencies` に追加され、`eslint` / `lint` / `lint:fix` の scripts が追加され、選んだ preset を compose する `eslint.config.ts` が生成される。
-
-preset は次から選ぶ:
+`eslint.config.ts` で使う preset を次から選ぶ:
 
 - `nextjs`: React / Next.js / Tailwind / Storybook 込みの web アプリ向け
 - `tanstack-start`: React / TanStack Start (Vite) / TanStack Query / Tailwind / Storybook 込みの web アプリ向け
@@ -32,7 +28,7 @@ preset は次から選ぶ:
 
 ## preset
 
-どの preset も共有の `base`（フレームワーク・ランタイム非依存の言語土台）を元に組み、末尾でそれぞれ prettier を一度だけ付ける。生成された `eslint.config.ts` は選んだ preset を spread する:
+どの preset も共有の `base`（フレームワーク・ランタイム非依存の言語土台）を元に組み、末尾でそれぞれ prettier を一度だけ付ける。`eslint.config.ts` を作成して選んだ preset を spread する:
 
 ```ts
 import { defineConfig, node } from "@nozomiishii/eslint-config";

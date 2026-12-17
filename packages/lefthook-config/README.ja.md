@@ -18,13 +18,9 @@
 
 ## インストール
 
-[`nozo`](../nozo) CLI を使う:
-
 ```sh
-pnpx nozo init
+pnpm add -D lefthook @nozomiishii/lefthook-config
 ```
-
-これで `lefthook` と `@nozomiishii/lefthook-config` が pin で `devDependencies` に追加され、推奨プリセットを extend する `lefthook.yaml` が生成される。
 
 補助的なランタイム（現在は `cleanup-worktrees-and-branches` post-merge フラグメントで使う `git-harvest`）は、このパッケージの `bin` フィールドが提供する shim でラップされており、利用側が直接 dependency に追加しなくても `node_modules/.bin/nozo-*` として公開されます。
 
@@ -89,16 +85,6 @@ extends:
 
 bin はフラットな namespace に置かれます。`commitlint-config` は `@commitlint/cli` の bin と衝突しないよう、shim を `commitlint` ではなく `nozo-commitlint` として公開しています。
 
-### Rule 4: hooks は `nozo` 経由ではなく shim を直接呼ぶ
-
-```yaml
-# 速い経路
-run: node_modules/.bin/nozo-commitlint --edit "{1}"
-
-# 余分な spawn が発生する経路（lefthook -> nozo -> shim -> commitlint）
-run: node_modules/.bin/nozo run commitlint --edit "{1}"
-```
-
-### Rule 5: 各 shim は対応する config パッケージに同梱する
+### Rule 4: 各 shim は対応する config パッケージに同梱する
 
 ほとんどのランタイムツールは専用の `@nozomiishii/<x>-config` パッケージを持ち、その中に `nozo-<x>` shim を同梱しています（例: `@nozomiishii/commitlint-config` には `nozo-commitlint` が同梱）。`lefthook-config` だけは例外で、専用 config パッケージを持たない補助ランタイム（現在は `git-harvest`）を組み合わせるため、その shim（`nozo-git-harvest`）を自身で同梱しています。原則は「各ランタイムにつき shim は 1 つ、所有者は 1 つのパッケージだけ」で、重複は作らないこと。
