@@ -25,10 +25,6 @@
       "release-type": "node",
       "component": "@nozomiishii/commitlint-config"
     },
-    "packages/cspell-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/cspell-config"
-    },
     "packages/eslint-config": {
       "release-type": "node",
       "component": "@nozomiishii/eslint-config"
@@ -37,10 +33,6 @@
       "release-type": "node",
       "component": "@nozomiishii/lefthook-config"
     },
-    "packages/markdownlint-cli2-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/markdownlint-cli2-config"
-    },
     "packages/oxfmt-config": {
       "release-type": "node",
       "component": "@nozomiishii/oxfmt-config"
@@ -48,10 +40,6 @@
     "packages/postinstall": {
       "release-type": "node",
       "component": "@nozomiishii/postinstall"
-    },
-    "packages/prettier-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/prettier-config"
     },
     "packages/remark-config": {
       "release-type": "node",
@@ -74,13 +62,10 @@
       "components": [
         "configs",
         "@nozomiishii/commitlint-config",
-        "@nozomiishii/cspell-config",
         "@nozomiishii/eslint-config",
         "@nozomiishii/lefthook-config",
-        "@nozomiishii/markdownlint-cli2-config",
         "@nozomiishii/oxfmt-config",
         "@nozomiishii/postinstall",
-        "@nozomiishii/prettier-config",
         "@nozomiishii/remark-config",
         "@nozomiishii/tsconfig",
         "nozo"

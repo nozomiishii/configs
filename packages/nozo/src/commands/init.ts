@@ -4,7 +4,6 @@ import { init as initEslint, type PresetId } from "@nozomiishii/eslint-config/in
 import { init as initLefthook } from "@nozomiishii/lefthook-config/init";
 import { init as initOxfmt } from "@nozomiishii/oxfmt-config/init";
 import { init as initPostinstall } from "@nozomiishii/postinstall/init";
-import { init as initPrettier } from "@nozomiishii/prettier-config/init";
 import { defineCommand } from "citty";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
@@ -100,18 +99,11 @@ export const tools = {
     label: "@nozomiishii/postinstall",
     run: initPostinstall,
   },
-  prettier: {
-    description: "Code formatting via Prettier",
-    label: "@nozomiishii/prettier-config",
-    run: initPrettier,
-  },
 } as const satisfies Record<string, Tool>;
 
 export type ToolId = keyof typeof tools;
 
 export const toolIds = Object.keys(tools) as ToolId[];
-
-export const defaultToolIds = toolIds.filter((id) => id !== "prettier");
 
 export async function resolvePackageManager(
   cwd: string,
@@ -145,7 +137,7 @@ const initCommand = defineCommand({
     p.intro("nozo init");
 
     const selected = await p.multiselect<ToolId>({
-      initialValues: defaultToolIds,
+      initialValues: toolIds,
       message: "Which tools do you want to set up?",
       options: toolIds.map((id) => ({
         hint: tools[id].description,
