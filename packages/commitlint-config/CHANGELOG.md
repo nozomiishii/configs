@@ -2,10 +2,9 @@
 
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v2.10.0...@nozomiishii/commitlint-config-v2.11.0) (2026-12-17)
 
-
 ### Miscellaneous
 
-* update dependency eslint-plugin-unicorn to v81 ([#3162](https://github.com/nozomiishii/configs/issues/3162)) ([d67f493](https://github.com/nozomiishii/configs/commit/d67f493aa2d3eeaa46ba9d6a8c1e4267e0c8de0b))
+- update dependency eslint-plugin-unicorn to v81 ([#3162](https://github.com/nozomiishii/configs/issues/3162)) ([d67f493](https://github.com/nozomiishii/configs/commit/d67f493aa2d3eeaa46ba9d6a8c1e4267e0c8de0b))
 
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/commitlint-config-v2.9.0...@nozomiishii/commitlint-config-v2.10.0) (2026-12-16)
 

@@ -2,10 +2,9 @@
 
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/remark-config-v2.10.0...@nozomiishii/remark-config-v2.11.0) (2026-12-17)
 
-
 ### Features
 
-* add heading lint rules to remark-config ([#3168](https://github.com/nozomiishii/configs/issues/3168)) ([3891183](https://github.com/nozomiishii/configs/commit/389118305c1dcc70dcc6e4f0ae3dc375ade0f981))
+- add heading lint rules to remark-config ([#3168](https://github.com/nozomiishii/configs/issues/3168)) ([3891183](https://github.com/nozomiishii/configs/commit/389118305c1dcc70dcc6e4f0ae3dc375ade0f981))
 
 ## [2.10.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/remark-config-v2.9.0...@nozomiishii/remark-config-v2.10.0) (2026-12-16)
 
