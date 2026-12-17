@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@commitlint/cli':
+        specifier: 21.3.0
+        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@nozomiishii/commitlint-config':
         specifier: workspace:*
         version: link:packages/commitlint-config
@@ -212,9 +215,6 @@ importers:
 
   packages/commitlint-config:
     dependencies:
-      '@commitlint/cli':
-        specifier: 21.3.0
-        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@commitlint/config-conventional':
         specifier: 21.3.0
         version: 21.3.0
@@ -222,6 +222,9 @@ importers:
         specifier: 21.3.0
         version: 21.3.0
     devDependencies:
+      '@commitlint/cli':
+        specifier: 21.3.0
+        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
       '@commitlint/lint':
         specifier: 21.3.0
         version: 21.3.0

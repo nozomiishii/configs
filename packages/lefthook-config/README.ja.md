@@ -51,7 +51,7 @@ extends:
 
 ## 利用可能なフラグメント
 
-- `hooks/commit-msg/commitlint.yaml`: `nozo-commitlint`（`@nozomiishii/commitlint-config` が提供）を実行
+- `hooks/commit-msg/commitlint.yaml`: `commitlint`（利用側の `devDependencies` にある `@commitlint/cli` と `commitlint.config.*`）を実行
 - `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
 - `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: このパッケージが提供する `nozo-git-harvest` shim 経由で [`git-harvest`](https://github.com/nozomiishii/git-harvest) を実行
 - `hooks/pre-commit/yaml.yaml`: ステージしたファイルが `.yml` 拡張子だった場合にコミットを失敗させる（`.yaml` を強制）
@@ -83,8 +83,8 @@ extends:
 
 ### Rule 3: shim のバイナリは namespace 付きにする
 
-bin はフラットな namespace に置かれます。`commitlint-config` は `@commitlint/cli` の bin と衝突しないよう、shim を `commitlint` ではなく `nozo-commitlint` として公開しています。
+bin はフラットな namespace に置かれます。このパッケージが同梱する補助ツールの shim（現在は `nozo-git-harvest`）は、元ツール自身の bin と衝突しないよう `nozo-` プレフィックスを付けて公開しています。
 
-### Rule 4: 各 shim は対応する config パッケージに同梱する
+### Rule 4: shim を重複させない
 
-ほとんどのランタイムツールは専用の `@nozomiishii/<x>-config` パッケージを持ち、その中に `nozo-<x>` shim を同梱しています（例: `@nozomiishii/commitlint-config` には `nozo-commitlint` が同梱）。`lefthook-config` だけは例外で、専用 config パッケージを持たない補助ランタイム（現在は `git-harvest`）を組み合わせるため、その shim（`nozo-git-harvest`）を自身で同梱しています。原則は「各ランタイムにつき shim は 1 つ、所有者は 1 つのパッケージだけ」で、重複は作らないこと。
+専用 config パッケージを持たない補助ランタイム（現在は `git-harvest`）は、このパッケージに 1 つだけ shim（`nozo-git-harvest`）を置いています。原則は「各ランタイムにつき shim は 1 つ、所有者は 1 つのパッケージだけ」で、重複は作らないこと。
