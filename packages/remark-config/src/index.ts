@@ -3,6 +3,8 @@ import remarkFrontmatter from "remark-frontmatter";
 import remarkGfm from "remark-gfm";
 import remarkLint from "remark-lint";
 import remarkLintFencedCodeFlag from "remark-lint-fenced-code-flag";
+import remarkLintHeadingIncrement from "remark-lint-heading-increment";
+import remarkLintNoMultipleToplevelHeadings from "remark-lint-no-multiple-toplevel-headings";
 import { noEmDash } from "./rules/no-em-dash";
 import { noOrderedList } from "./rules/no-ordered-list";
 import { noRawEncodedUrl } from "./rules/no-raw-encoded-url";
@@ -21,6 +23,8 @@ const preset: Preset = {
     remarkGfm,
     remarkLint,
     [remarkLintFencedCodeFlag, ["error"]],
+    [remarkLintHeadingIncrement, ["error"]],
+    [remarkLintNoMultipleToplevelHeadings, ["error"]],
     [noEmDash, ["error"]],
     [noOrderedList, ["error"]],
     [noRawEncodedUrl, ["error"]],
@@ -30,4 +34,12 @@ const preset: Preset = {
 
 export default preset;
 
-export { noEmDash, noOrderedList, noRawEncodedUrl, noStrong, remarkLintFencedCodeFlag };
+export {
+  noEmDash,
+  noOrderedList,
+  noRawEncodedUrl,
+  noStrong,
+  remarkLintFencedCodeFlag,
+  remarkLintHeadingIncrement,
+  remarkLintNoMultipleToplevelHeadings,
+};
