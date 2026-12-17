@@ -53,6 +53,8 @@
     "remark-gfm": "4.0.1",
     "remark-lint": "10.0.1",
     "remark-lint-fenced-code-flag": "4.2.0",
+    "remark-lint-heading-increment": "4.0.1",
+    "remark-lint-no-multiple-toplevel-headings": "4.0.1",
     "unified": "11.0.5",
     "unified-lint-rule": "3.0.1",
     "unist-util-visit": "5.2.0"

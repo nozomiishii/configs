@@ -95,6 +95,20 @@ Requires a language flag such as `ts`, `bash`, or `text` on fenced code blocks v
 
 - Specifying a language enables proper syntax highlighting in Markdown previews and editors.
 
+### `heading-increment`
+
+Disallows skipping heading levels (for example, jumping from `##` directly to `####`) and enforces stepping down one level at a time via [`remark-lint-heading-increment`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-heading-increment).
+
+- Skipped heading levels break document outlines and table-of-contents hierarchy.
+- Documents that start at `##` or contain multiple sibling `##` headings are allowed.
+
+### `no-multiple-toplevel-headings`
+
+Disallows more than one top-level heading (`#`) per document and encourages using `##` or deeper for subsections via [`remark-lint-no-multiple-toplevel-headings`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-no-multiple-toplevel-headings).
+
+- Keeping `#` unique to the document title keeps the overall section hierarchy clear.
+- Documents without an `#` heading (such as those starting with `##`) are allowed.
+
 ### `no-ordered-list`
 
 Disallows ordered lists (`1.`, `2.`, `1)`). Use unordered lists (`-`) instead.

@@ -95,6 +95,20 @@ remark を採用した設計判断は [Markdown の lint は remark で行う](h
 
 - 言語指定を付けることで、Markdown のプレビューやエディタ上で適切なシンタックスハイライトが効くようになる。
 
+### `heading-increment`
+
+見出しレベルを 1 段以上飛ばすこと（例: `##` の直後に `####`）を禁止し、1 段ずつ下げる記述を促す。公式の [`remark-lint-heading-increment`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-heading-increment) を有効化している。
+
+- 見出しの階層が飛ぶと、文書のアウトラインや目次構造が崩れて読みにくくなる。
+- 先頭の見出しが `##` の場合や、`##` が並列に複数並ぶ場合は違反にならない。
+
+### `no-multiple-toplevel-headings`
+
+1 つの文書にトップレベル見出し（`#`）を 2 つ以上置くことを禁止し、配下のセクションには `##` 以降を使うよう促す。公式の [`remark-lint-no-multiple-toplevel-headings`](https://github.com/remarkjs/remark-lint/tree/main/packages/remark-lint-no-multiple-toplevel-headings) を有効化している。
+
+- 文書の主題を表す `#` は 1 つに絞るほうが、全体の階層構造が明確になる。
+- `#` を持たない文書（`##` から始まる構成など）は違反にならない。
+
 ### `no-ordered-list`
 
 番号付きリスト（`1.`、`2.`、`1)`）を禁止し、箇条書き（`-`）での記述を促す。
