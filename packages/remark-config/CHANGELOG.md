@@ -2,10 +2,9 @@
 
 ## [2.11.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/remark-config-v2.11.0...@nozomiishii/remark-config-v2.11.1) (2026-12-18)
 
-
 ### Miscellaneous
 
-* **@nozomiishii/remark-config:** Synchronize configs versions
+- @nozomiishii/remark-config: Synchronize configs versions
 
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/remark-config-v2.10.0...@nozomiishii/remark-config-v2.11.0) (2026-12-17)
 
