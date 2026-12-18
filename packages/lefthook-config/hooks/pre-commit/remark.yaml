@@ -1,0 +1,7 @@
+pre-commit:
+  jobs:
+    - name: remark
+      glob:
+        - "*.md"
+        - "**/*.md"
+      run: node_modules/.bin/remark --silently-ignore --no-stdout --quiet -- {staged_files}
