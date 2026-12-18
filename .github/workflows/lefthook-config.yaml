@@ -67,9 +67,6 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Compiler check
-        run: pnpm tsc
-
   required:
     # name 変更時は infra 側の required_status_checks も更新する
     name: Lefthook Config / required

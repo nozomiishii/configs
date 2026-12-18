@@ -197,6 +197,9 @@ importers:
       '@nozomiishii/oxfmt-config':
         specifier: workspace:*
         version: link:packages/oxfmt-config
+      '@nozomiishii/remark-config':
+        specifier: workspace:*
+        version: link:packages/remark-config
       '@nozomiishii/tsconfig':
         specifier: workspace:*
         version: link:packages/tsconfig
@@ -212,6 +215,9 @@ importers:
       oxfmt:
         specifier: 0.83.0
         version: 0.83.0
+      remark-cli:
+        specifier: 12.0.1
+        version: 12.0.1(supports-color@9.4.0)
 
   packages/commitlint-config:
     dependencies:
@@ -376,9 +382,12 @@ importers:
 
   packages/lefthook-config:
     dependencies:
-      git-harvest:
-        specifier: 0.3.7
-        version: 0.3.7
+      '@commitlint/cli':
+        specifier: 21.3.0
+        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
+      remark-cli:
+        specifier: 12.0.1
+        version: 12.0.1(supports-color@9.4.0)
     devDependencies:
       '@nozomiishii/eslint-config':
         specifier: workspace:*
@@ -398,9 +407,6 @@ importers:
       node:
         specifier: runtime:26.13.1
         version: runtime:26.13.1
-      tsdown:
-        specifier: 0.23.10
-        version: 0.23.10(typescript@6.0.3)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -2707,10 +2713,6 @@ packages:
   get-tsconfig@5.0.0-beta.7:
     resolution: {integrity: sha512-GJFyXMzBJ0PsoY25fwFlo/M8emO5n0w5U6GO3bCFD/5mwuxxOwptAacGM4seBPEe3A7pATofYDbdjB/xNtXTFw==}
     engines: {node: '>=20.20.0'}
-
-  git-harvest@0.3.7:
-    resolution: {integrity: sha512-kE7JhUHRwQZ8fyf9RzkietAlV443R3AFJghwY47CMWPO09DBBZyDslIQuIQH0Y0W/E57mjI6OHi9wFidcV8xKg==}
-    hasBin: true
 
   git-hooks-list@4.2.1:
     resolution: {integrity: sha512-WNvqJjOxxs/8ZP9+DWdwWJ7cDsd60NHf39XnD82pDVrKO5q7xfPqpkK6hwEAmBa/ZSEE4IOoR75EzbbIuwGlMw==}
@@ -6532,8 +6534,6 @@ snapshots:
   get-tsconfig@5.0.0-beta.7:
     dependencies:
       resolve-pkg-maps: 1.0.0
-
-  git-harvest@0.3.7: {}
 
   git-hooks-list@4.2.1: {}
 

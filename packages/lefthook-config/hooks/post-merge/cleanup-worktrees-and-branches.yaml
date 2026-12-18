@@ -1,4 +1,0 @@
-post-merge:
-  jobs:
-    - name: cleanup-worktrees-and-branches
-      run: node_modules/.bin/nozo-git-harvest

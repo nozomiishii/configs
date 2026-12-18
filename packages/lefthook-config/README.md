@@ -25,13 +25,11 @@ or cherry-pick individual fragments.
 pnpm add -D lefthook @nozomiishii/lefthook-config
 ```
 
-Auxiliary runtimes (currently `git-harvest`, used by the
-`cleanup-worktrees-and-branches` post-merge fragment) are wrapped by
-shims that this package ships under
-its own `bin` field, so they are exposed as `node_modules/.bin/nozo-*`
-without requiring consumers to add them as direct dependencies.
+Each hook invokes the underlying CLI from the consumer's `node_modules/.bin` (for example `@commitlint/cli` and `remark-cli`). Add the CLI packages for the hooks you use to your `devDependencies`.
 
 ## Use the full preset
+
+`recommended.yaml` runs `commitlint` and `remark`, so install `@commitlint/cli` (with `commitlint.config.*`) and `remark-cli` (with `.remarkrc.*`) in your `devDependencies`.
 
 `lefthook.yaml`:
 
@@ -60,7 +58,7 @@ extends:
 
 - `hooks/commit-msg/commitlint.yaml`: runs `commitlint` (requires `@commitlint/cli` in the consumer's `devDependencies` and a `commitlint.config.*` file)
 - `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
-- `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: runs [`git-harvest`](https://github.com/nozomiishii/git-harvest) via the `nozo-git-harvest` shim shipped by this package
+- `hooks/pre-commit/remark.yaml`: runs `remark` on staged `.md` files (requires `remark-cli` in the consumer's `devDependencies` and a `.remarkrc.*` file)
 - `hooks/pre-commit/yaml.yaml`: fails the commit when staged files use the `.yml` extension (enforces `.yaml`)
 
 ## Authoring rules (important)
@@ -87,11 +85,3 @@ extends:
 ```
 
 Pick either the preset or cherry-picked fragments, not both.
-
-### Rule 3: shim binaries are namespaced
-
-Bins are in a flat namespace. Auxiliary shims shipped by this package (currently `nozo-git-harvest`) are prefixed with `nozo-` to avoid colliding with the underlying tool's own bin.
-
-### Rule 4: do not duplicate shims
-
-Auxiliary runtimes without a dedicated config package (currently `git-harvest`) are wrapped by a single shim here (`nozo-git-harvest`). The principle is "one shim per runtime, owned by exactly one package"; never duplicate.

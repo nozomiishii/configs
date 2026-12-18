@@ -22,9 +22,11 @@
 pnpm add -D lefthook @nozomiishii/lefthook-config
 ```
 
-補助的なランタイム（現在は `cleanup-worktrees-and-branches` post-merge フラグメントで使う `git-harvest`）は、このパッケージの `bin` フィールドが提供する shim でラップされており、利用側が直接 dependency に追加しなくても `node_modules/.bin/nozo-*` として公開されます。
+各フックは利用側の `node_modules/.bin` にある CLI（`@commitlint/cli` や `remark-cli` など）を直接呼び出します。使用するフックに対応する CLI パッケージを `devDependencies` に追加してください。
 
 ## プリセット全体を使う
+
+`recommended.yaml` は `commitlint` と `remark` を実行するため、`devDependencies` に `@commitlint/cli`（`commitlint.config.*` と併用）と `remark-cli`（`.remarkrc.*` と併用）を追加してください。
 
 `lefthook.yaml`:
 
@@ -53,7 +55,7 @@ extends:
 
 - `hooks/commit-msg/commitlint.yaml`: `commitlint`（利用側の `devDependencies` にある `@commitlint/cli` と `commitlint.config.*`）を実行
 - `hooks/post-merge/update-node-modules.yaml`: pnpm > bun > npm > yarn
-- `hooks/post-merge/cleanup-worktrees-and-branches.yaml`: このパッケージが提供する `nozo-git-harvest` shim 経由で [`git-harvest`](https://github.com/nozomiishii/git-harvest) を実行
+- `hooks/pre-commit/remark.yaml`: ステージした `.md` ファイルに `remark`（利用側の `devDependencies` にある `remark-cli` と `.remarkrc.*`）を実行
 - `hooks/pre-commit/yaml.yaml`: ステージしたファイルが `.yml` 拡張子だった場合にコミットを失敗させる（`.yaml` を強制）
 
 ## 設定を書く際のルール（重要）
@@ -80,11 +82,3 @@ extends:
 ```
 
 プリセットを使うか、フラグメントを cherry-pick するかのどちらか一方を選び、両方は指定しないこと。
-
-### Rule 3: shim のバイナリは namespace 付きにする
-
-bin はフラットな namespace に置かれます。このパッケージが同梱する補助ツールの shim（現在は `nozo-git-harvest`）は、元ツール自身の bin と衝突しないよう `nozo-` プレフィックスを付けて公開しています。
-
-### Rule 4: shim を重複させない
-
-専用 config パッケージを持たない補助ランタイム（現在は `git-harvest`）は、このパッケージに 1 つだけ shim（`nozo-git-harvest`）を置いています。原則は「各ランタイムにつき shim は 1 つ、所有者は 1 つのパッケージだけ」で、重複は作らないこと。

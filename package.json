@@ -32,10 +32,12 @@
     "@nozomiishii/commitlint-config": "workspace:*",
     "@nozomiishii/lefthook-config": "workspace:*",
     "@nozomiishii/oxfmt-config": "workspace:*",
+    "@nozomiishii/remark-config": "workspace:*",
     "@nozomiishii/tsconfig": "workspace:*",
     "lefthook": "2.3.3",
     "npkill": "1.0.0",
-    "oxfmt": "0.83.0"
+    "oxfmt": "0.83.0",
+    "remark-cli": "12.0.1"
   },
   "devEngines": {
     "packageManager": {
