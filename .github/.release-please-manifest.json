@@ -1,9 +1,3 @@
 {
-  ".": "2.11.0",
-  "packages/commitlint-config": "2.11.0",
-  "packages/eslint-config": "2.11.0",
-  "packages/lefthook-config": "2.11.0",
-  "packages/oxfmt-config": "2.11.0",
-  "packages/remark-config": "2.11.0",
-  "packages/tsconfig": "2.11.0"
+  ".": "0.0.0"
 }

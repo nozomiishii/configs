@@ -1,11 +1,16 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "configs",
-  "version": "2.11.0",
-  "private": true,
-  "description": "🍱 Crucial Configs",
+  "name": "@nozomiishii/config",
+  "version": "0.0.0",
+  "description": "🍱 Crucial Config",
   "keywords": [
-    "configs"
+    "commitlint",
+    "config",
+    "eslint",
+    "lefthook",
+    "oxfmt",
+    "remark",
+    "tsconfig"
   ],
   "homepage": "https://github.com/nozomiishii/configs#readme",
   "bugs": {
@@ -17,27 +22,147 @@
     "type": "git",
     "url": "https://github.com/nozomiishii/configs.git"
   },
+  "files": [
+    "dist"
+  ],
   "type": "module",
-  "main": "README.md",
+  "exports": {
+    "./commitlint": {
+      "types": "./dist/commitlint/index.d.ts",
+      "default": "./dist/commitlint/index.js"
+    },
+    "./eslint": {
+      "types": "./dist/eslint/index.d.ts",
+      "default": "./dist/eslint/index.js"
+    },
+    "./oxfmt": {
+      "types": "./dist/oxfmt/index.d.ts",
+      "default": "./dist/oxfmt/index.js"
+    },
+    "./remark": {
+      "types": "./dist/remark/index.d.ts",
+      "default": "./dist/remark/index.js"
+    },
+    "./tsconfig": "./dist/tsconfig/tsconfig.json",
+    "./tsconfig/base": "./dist/tsconfig/tsconfig.json",
+    "./tsconfig/lib": "./dist/tsconfig/tsconfig.lib.json",
+    "./tsconfig/nextjs": "./dist/tsconfig/tsconfig.nextjs.json",
+    "./tsconfig/tanstack-start": "./dist/tsconfig/tsconfig.tanstack-start.json",
+    "./tsconfig/tsc": "./dist/tsconfig/tsconfig.tsc.json",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
   "scripts": {
+    "build": "pnpm run typegen && tsdown",
     "clean:all": "git clean -fdX",
     "clean:node": "npkill --delete-all --targets node_modules -y",
-    "format": "pnpm oxfmt --check '!packages/**' .",
-    "format:fix": "pnpm oxfmt '!packages/**' .",
+    "dev": "pnpm run typegen && eslint --inspect-config",
+    "eslint": "eslint --max-warnings=0",
+    "format": "pnpm oxfmt --check .",
+    "format:fix": "pnpm oxfmt .",
+    "lint": "pnpm eslint .",
+    "lint:fix": "pnpm eslint . --fix",
+    "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "prepare": "pnpm -r run build && (test -n \"$CI\" || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 || lefthook install --force)"
+    "prepare": "pnpm run build && (test -n \"$CI\" || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 || lefthook install --force)",
+    "prepublishOnly": "pnpm run build",
+    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "test": "vitest run",
+    "tsc": "tsc",
+    "typegen": "node --import @swc-node/register/esm-register src/eslint/scripts/typegen.ts"
+  },
+  "dependencies": {
+    "@commitlint/config-conventional": "21.3.0",
+    "@commitlint/types": "21.3.0",
+    "@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
+    "@eslint-react/eslint-plugin": "5.30.9",
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.1",
+    "@stylistic/eslint-plugin": "6.1.0",
+    "@tanstack/eslint-plugin-query": "5.108.7",
+    "@tanstack/eslint-plugin-router": "1.163.0",
+    "@types/mdast": "4.0.4",
+    "@vitest/eslint-plugin": "1.6.28",
+    "eslint-config-flat-gitignore": "2.4.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-import-resolver-typescript": "4.4.6",
+    "eslint-plugin-better-tailwindcss": "4.12.0",
+    "eslint-plugin-de-morgan": "2.3.0",
+    "eslint-plugin-import-x": "4.17.1",
+    "eslint-plugin-jsdoc": "65.8.2",
+    "eslint-plugin-jsonc": "3.4.2",
+    "eslint-plugin-jsx-a11y-x": "0.2.1",
+    "eslint-plugin-n": "18.6.0",
+    "eslint-plugin-package-json": "1.15.0",
+    "eslint-plugin-perfectionist": "5.14.0",
+    "eslint-plugin-playwright": "2.12.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "eslint-plugin-regexp": "3.3.3",
+    "eslint-plugin-storybook": "11.0.5",
+    "eslint-plugin-unicorn": "81.0.2",
+    "globals": "17.15.0",
+    "jiti": "2.7.0",
+    "jsonc-eslint-parser": "3.3.2",
+    "remark-frontmatter": "5.0.0",
+    "remark-gfm": "4.0.1",
+    "remark-lint": "10.0.1",
+    "remark-lint-fenced-code-flag": "4.2.0",
+    "remark-lint-heading-increment": "4.0.1",
+    "remark-lint-no-multiple-toplevel-headings": "4.0.1",
+    "tailwindcss": "4.3.5",
+    "typescript-eslint": "8.76.0",
+    "unified": "11.0.5",
+    "unified-lint-rule": "3.0.1",
+    "unist-util-visit": "5.2.0"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
-    "@nozomiishii/commitlint-config": "workspace:*",
-    "@nozomiishii/lefthook-config": "workspace:*",
-    "@nozomiishii/oxfmt-config": "workspace:*",
-    "@nozomiishii/remark-config": "workspace:*",
-    "@nozomiishii/tsconfig": "workspace:*",
+    "@commitlint/lint": "21.3.0",
+    "@eslint/config-inspector": "3.5.0",
+    "@swc-node/register": "1.12.1",
+    "@types/node": "26.6.12",
+    "conventional-commits-parser": "7.1.5",
+    "eslint": "10.17.0",
+    "eslint-typegen": "2.3.2",
     "lefthook": "2.3.3",
     "npkill": "1.0.0",
     "oxfmt": "0.83.0",
-    "remark-cli": "12.0.1"
+    "remark-cli": "12.0.1",
+    "tsdown": "0.23.10",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "eslint": "10.17.0",
+    "lefthook": "2.3.3",
+    "oxfmt": "0.83.0",
+    "remark-cli": "12.0.1",
+    "typescript": "6.0.3"
+  },
+  "peerDependenciesMeta": {
+    "@commitlint/cli": {
+      "optional": true
+    },
+    "eslint": {
+      "optional": true
+    },
+    "lefthook": {
+      "optional": true
+    },
+    "oxfmt": {
+      "optional": true
+    },
+    "remark-cli": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
   },
   "devEngines": {
     "packageManager": {

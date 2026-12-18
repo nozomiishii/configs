@@ -1,0 +1,28 @@
+# @nozomiishii/config/lefthook — recommended preset (preset + fragments)
+#
+# This preset is composed of fragments via `extends`. Consumers can either
+# extend this file as-is, or cherry-pick individual fragments under hooks/.
+#
+# @see https://github.com/evilmartians/lefthook
+# @see https://github.com/nozomiishii/configs
+#
+# Run the command to test:
+#   pnpx lefthook run [-v,--verbose] <hook-name>
+
+# lefthook が見つからない場合は Git hook を失敗させ、検証なしのコミットを防ぐ。
+assert_lefthook_installed: true
+
+extends:
+  - node_modules/@nozomiishii/config/dist/lefthook/hooks/commit-msg/commitlint.yaml
+  - node_modules/@nozomiishii/config/dist/lefthook/hooks/post-merge/update-node-modules.yaml
+  - node_modules/@nozomiishii/config/dist/lefthook/hooks/pre-commit/remark.yaml
+  - node_modules/@nozomiishii/config/dist/lefthook/hooks/pre-commit/yaml.yaml
+
+commit-msg:
+  parallel: true
+
+post-merge:
+  parallel: true
+
+pre-commit:
+  parallel: true

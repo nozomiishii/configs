@@ -184,42 +184,6 @@ settings:
 importers:
 
   .:
-    devDependencies:
-      '@commitlint/cli':
-        specifier: 21.3.0
-        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
-      '@nozomiishii/commitlint-config':
-        specifier: workspace:*
-        version: link:packages/commitlint-config
-      '@nozomiishii/lefthook-config':
-        specifier: workspace:*
-        version: link:packages/lefthook-config
-      '@nozomiishii/oxfmt-config':
-        specifier: workspace:*
-        version: link:packages/oxfmt-config
-      '@nozomiishii/remark-config':
-        specifier: workspace:*
-        version: link:packages/remark-config
-      '@nozomiishii/tsconfig':
-        specifier: workspace:*
-        version: link:packages/tsconfig
-      lefthook:
-        specifier: 2.3.3
-        version: 2.3.3
-      node:
-        specifier: runtime:26.15.0
-        version: runtime:26.15.0
-      npkill:
-        specifier: 1.0.0
-        version: 1.0.0
-      oxfmt:
-        specifier: 0.83.0
-        version: 0.83.0
-      remark-cli:
-        specifier: 12.0.1
-        version: 12.0.1(supports-color@9.4.0)
-
-  packages/commitlint-config:
     dependencies:
       '@commitlint/config-conventional':
         specifier: 21.3.0
@@ -227,52 +191,12 @@ importers:
       '@commitlint/types':
         specifier: 21.3.0
         version: 21.3.0
-    devDependencies:
-      '@commitlint/cli':
-        specifier: 21.3.0
-        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
-      '@commitlint/lint':
-        specifier: 21.3.0
-        version: 21.3.0
-      '@nozomiishii/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@nozomiishii/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      conventional-commits-parser:
-        specifier: 7.1.5
-        version: 7.1.5
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
-      tsdown:
-        specifier: 0.23.10
-        version: 0.23.10(typescript@6.0.3)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-      vitest:
-        specifier: 5.1.2
-        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
-
-  packages/eslint-config:
-    dependencies:
       '@eslint-community/eslint-plugin-eslint-comments':
         specifier: 4.8.1
         version: 4.8.1(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
       '@eslint-react/eslint-plugin':
         specifier: 5.30.9
         version: 5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
-      '@eslint/config-inspector':
-        specifier: 3.5.0
-        version: 3.5.0(crossws@0.4.17(srvx@1.0.10))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(srvx@1.0.10)
       '@eslint/js':
         specifier: 10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
@@ -282,18 +206,15 @@ importers:
       '@stylistic/eslint-plugin':
         specifier: 6.1.0
         version: 6.1.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
-      '@swc-node/register':
-        specifier: 1.12.1
-        version: 1.12.1(@swc/core@1.16.30)(@swc/types@0.1.28)(supports-color@9.4.0)(typescript@6.0.3)
       '@tanstack/eslint-plugin-query':
         specifier: 5.108.7
         version: 5.108.7(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       '@tanstack/eslint-plugin-router':
         specifier: 1.163.0
         version: 1.163.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
+      '@types/mdast':
+        specifier: 4.0.4
+        version: 4.0.4
       '@vitest/eslint-plugin':
         specifier: 1.6.28
         version: 1.6.28(@typescript-eslint/eslint-plugin@8.76.0(@typescript-eslint/parser@8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
@@ -351,9 +272,6 @@ importers:
       eslint-plugin-unicorn:
         specifier: 81.0.2
         version: 81.0.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(typescript@6.0.3)
-      eslint-typegen:
-        specifier: 2.3.2
-        version: 2.3.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
       globals:
         specifier: 17.15.0
         version: 17.15.0
@@ -363,86 +281,6 @@ importers:
       jsonc-eslint-parser:
         specifier: 3.3.2
         version: 3.3.2
-      tailwindcss:
-        specifier: 4.3.5
-        version: 4.3.5
-      typescript-eslint:
-        specifier: 8.76.0
-        version: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
-    devDependencies:
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/lefthook-config:
-    dependencies:
-      '@commitlint/cli':
-        specifier: 21.3.0
-        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
-      remark-cli:
-        specifier: 12.0.1
-        version: 12.0.1(supports-color@9.4.0)
-    devDependencies:
-      '@nozomiishii/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@nozomiishii/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      lefthook:
-        specifier: 2.3.3
-        version: 2.3.3
-      node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/oxfmt-config:
-    devDependencies:
-      '@nozomiishii/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@nozomiishii/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
-      oxfmt:
-        specifier: 0.83.0
-        version: 0.83.0
-      tsdown:
-        specifier: 0.23.10
-        version: 0.23.10(typescript@6.0.3)
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
-
-  packages/remark-config:
-    dependencies:
-      '@types/mdast':
-        specifier: 4.0.4
-        version: 4.0.4
       remark-frontmatter:
         specifier: 5.0.0
         version: 5.0.0(supports-color@9.4.0)
@@ -461,6 +299,12 @@ importers:
       remark-lint-no-multiple-toplevel-headings:
         specifier: 4.0.1
         version: 4.0.1(supports-color@9.4.0)
+      tailwindcss:
+        specifier: 4.3.5
+        version: 4.3.5
+      typescript-eslint:
+        specifier: 8.76.0
+        version: 8.76.0(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3)
       unified:
         specifier: 11.0.5
         version: 11.0.5
@@ -471,21 +315,42 @@ importers:
         specifier: 5.2.0
         version: 5.2.0
     devDependencies:
-      '@nozomiishii/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@nozomiishii/tsconfig':
-        specifier: workspace:*
-        version: link:../tsconfig
+      '@commitlint/cli':
+        specifier: 21.3.0
+        version: 21.3.0(conventional-commits-parser@7.1.5)(typescript@6.0.3)
+      '@commitlint/lint':
+        specifier: 21.3.0
+        version: 21.3.0
+      '@eslint/config-inspector':
+        specifier: 3.5.0
+        version: 3.5.0(crossws@0.4.17(srvx@1.0.10))(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(srvx@1.0.10)
+      '@swc-node/register':
+        specifier: 1.12.1
+        version: 1.12.1(@swc/core@1.16.30)(@swc/types@0.1.28)(supports-color@9.4.0)(typescript@6.0.3)
       '@types/node':
         specifier: 26.6.12
         version: 26.6.12
+      conventional-commits-parser:
+        specifier: 7.1.5
+        version: 7.1.5
       eslint:
         specifier: 10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
+      eslint-typegen:
+        specifier: 2.3.2
+        version: 2.3.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
+      lefthook:
+        specifier: 2.3.3
+        version: 2.3.3
       node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
+        specifier: runtime:26.15.0
+        version: runtime:26.15.0
+      npkill:
+        specifier: 1.0.0
+        version: 1.0.0
+      oxfmt:
+        specifier: 0.83.0
+        version: 0.83.0
       remark-cli:
         specifier: 12.0.1
         version: 12.0.1(supports-color@9.4.0)
@@ -495,24 +360,9 @@ importers:
       typescript:
         specifier: 6.0.3
         version: 6.0.3
-
-  packages/tsconfig:
-    devDependencies:
-      '@nozomiishii/eslint-config':
-        specifier: workspace:*
-        version: link:../eslint-config
-      '@types/node':
-        specifier: 26.6.12
-        version: 26.6.12
-      eslint:
-        specifier: 10.17.0
-        version: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      node:
-        specifier: runtime:26.13.1
-        version: runtime:26.13.1
-      typescript:
-        specifier: 6.0.3
-        version: 6.0.3
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
 packages:
 
@@ -3332,138 +3182,6 @@ packages:
   node-releases@2.0.69:
     resolution: {integrity: sha512-d5F42lBs2joQkGNrIMVwWvM9wfSqvU/a3Lg+1GJMbNhflgOE6riYjwjkfCyNzNpvblWPeLIUn5Z78Rx6mAGXBg==}
     engines: {node: '>=18'}
-
-  node@runtime:26.13.1:
-    resolution:
-      type: variations
-      variants:
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-ZeVfsT3W2dQ+JhNSbnKssb/8svPxhVmNe3bnjsI3rQM=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-aix-ppc64.tar.gz
-          targets:
-            - cpu: ppc64
-              os: aix
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-rsJRTqHOsrpSRV6exlmG9nSaBt11nl2ypy5oiWaMlzU=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-darwin-arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-gruWB4okylC5yaOPI3nmvm2HFx/NQA/BTIk0s7zpbi8=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-darwin-x64.tar.gz
-          targets:
-            - cpu: x64
-              os: darwin
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-gKMws1QVOCh43xjUGvvRBuqJv7O+AIfWYI4omhTFzH0=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-arm64.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-+Vi7pelENE1N2HMF67q6Vc21vlghGiT09qEqaua9Fu4=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-ppc64le.tar.gz
-          targets:
-            - cpu: ppc64le
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-8rrre+iCFpfnA4RGvY0GrxZMDo3LxAQ5r+hB3Gjm2N4=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-s390x.tar.gz
-          targets:
-            - cpu: s390x
-              os: linux
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-uqI7bs2FVYBL96TocC8WNyA5FqENKG0+4W/Oi/Vje4M=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-x64-musl.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-UYZ03itiFyil5EhvX7O30pALs8xKqXlp7apGPbmfl3g=
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-x64.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-        - resolution:
-            archive: zip
-            bin:
-              node: node.exe
-            integrity: sha256-GB6+QxuQeHETqeT8gNOM6G03iIo1OgOG3kTShy5Iy5c=
-            prefix: node-v26.13.1-win-arm64
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-win-arm64.zip
-          targets:
-            - cpu: arm64
-              os: win32
-        - resolution:
-            archive: zip
-            bin:
-              node: node.exe
-            integrity: sha256-4u3adb+wiWVHBc9loTtYkzv9X1cUjo69qRb1iiR08fc=
-            prefix: node-v26.13.1-win-x64
-            type: binary
-            url: https://nodejs.org/download/release/v26.13.1/node-v26.13.1-win-x64.zip
-          targets:
-            - cpu: x64
-              os: win32
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-QmhOfxgw756q3QQGcsukG7r/lUnYNGAGmfku4e5bH7E=
-            type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-arm64-musl.tar.gz
-          targets:
-            - cpu: arm64
-              os: linux
-              libc: musl
-        - resolution:
-            archive: tarball
-            bin:
-              node: bin/node
-            integrity: sha256-BL+e0+MuoTnJr1L23QaHn/b4iAVVoKoRg+8tFWwOAtM=
-            type: binary
-            url: https://unofficial-builds.nodejs.org/download/release/v26.13.1/node-v26.13.1-linux-x64-musl.tar.gz
-          targets:
-            - cpu: x64
-              os: linux
-              libc: musl
-    version: 26.13.1
-    hasBin: true
 
   node@runtime:26.15.0:
     resolution:
@@ -7277,8 +6995,6 @@ snapshots:
   natural-orderby@5.0.0: {}
 
   node-releases@2.0.69: {}
-
-  node@runtime:26.13.1: {}
 
   node@runtime:26.15.0: {}
 
