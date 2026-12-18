@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.11.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.11.0...@nozomiishii/lefthook-config-v2.11.1) (2026-12-18)
+
+### Miscellaneous
+
+- make commitlint-config a pure config package ([#3182](https://github.com/nozomiishii/configs/issues/3182)) ([c5ea078](https://github.com/nozomiishii/configs/commit/c5ea07854a9d8424c0f96750cd70c7f1250d285a))
+- remove git-harvest shim and add remark pre-commit hook ([#3183](https://github.com/nozomiishii/configs/issues/3183)) ([145e4f4](https://github.com/nozomiishii/configs/commit/145e4f4b6aedd8034cb6aefaa568e217552012ca))
+- remove nozo, postinstall, and package init helpers ([#3181](https://github.com/nozomiishii/configs/issues/3181)) ([3fb8494](https://github.com/nozomiishii/configs/commit/3fb849407890f65eab3cb6e44c3ed11a444bee32))
+
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/lefthook-config-v2.10.0...@nozomiishii/lefthook-config-v2.11.0) (2026-12-17)
 
 ### Miscellaneous

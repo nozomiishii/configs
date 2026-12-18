@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.11.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.11.0...@nozomiishii/eslint-config-v2.11.1) (2026-12-18)
+
+### Miscellaneous
+
+- remove nozo, postinstall, and package init helpers ([#3181](https://github.com/nozomiishii/configs/issues/3181)) ([3fb8494](https://github.com/nozomiishii/configs/commit/3fb849407890f65eab3cb6e44c3ed11a444bee32))
+- update dependency eslint-plugin-jsdoc to v65.8.3 ([#3185](https://github.com/nozomiishii/configs/issues/3185)) ([eac82b1](https://github.com/nozomiishii/configs/commit/eac82b1340f4e0c5267f73e2f25c103d0a6543bf))
+- update dependency eslint-plugin-playwright to v2.12.3 ([#3186](https://github.com/nozomiishii/configs/issues/3186)) ([bcdbe0f](https://github.com/nozomiishii/configs/commit/bcdbe0fe71210b2d0cd59fc6307e05c640b8a543))
+- update dependency eslint-plugin-storybook to v11.0.6 ([#3187](https://github.com/nozomiishii/configs/issues/3187)) ([4898595](https://github.com/nozomiishii/configs/commit/4898595d618520af5fd4194756a54d7c6c7cdc28))
+
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/eslint-config-v2.10.0...@nozomiishii/eslint-config-v2.11.0) (2026-12-17)
 
 ### Miscellaneous
