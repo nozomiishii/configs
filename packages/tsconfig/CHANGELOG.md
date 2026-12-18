@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.11.0...@nozomiishii/tsconfig-v2.11.1) (2026-12-18)
+
+
+### Miscellaneous
+
+* **@nozomiishii/tsconfig:** Synchronize configs versions
+
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.10.0...@nozomiishii/tsconfig-v2.11.0) (2026-12-17)
 
 ### Miscellaneous
