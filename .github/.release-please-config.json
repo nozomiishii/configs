@@ -1,11 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
 
-  "bootstrap-sha": "362a8e8f6891e6ce9111e2f167151426ac22df6a",
+  "bootstrap-sha": "145e4f4b6aedd8034cb6aefaa568e217552012ca",
 
   "always-update": true,
 
-  "group-pull-request-title-pattern": "chore: release ${version}",
+  "include-component-in-tag": false,
+
+  "pull-request-title-pattern": "chore: release ${version}",
 
   "changelog-sections": [
     { "type": "feat", "section": "Features" },
@@ -16,50 +18,7 @@
   "packages": {
     ".": {
       "release-type": "node",
-      "component": "configs",
-      "skip-changelog": true,
-      "skip-github-release": true,
-      "exclude-paths": ["."]
-    },
-    "packages/commitlint-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/commitlint-config"
-    },
-    "packages/eslint-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/eslint-config"
-    },
-    "packages/lefthook-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/lefthook-config"
-    },
-    "packages/oxfmt-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/oxfmt-config"
-    },
-    "packages/remark-config": {
-      "release-type": "node",
-      "component": "@nozomiishii/remark-config"
-    },
-    "packages/tsconfig": {
-      "release-type": "node",
-      "component": "@nozomiishii/tsconfig"
+      "component": "@nozomiishii/config"
     }
-  },
-
-  "plugins": [
-    {
-      "type": "linked-versions",
-      "groupName": "configs",
-      "components": [
-        "configs",
-        "@nozomiishii/commitlint-config",
-        "@nozomiishii/eslint-config",
-        "@nozomiishii/lefthook-config",
-        "@nozomiishii/oxfmt-config",
-        "@nozomiishii/remark-config",
-        "@nozomiishii/tsconfig"
-      ]
-    }
-  ]
+  }
 }

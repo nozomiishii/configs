@@ -1,0 +1,23 @@
+{
+  // 各オプションの選定理由: https://github.com/nozomiishii/configs/blob/main/docs/tsconfig/プリセットの選定理由.md
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "@nozomiishii/config/tsconfig/tsc",
+  "extends": "./tsconfig.json",
+
+  "compilerOptions": {
+    // ----------------------------------------------------------------
+    // Transpiling
+    // ----------------------------------------------------------------
+    // tscでtranspileするためbaseの module: "preserve" を上書きする
+    "moduleResolution": "NodeNext",
+    "module": "NodeNext",
+
+    // baseはtypecheck専用のためemitを明示的に有効化する
+    "noEmit": false,
+
+    // emitする構成ではtscがこのオプションを拒否するためbaseの許可を戻す
+    "allowImportingTsExtensions": false,
+    "outDir": "${configDir}/dist",
+    "sourceMap": true
+  }
+}
