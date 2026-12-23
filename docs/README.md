@@ -18,11 +18,25 @@ aliases:
 
 ## ツール別の設定とルール
 
+### commitlint
+
 - [commitlint のルール](commitlintのルール.md): コミットメッセージの既定ルールと上書き方法
+
+### ESLint
+
 - [ESLint トラブルシューティング](eslint-トラブルシューティング.md): lint エラーが出たときの直し方とよくある対応パターン
 - [ESLint で import の拡張子を強制しない](eslint-importの拡張子を強制しない.md): `import-x/extensions` を入れない理由と例外
 - [ESLint で JSDoc の行頭にアスタリスクを書かない](eslint-JSDocの行頭にアスタリスクを書かない.md): 行頭 `*` なしで統一する設定と注意点
+
+### lefthook
+
 - [lefthook の設定ルール](lefthookの設定ルール.md): 使えるフラグメント一覧と `extends` の落とし穴
+
+### remark
+
 - [Markdown の lint は remark で行う](Markdownのlintはremarkで行う.md): `remark` を選んだ理由と運用のコツ
 - [remark ルール一覧](remark-rules.md): 有効にしている 7 ルールの内容と理由
+
+### TSConfig
+
 - [TSConfig のプリセット選定理由](tsconfigのプリセット選定理由.md): 5 つのバリアントの選び方と各オプションの意図
