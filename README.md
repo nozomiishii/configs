@@ -41,11 +41,21 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 
 ## Quick Setup with AI
 
-To install only the tools and config files that fit your repository, give the following prompt to an AI agent (details in [AI Setup Guide (ja)](docs/setup.md)):
+An Agent Skill ([skills/config-setup/SKILL.md (ja)](skills/config-setup/SKILL.md)) is included to install only the tools and config files that fit your repository.
+
+```bash
+# Install globally for use in any repository
+npx skills add nozomiishii/configs --skill config-setup -g
+
+# Or run once without installing (specify your agent)
+npx skills use nozomiishii/configs@config-setup --agent claude-code
+```
+
+Or pass this prompt directly to an AI agent:
 
 ```text
 Set up @nozomiishii/config in this repository.
-Follow https://github.com/nozomiishii/configs/blob/main/docs/setup.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
+Follow https://github.com/nozomiishii/configs/blob/main/skills/config-setup/SKILL.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
 ```
 
 ## Install

@@ -23,7 +23,8 @@
     "url": "https://github.com/nozomiishii/configs.git"
   },
   "files": [
-    "dist"
+    "dist",
+    "skills"
   ],
   "type": "module",
   "exports": {
