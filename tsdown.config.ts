@@ -2,6 +2,7 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   clean: true,
+  // YAML / JSON は変換不要なので、そのまま dist/ へコピーする
   copy: [
     { from: "src/lefthook", to: "dist" },
     { from: "src/tsconfig", to: "dist" },

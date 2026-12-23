@@ -67,7 +67,7 @@
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "prepare": "pnpm run build && (test -n \"$CI\" || ! git rev-parse --is-inside-work-tree >/dev/null 2>&1 || lefthook install --force)",
+    "prepare": "pnpm run build && lefthook install",
     "prepublishOnly": "pnpm run build",
     "remark": "remark --silently-ignore --no-stdout --quiet",
     "test": "vitest run",
