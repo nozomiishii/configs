@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.11.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.11.0...@nozomiishii/oxfmt-config-v2.11.1) (2026-12-23)
+
+
+### Miscellaneous
+
+* remove nozo, postinstall, and package init helpers ([#3181](https://github.com/nozomiishii/configs/issues/3181)) ([3fb8494](https://github.com/nozomiishii/configs/commit/3fb849407890f65eab3cb6e44c3ed11a444bee32))
+* update dependency tsdown to v0.23.11 ([#3202](https://github.com/nozomiishii/configs/issues/3202)) ([5191ccb](https://github.com/nozomiishii/configs/commit/5191ccb10c3c88003791c52a6bf59560a9f92480))
+* update pnpm to v12.30.1 ([#3198](https://github.com/nozomiishii/configs/issues/3198)) ([366592e](https://github.com/nozomiishii/configs/commit/366592e675b8ad029d4757ec1a1168655df062cc))
+
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/oxfmt-config-v2.10.0...@nozomiishii/oxfmt-config-v2.11.0) (2026-12-17)
 
 ### Miscellaneous
