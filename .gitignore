@@ -47,4 +47,5 @@ _site
 **/.claude/worktrees/
 **/.claude/debug/
 
+# Worktree
 .worktrees/
