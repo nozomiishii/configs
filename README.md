@@ -56,17 +56,6 @@ If you reuse this skill across multiple repositories, install it globally so you
 npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
 ```
 
-## Install
-
-Install `@nozomiishii/config` together with only the peer CLIs you use (all peer dependencies are marked `optional: true`, so unused tools produce no warnings).
-
-```bash
-# Example: installing all tools
-pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli typescript
-```
-
-See [skills/nozomiishii-config-setup/SKILL.md (ja)](skills/nozomiishii-config-setup/SKILL.md) for per-tool config files and `package.json` script examples.
-
 ## Docs
 
 Package architecture, release operations, and per-tool design decisions are documented in [docs/README.md](docs/README.md) (Japanese).

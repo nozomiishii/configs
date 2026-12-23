@@ -56,17 +56,6 @@ https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup
 npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
 ```
 
-## インストール
-
-`@nozomiishii/config` に加えて、そのリポジトリで使うツールの CLI だけをインストールします（全 peer 依存は `optional: true` のため、使わないツールを入れなくても警告は出ません）。
-
-```bash
-# 例: 全ツールを使う場合
-pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli typescript
-```
-
-各ツールの設定ファイル例と `package.json` の scripts 例は [skills/nozomiishii-config-setup/SKILL.md](skills/nozomiishii-config-setup/SKILL.md) にまとめています。
-
 ## ドキュメント
 
 パッケージ設計・リリース運用・各ツールのルール設計は [docs/README.md](docs/README.md) にまとめています。
