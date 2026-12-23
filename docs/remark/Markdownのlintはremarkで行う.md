@@ -10,18 +10,18 @@ aliases:
 
 # Markdown の lint は remark で行う
 
-Markdown の文書規約チェックには `@nozomiishii/remark-config`（remark + `remark-lint`）を採用します。
+Markdown の文書規約チェックには `@nozomiishii/config/remark`（remark + `remark-lint`）を採用します。
 
 ## 方針
 
-- `@nozomiishii/remark-config` は共有プリセットのみを提供し、利用側が `remark-cli` と `.remarkrc.js` を組み合わせて検査します。
-- 整形や自動修正は扱わず検査専用とし、ルールはすべて `error`（fatal）で登録して `--frail` なしで終了コード 1 になるようにします。
+- `@nozomiishii/config/remark` は共有プリセットのみを提供し、利用側が `remark-cli` と `.remarkrc.js` を組み合わせて検査します。
+- 整形や自動修正は扱わず検査専用とし、ルールはすべて `error`（fatal）で登録して `--frail` なしで終了コード 1 になるようにします（有効ルールは [remark ルール一覧](rules.md) を参照）。
 - ルールを局所的に許可したい場合は、対象フォルダにサブフォルダ用の `.remarkrc.js` を置くか、`<!--lint disable <rule>-->` コメントを使います。
 
 ## 理由
 
 - JS / TS のリンタから完全に独立しているため、将来 Oxlint へ移行しても Markdown 検査のためだけに ESLint を残さずに済みます。
-- 依存が Markdown パーサと lint 関連に閉じており軽量なため、`package.json` を持たないリポジトリを含む共通 CI（`nozomiishii/workflows` の `recommended.yaml`）へ組み込みやすくなります。
+- 実行に必要な peer 依存が `remark-cli` のみで、`eslint` や `typescript` を持たないリポジトリを含む共通 CI（`nozomiishii/workflows` の `recommended.yaml`）へ組み込みやすくなります。
 - `unified` エコシステムに乗っているため、将来 MDX や Obsidian の独自構文などを検査したくなってもプラグインで拡張できます。
 - ファイルごとの例外設定（`overrides`）は `unified-engine` 標準では不採用（[unifiedjs/unified-engine#56](https://github.com/unifiedjs/unified-engine/issues/56)）ですが、フォルダ単位であればサブフォルダの `.remarkrc.js` で上書きでき、自前の設定ラッパーを持たずに運用できます。
 
@@ -29,9 +29,9 @@ Markdown の文書規約チェックには `@nozomiishii/remark-config`（remark
 
 | 案 | 見送った理由 |
 | --- | --- |
-| ESLint（`@eslint/markdown` + 自作プラグイン） | `eslint.config.ts` 1 箇所で `files` 指定や `noInlineConfig` を統一できる利点はあるが、Oxlint が `@eslint/markdown` 非対応のため移行後も ESLint が残る。また `@nozomiishii/eslint-config` は JS / TS 向け依存をまとめて持つため、共通 CI で Markdown 検査だけ実行するには重い |
-| `markdownlint-cli2` + カスタムルール | `@nozomiishii/markdownlint-cli2-config` を新規導入非推奨として置き換える方針であり、標準の `MD029` では番号付きリスト自体を禁止できず AST ベースの拡張性も remark に劣るため |
-| `@nozomiishii/remark-config` に自前 `defineConfig` ラッパーを持たせる | `remark` エコシステムに標準の `overrides` ライブラリが無く独自実装の保守コストが増えるため、サブフォルダ `.remarkrc.js` と標準コメントで割り切る |
+| ESLint（`@eslint/markdown` + 自作プラグイン） | `eslint.config.ts` 1 箇所で `files` 指定や `noInlineConfig` を統一できる利点はあるが、Oxlint が `@eslint/markdown` 非対応のため移行後も ESLint が残る。また共通 CI で Markdown 検査だけ実行する際にも ESLint 実行環境が必要になる |
+| `markdownlint-cli2` + カスタムルール | 標準の `MD029` では番号付きリスト自体を禁止できず、AST ベースの拡張性も remark に劣るため |
+| `@nozomiishii/config/remark` に自前 `defineConfig` ラッパーを持たせる | `remark` エコシステムに標準の `overrides` ライブラリが無く独自実装の保守コストが増えるため、サブフォルダ `.remarkrc.js` と標準コメントで割り切る |
 
 ## デメリット
 

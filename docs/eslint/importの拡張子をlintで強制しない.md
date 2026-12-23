@@ -10,7 +10,7 @@ aliases:
 
 # import の拡張子を lint で強制しない
 
-`@nozomiishii/eslint-config` では `import-x/extensions` を有効にせず、相対 import の拡張子有無を lint で強制しません。
+`@nozomiishii/config/eslint` では `import-x/extensions` を有効にせず、相対 import の拡張子有無を lint で強制しません。
 
 ## 方針
 
@@ -20,7 +20,7 @@ aliases:
 ## 理由
 
 - `.js` と `.d.ts` のペアを生成するツール（Paraglide JS の `emitTsDeclarations` など）を使うと、`import-x/extensions` の `never` 設定では相対 import が拡張子あり・なしのどちらでも警告になり、コード側で解消できません。ルールが `.d.ts` に解決されたときだけ specifier 文字列で判定する仕組みになっており、相対 import に救済分岐がないためです（[Biome の同種 issue](https://github.com/biomejs/biome/issues/8893)、[eslint-plugin-import-x#497](https://github.com/un-ts/eslint-plugin-import-x/issues/497)）。
-- `@nozomiishii/tsconfig` の base プリセットは `allowImportingTsExtensions: true` を設定しており、Vite の native config loader などで必要な `.ts` 付きの相対 import と拡張子なしの相対 import の両方を許容しています。`tsc` で出力する `tsconfig.tsc.json` や `tsconfig.lib.json` では `allowImportingTsExtensions: false` としているため、`.ts` 付きの誤記は `tsc` が検出します。
+- `@nozomiishii/config/tsconfig` の base プリセットは `allowImportingTsExtensions: true` を設定しており、Vite の native config loader などで必要な `.ts` 付きの相対 import と拡張子なしの相対 import の両方を許容しています。`tsc` で出力する `tsconfig.tsc.json` や `tsconfig.lib.json` では `allowImportingTsExtensions: false` としているため、`.ts` 付きの誤記は `tsc` が検出します。
 - antfu・sxzz・@nuxt・eslint-config-next・SvelteKit・@epic-web など主要な TypeScript 向け設定もこのルールを有効にしていません。eslint-config-xo も TypeScript の拡張子慣行をモデル化できないとして[TypeScript では無効にしています](https://github.com/xojs/eslint-config-xo/issues/119)。
 
 ## 見送った案
@@ -36,7 +36,7 @@ aliases:
 
 ## デメリット
 
-コピペなどで混入した不要な `.js` 付き import は自動修正されません。また、`@nozomiishii/tsconfig` の base プリセット（`allowImportingTsExtensions: true`）を使う構成では、Vite の設定ファイル以外で不要な `.ts` 付き相対 import が混入しても lint・`tsc` のどちらも止めないため、コードレビューで拾います。
+コピペなどで混入した不要な `.js` 付き import は自動修正されません。また、`@nozomiishii/config/tsconfig` の base プリセット（`allowImportingTsExtensions: true`）を使う構成では、Vite の設定ファイル以外で不要な `.ts` 付き相対 import が混入しても lint・`tsc` のどちらも止めないため、コードレビューで拾います。
 
 ## 見直しのタイミング
 

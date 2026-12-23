@@ -9,7 +9,7 @@ aliases:
 
 # トラブルシューティング
 
-`@nozomiishii/eslint-config` で lint エラーが出たときの対応手順と、相談なしで適用できる対応パターンをまとめています。
+`@nozomiishii/config/eslint` で lint エラーが出たときの対応手順と、相談なしで適用できる対応パターンをまとめています。
 
 ## 対応手順
 
@@ -24,7 +24,7 @@ aliases:
 
 [ルール別の対応パターン](#ルール別の対応パターン)を除き、ルールの設定変更や無効化はユーザーが判断します。相談前にルール設定を変えず、対応方針は上から優先して選びます。
 
-- `@nozomiishii/eslint-config` 本体を直します（全利用側へ効く根本対応として [configs の issue](https://github.com/nozomiishii/configs/issues/new) を立てます）。
+- `@nozomiishii/config/eslint` 本体を直します（全利用側へ効く根本対応として [configs の issue](https://github.com/nozomiishii/configs/issues/new) を立てます）。
 - `project/overrides` でプロジェクト全体の options を調整します。
 - `files` で対象を絞って options を緩めるか off にします（off は最終手段とします）。
 
@@ -36,7 +36,7 @@ aliases:
 
 既定で `**/env.ts` と `**/env.*.ts` を除外しています（[公式ドキュメント](https://github.com/eslint-community/eslint-plugin-n/blob/master/docs/rules/no-process-env.md)）。
 
-子プロセスへ渡すなど一部の変数だけ許可したいときは、off にせず `allowedVariables` で指定します。既定の除外を打ち消さないよう `ignores` も併記し、`GLOB_SRC` は `@nozomiishii/eslint-config` から import します。
+子プロセスへ渡すなど一部の変数だけ許可したいときは、off にせず `allowedVariables` で指定します。既定の除外を打ち消さないよう `ignores` も併記し、`GLOB_SRC` は `@nozomiishii/config/eslint` から import します。
 
 ```ts
 {

@@ -10,11 +10,11 @@ aliases:
 
 # JSDoc の行頭にアスタリスクを書かない
 
-`@nozomiishii/eslint-config` では、`eslint-plugin-unicorn` の recommended に含まれる [`unicorn/no-asterisk-prefix-in-documentation-comments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-asterisk-prefix-in-documentation-comments.md) に合わせて、JSDoc の各行頭に `*` を書かないスタイルを採用しています。
+`@nozomiishii/config/eslint` では、`eslint-plugin-unicorn` の recommended に含まれる [`unicorn/no-asterisk-prefix-in-documentation-comments`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-asterisk-prefix-in-documentation-comments.md) に合わせて、JSDoc の各行頭に `*` を書かないスタイルを採用しています。
 
 ## 方針
 
-`rules/jsdoc.ts`（`lib/`・`libs/`・`utils/` 配下に適用）で、行頭 `*` なしのスタイルに合わせて次の 3 ルールを設定します。
+`src/eslint/rules/jsdoc.ts`（`lib/`・`libs/`・`utils/` 配下に適用）で、行頭 `*` なしのスタイルに合わせて次の 3 ルールを設定します。
 
 - `jsdoc/check-alignment` は `"off"` にします。
 - `jsdoc/no-multi-asterisks` は `["warn", { preventAtMiddleLines: false }]` にし、中間行の行頭に `**` があるコメントを `no-multi-asterisks` 側が多重アスタリスクと誤認して警告・削除しないようにします（`eslint-config-xo` と同じ設定です）。

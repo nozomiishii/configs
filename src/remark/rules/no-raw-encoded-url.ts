@@ -19,7 +19,7 @@ function isRawEncodedLink(url: string, text: string): boolean {
 export const noRawEncodedUrl = lintRule<Root>(
   {
     origin: "remark-lint:no-raw-encoded-url",
-    url: "https://github.com/nozomiishii/configs/blob/main/packages/remark-config/README.md#no-raw-encoded-url",
+    url: "https://github.com/nozomiishii/configs/blob/main/docs/remark/rules.md#no-raw-encoded-url",
   },
   (tree, file) => {
     visit(tree, "link", (node, _index, parent) => {
