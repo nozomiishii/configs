@@ -4,7 +4,7 @@
 # extend this file as-is, or cherry-pick individual fragments under hooks/.
 #
 # @see https://github.com/evilmartians/lefthook
-# @see https://github.com/nozomiishii/configs
+# @see https://github.com/nozomiishii/config
 #
 # Run the command to test:
 #   pnpx lefthook run [-v,--verbose] <hook-name>
@@ -13,7 +13,7 @@
 assert_lefthook_installed: true
 
 # Lefthook は npm パッケージ解決に未対応のため node_modules 直指定を使っている。
-# 追跡 Issue: https://github.com/nozomiishii/configs/issues/3206
+# 追跡 Issue: https://github.com/nozomiishii/config/issues/3206
 extends:
   - node_modules/@nozomiishii/config/dist/lefthook/hooks/commit-msg/commitlint.yaml
   - node_modules/@nozomiishii/config/dist/lefthook/hooks/post-merge/update-node-modules.yaml

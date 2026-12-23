@@ -12,15 +12,15 @@
     "remark",
     "tsconfig"
   ],
-  "homepage": "https://github.com/nozomiishii/configs#readme",
+  "homepage": "https://github.com/nozomiishii/config#readme",
   "bugs": {
-    "url": "https://github.com/nozomiishii/configs/issues"
+    "url": "https://github.com/nozomiishii/config/issues"
   },
   "license": "MIT",
   "author": "Nozomi Ishii",
   "repository": {
     "type": "git",
-    "url": "https://github.com/nozomiishii/configs.git"
+    "url": "https://github.com/nozomiishii/config.git"
   },
   "files": [
     "dist",

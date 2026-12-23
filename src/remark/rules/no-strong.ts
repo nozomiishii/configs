@@ -6,7 +6,7 @@ import { visit } from "unist-util-visit";
 export const noStrong = lintRule<Root>(
   {
     origin: "remark-lint:no-strong",
-    url: "https://github.com/nozomiishii/configs/blob/main/docs/remark-rules.md#no-strong",
+    url: "https://github.com/nozomiishii/config/blob/main/docs/remark-rules.md#no-strong",
   },
   (tree, file) => {
     visit(tree, "strong", (node) => {

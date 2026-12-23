@@ -54,7 +54,7 @@ TanStack Start / web アプリ向け。base + Node.js 層 + ブラウザ層 + we
 - routesDirectory や generatedRouteTree を既定値から変更している場合は、対応する files / ignores を利用側で追加する。
 
 @see https://tanstack.com/start/latest/docs/framework/react/guide/spa-mode
-@see https://github.com/nozomiishii/configs/issues/2646
+@see https://github.com/nozomiishii/config/issues/2646
 */
 export function tanstackStart(options: Options = {}) {
   return defineConfig([
@@ -230,7 +230,7 @@ export function tanstackStart(options: Options = {}) {
 
         @see https://storybook.js.org/docs/get-started/frameworks/tanstack-react
         @see https://github.com/storybookjs/storybook/blob/next/code/lib/eslint-plugin/docs/rules/csf-component.md
-        @see https://github.com/nozomiishii/configs/issues/2913
+        @see https://github.com/nozomiishii/config/issues/2913
         */
         "storybook/csf-component": "off",
       },

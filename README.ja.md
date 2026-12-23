@@ -17,7 +17,7 @@
   <a target="_blank" href="https://badge.fury.io/js/@nozomiishii%2Fconfig">
     <img alt="npm version" src="https://badge.fury.io/js/@nozomiishii%2Fconfig.svg">
   </a>
-  <a target="_blank" href="https://open.vscode.dev/nozomiishii/configs">
+  <a target="_blank" href="https://open.vscode.dev/nozomiishii/config">
     <img alt="Open in VSCode" src="https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20VSCode&labelColor=2c2c32&color=007acc&logoColor=007acc">
   </a>
   <a target="_blank" href="https://twitter.com/nozomiishii_dev">
@@ -33,7 +33,7 @@ commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 
 | ツール | 参照先 | 必要な peer 依存 | 補足 |
 | --- | --- | --- | --- |
 | [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [ルール一覧](docs/commitlintのルール.md) |
-| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [トラブルシューティング](docs/eslint-トラブルシューティング.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [トラブルシューティング](docs/eslint-トラブルシューティング.md) |
 | [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [設定ルール](docs/lefthookの設定ルール.md) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | フォーマッタ設定 |
 | [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark-rules.md) |
@@ -47,13 +47,13 @@ AI コーディングアプリのチャット欄へ下のプロンプトを貼�
 
 ```text
 このリポジトリに @nozomiishii/config を導入してください。
-https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup/SKILL.md の手順に従って、このリポジトリの構成に合うツールと設定ファイルを選び、インストール・設定ファイル配置・package.json scripts 追加・動作確認まで行ってください。
+https://github.com/nozomiishii/config/blob/main/skills/nozomiishii-config-setup/SKILL.md の手順に従って、このリポジトリの構成に合うツールと設定ファイルを選び、インストール・設定ファイル配置・package.json scripts 追加・動作確認まで行ってください。
 ```
 
 複数のリポジトリで繰り返し使う場合は、グローバルへスキル登録しておくと `/nozomiishii-config-setup` などで呼べます：
 
 ```bash
-npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
+npx skills add nozomiishii/config --skill nozomiishii-config-setup -g
 ```
 
 ## ドキュメント

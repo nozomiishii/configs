@@ -24,7 +24,7 @@ aliases:
 
 下の [よく出るルール別の直し方](#よく出るルール別の直し方) を除き、ルールの変更や無効化は相談前に変えず、ユーザーと決めたうえで上から優先して選びます。
 
-- `@nozomiishii/config/eslint` 本体を直す（全リポジトリに効かせるため [issue](https://github.com/nozomiishii/configs/issues/new) を立てる）。
+- `@nozomiishii/config/eslint` 本体を直す（全リポジトリに効かせるため [issue](https://github.com/nozomiishii/config/issues/new) を立てる）。
 - 利用側の `eslint.config.ts`（`project/overrides`）でオプションを調整する。
 - 対象 `files` を絞ってオプションを緩めるか `"off"` にする（`"off"` は最終手段）。
 

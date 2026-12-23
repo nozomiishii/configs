@@ -6,7 +6,7 @@ import { visit } from "unist-util-visit";
 export const noEmDash = lintRule<Root>(
   {
     origin: "remark-lint:no-em-dash",
-    url: "https://github.com/nozomiishii/configs/blob/main/docs/remark-rules.md#no-em-dash",
+    url: "https://github.com/nozomiishii/config/blob/main/docs/remark-rules.md#no-em-dash",
   },
   (tree, file) => {
     visit(tree, "text", (node, _index, parent) => {
