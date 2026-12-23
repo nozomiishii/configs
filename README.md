@@ -41,21 +41,21 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 
 ## Quick Setup with AI
 
-An Agent Skill ([skills/config-setup/SKILL.md (ja)](skills/config-setup/SKILL.md)) is included to install only the tools and config files that fit your repository.
+An Agent Skill ([skills/nozomiishii-config-setup/SKILL.md (ja)](skills/nozomiishii-config-setup/SKILL.md)) is included to install only the tools and config files that fit your repository.
 
 ```bash
 # Install globally for use in any repository
-npx skills add nozomiishii/configs --skill config-setup -g
+npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
 
 # Or run once without installing (specify your agent)
-npx skills use nozomiishii/configs@config-setup --agent claude-code
+npx skills use nozomiishii/configs@nozomiishii-config-setup --agent claude-code
 ```
 
 Or pass this prompt directly to an AI agent:
 
 ```text
 Set up @nozomiishii/config in this repository.
-Follow https://github.com/nozomiishii/configs/blob/main/skills/config-setup/SKILL.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
+Follow https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup/SKILL.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
 ```
 
 ## Install
@@ -67,7 +67,7 @@ Install `@nozomiishii/config` together with only the peer CLIs you use (all peer
 pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli typescript
 ```
 
-See [skills/config-setup/SKILL.md (ja)](skills/config-setup/SKILL.md) for per-tool config files and `package.json` script examples.
+See [skills/nozomiishii-config-setup/SKILL.md (ja)](skills/nozomiishii-config-setup/SKILL.md) for per-tool config files and `package.json` script examples.
 
 ## Docs
 

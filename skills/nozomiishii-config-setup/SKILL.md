@@ -1,10 +1,10 @@
 ---
-name: config-setup
+name: nozomiishii-config-setup
 description: >-
   リポジトリへ @nozomiishii/config（commitlint・ESLint・lefthook・oxfmt・remark・TSConfig）を導入・初期設定するときに使う。対象リポジトリの構成確認、必要な peer 依存のインストール、設定ファイル配置、package.json scripts 追加、動作確認までを行う。
 ---
 
-# config-setup
+# nozomiishii-config-setup
 
 対象リポジトリに `@nozomiishii/config` を導入し、構成に合うツールだけが正しく動く状態にする。
 

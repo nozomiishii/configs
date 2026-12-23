@@ -12,7 +12,7 @@ aliases:
 
 ## 全体と運用
 
-- [導入スキル（config-setup）](../skills/config-setup/SKILL.md): 利用側リポジトリへ `@nozomiishii/config` を導入する Agent Skill
+- [導入スキル（nozomiishii-config-setup）](../skills/nozomiishii-config-setup/SKILL.md): 利用側リポジトリへ `@nozomiishii/config` を導入する Agent Skill
 - [パッケージ設計](パッケージ設計.md): 1 パッケージにまとめた理由、`peerDependenciesMeta`、`src/` と `dist/` の分離
 - [リリース運用](リリース運用.md): Release Please の設定意図（`include-component-in-tag: false` 等）と npm 公開の流れ
 
