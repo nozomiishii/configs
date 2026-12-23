@@ -2,10 +2,9 @@
 
 ## [2.11.1](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.11.0...@nozomiishii/tsconfig-v2.11.1) (2026-12-23)
 
-
 ### Miscellaneous
 
-* update pnpm to v12.30.1 ([#3198](https://github.com/nozomiishii/configs/issues/3198)) ([366592e](https://github.com/nozomiishii/configs/commit/366592e675b8ad029d4757ec1a1168655df062cc))
+- update pnpm to v12.30.1 ([#3198](https://github.com/nozomiishii/configs/issues/3198)) ([366592e](https://github.com/nozomiishii/configs/commit/366592e675b8ad029d4757ec1a1168655df062cc))
 
 ## [2.11.0](https://github.com/nozomiishii/configs/compare/@nozomiishii/tsconfig-v2.10.0...@nozomiishii/tsconfig-v2.11.0) (2026-12-17)
 
