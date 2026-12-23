@@ -32,20 +32,20 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 
 | Tool | Entry / Path | Required Peer Dependency | Notes |
 | --- | --- | --- | --- |
-| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rule Design (ja)](docs/commitlint/ルール設計.md) |
-| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [Docs (ja)](docs/eslint/README.md) |
-| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [Rules & Fragments (ja)](docs/lefthook/設定のルールとフラグメント.md) |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules (ja)](docs/commitlintのルール.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [Troubleshooting (ja)](docs/eslint-トラブルシューティング.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [Rules & Fragments (ja)](docs/lefthookの設定ルール.md) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | Formatter config |
-| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules (ja)](docs/remark/rules.md) |
-| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale (ja)](docs/tsconfig/プリセットの選定理由.md) |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules (ja)](docs/remark-rules.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale (ja)](docs/tsconfigのプリセット選定理由.md) |
 
 ## Quick Setup with AI
 
-To install only the tools and config files that fit your repository, give the following prompt to an AI agent (details in [AI Setup Guide (ja)](docs/AIでの導入手順.md)):
+To install only the tools and config files that fit your repository, give the following prompt to an AI agent (details in [AI Setup Guide (ja)](docs/setup.md)):
 
 ```text
 Set up @nozomiishii/config in this repository.
-Follow https://github.com/nozomiishii/configs/blob/main/docs/AI%E3%81%A7%E3%81%AE%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
+Follow https://github.com/nozomiishii/configs/blob/main/docs/setup.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
 ```
 
 ## Install
@@ -79,7 +79,7 @@ export default defineConfig([...node({ typescript: { tsconfigRootDir: import.met
 
 ### lefthook
 
-`lefthook.yaml` (`recommended.yaml` runs `commitlint` and `remark`, so install `@commitlint/cli` and `remark-cli` as well; see [Rules & Fragments (ja)](docs/lefthook/設定のルールとフラグメント.md) for cherry-picking fragments and caveats):
+`lefthook.yaml` (`recommended.yaml` runs `commitlint` and `remark`, so install `@commitlint/cli` and `remark-cli` as well; see [Rules & Fragments (ja)](docs/lefthookの設定ルール.md) for cherry-picking fragments and caveats):
 
 ```yaml
 assert_lefthook_installed: true

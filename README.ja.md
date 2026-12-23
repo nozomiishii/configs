@@ -32,20 +32,20 @@ commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 
 
 | ツール | 参照先 | 必要な peer 依存 | 補足 |
 | --- | --- | --- | --- |
-| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [ルール設計](docs/commitlint/ルール設計.md) |
-| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [ドキュメント](docs/eslint/README.md) |
-| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [設定のルールとフラグメント](docs/lefthook/設定のルールとフラグメント.md) |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [ルール一覧](docs/commitlintのルール.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [トラブルシューティング](docs/eslint-トラブルシューティング.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [設定ルール](docs/lefthookの設定ルール.md) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | フォーマッタ設定 |
-| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark/rules.md) |
-| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](docs/tsconfig/プリセットの選定理由.md) |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark-rules.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](docs/tsconfigのプリセット選定理由.md) |
 
 ## AI で導入する
 
-リポジトリの構成に合わせて必要なツールと設定ファイルだけを導入したいときは、下のプロンプトを AI エージェントへ渡します（詳しい手順は [AI での導入手順](docs/AIでの導入手順.md)）。
+リポジトリの構成に合わせて必要なツールと設定ファイルだけを導入したいときは、下のプロンプトを AI エージェントへ渡します（詳しい手順は [AI での導入手順](docs/setup.md)）。
 
 ```text
 このリポジトリに @nozomiishii/config を導入してください。
-https://github.com/nozomiishii/configs/blob/main/docs/AI%E3%81%A7%E3%81%AE%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86.md の手順に従って、このリポジトリの構成に合うツールと設定ファイルを選び、インストール・設定ファイル配置・package.json scripts 追加・動作確認まで行ってください。
+https://github.com/nozomiishii/configs/blob/main/docs/setup.md の手順に従って、このリポジトリの構成に合うツールと設定ファイルを選び、インストール・設定ファイル配置・package.json scripts 追加・動作確認まで行ってください。
 ```
 
 ## インストール
@@ -61,7 +61,7 @@ pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli
 
 ### commitlint
 
-`commitlint.config.ts`:
+`commitlint.config.ts`：
 
 ```ts
 export default { extends: ["@nozomiishii/config/commitlint"] };
@@ -79,7 +79,7 @@ export default defineConfig([...node({ typescript: { tsconfigRootDir: import.met
 
 ### lefthook
 
-`lefthook.yaml`（`recommended.yaml` は `commitlint` と `remark` を含むため、`@commitlint/cli` と `remark-cli` も導入します。個別フラグメントの cherry-pick と注意点については [設定のルールとフラグメント](docs/lefthook/設定のルールとフラグメント.md) を参照）：
+`lefthook.yaml`（`recommended.yaml` は `commitlint` と `remark` を含むため、`@commitlint/cli` と `remark-cli` も導入します。必要なフックだけの個別利用と注意点については [lefthook の設定ルール](docs/lefthookの設定ルール.md) を参照）：
 
 ```yaml
 assert_lefthook_installed: true
@@ -92,7 +92,7 @@ extends:
 
 ### oxfmt
 
-`oxfmt.config.ts`:
+`oxfmt.config.ts`：
 
 ```ts
 export { default } from "@nozomiishii/config/oxfmt";

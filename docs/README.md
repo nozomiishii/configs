@@ -8,34 +8,21 @@ aliases:
 
 # ドキュメント一覧
 
-`@nozomiishii/config` のパッケージ設計・導入手順・リリース運用・ツールごとの設定方針を、1 ノート 1 トピックでまとめています。
+`@nozomiishii/config` の構成・導入方法・各ツールの設定意図を、1 話題 1 ノートでまとめています。
 
-## 全体設計・運用
+## 全体と運用
 
-- [パッケージ設計](パッケージ設計.md): 単一パッケージ構成・subpath exports・任意 `peerDependencies`・`src/` と `dist/` の分離方針
-- [AI での導入手順](AIでの導入手順.md): 利用側リポジトリへの導入を AI エージェントへ依頼するプロンプトと手順
-- [リリース運用](リリース運用.md): Release Please 設定（`include-component-in-tag: false`・`bootstrap-sha`）と npm OIDC 公開
+- [AI での導入手順](setup.md): 利用側リポジトリへ `@nozomiishii/config` を導入する手順
+- [パッケージ設計](パッケージ設計.md): 1 パッケージにまとめた理由、`peerDependenciesMeta`、`src/` と `dist/` の分離
+- [リリース運用](リリース運用.md): Release Please の設定意図（`include-component-in-tag: false` 等）と npm 公開の流れ
 
-## ツール別の設計・運用
+## ツール別の設定とルール
 
-### commitlint
-
-- [ルール設計](commitlint/ルール設計.md): 既定ルール（`type-enum`・`scope-empty`・ASCII 限定・`!` 必須）の意図と上書き方法
-
-### ESLint
-
-- [ESLint ドキュメント一覧](eslint/README.md): ルール設計・トラブルシューティングの目次
-- [ESLint 設定のガイドライン](eslint/AGENTS.md): ルール記述コメント・severity・vitest ルールの運用指針
-
-### lefthook
-
-- [設定のルールとフラグメント](lefthook/設定のルールとフラグメント.md): `extends` パス規則・重複禁止ルールと利用可能なフラグメント一覧
-
-### remark
-
-- [Markdown の lint は remark で行う](remark/Markdownのlintはremarkで行う.md): `remark` を採用した理由と見送った案
-- [remark ルール一覧](remark/rules.md): 有効化している 7 ルールの内容と意図
-
-### TSConfig
-
-- [プリセットの選定理由](tsconfig/プリセットの選定理由.md): 各 TSConfig バリアントとオプションの選定理由
+- [commitlint のルール](commitlintのルール.md): コミットメッセージの既定ルールと上書き方法
+- [ESLint トラブルシューティング](eslint-トラブルシューティング.md): lint エラーが出たときの直し方とよくある対応パターン
+- [ESLint で import の拡張子を強制しない](eslint-importの拡張子を強制しない.md): `import-x/extensions` を入れない理由と例外
+- [ESLint で JSDoc の行頭にアスタリスクを書かない](eslint-JSDocの行頭にアスタリスクを書かない.md): 行頭 `*` なしで統一する設定と注意点
+- [lefthook の設定ルール](lefthookの設定ルール.md): 使えるフラグメント一覧と `extends` の落とし穴
+- [Markdown の lint は remark で行う](Markdownのlintはremarkで行う.md): `remark` を選んだ理由と運用のコツ
+- [remark ルール一覧](remark-rules.md): 有効にしている 7 ルールの内容と理由
+- [TSConfig のプリセット選定理由](tsconfigのプリセット選定理由.md): 5 つのバリアントの選び方と各オプションの意図
