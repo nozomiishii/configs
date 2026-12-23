@@ -48,3 +48,19 @@ extends:
 ```
 
 「`recommended.yaml` を丸ごと使う」か「必要なフラグメントだけ並べる」かのどちらか一方にします。
+
+## 共有方式の選定理由と見直しのタイミング
+
+Lefthook 公式の共有機能は Git リポジトリを参照する [`remotes`](https://lefthook.dev/configuration/remotes/) であり、npm パッケージ名での `extends`（例: `@nozomiishii/config/lefthook`）は未対応です（[evilmartians/lefthook#1356](https://github.com/evilmartians/lefthook/issues/1356)、追跡 Issue [#3206](https://github.com/nozomiishii/configs/issues/3206)）。
+
+| 方式 | 扱い | 理由 |
+| --- | --- | --- |
+| `extends`（`node_modules/...` を直指定） | 採用 | `package.json` の `@nozomiishii/config` 更新（Renovate）に自動で連動し、オフラインでも再現できる |
+| `remotes`（Git リポジトリを直接参照） | 見送り | Renovate の組み込み manager が未対応のため、更新追従に custom regex manager かブランチ指定での `refetch_frequency` 運用が必要になり、取得・更新時に Git 通信も必要になる |
+
+### 見直しのタイミング
+
+- [evilmartians/lefthook#1356](https://github.com/evilmartians/lefthook/issues/1356) で npm パッケージ経由の解決に対応したとき
+- Renovate が Lefthook の `remotes` を標準サポートしたとき
+
+どちらかが解消したら、`node_modules/...` の直書きから移行を検討します。
