@@ -4,9 +4,14 @@
 
 ## ドキュメントの入口
 
-| 対象 | 参照先 |
-| --- | --- |
-| ESLint 設定のガイドライン | [docs/eslint/AGENTS.md](docs/eslint/AGENTS.md) |
-| ESLint 設定のドキュメント一覧 | [docs/eslint/README.md](docs/eslint/README.md) |
-| TSConfig のプリセット選定理由 | [docs/tsconfig/プリセットの選定理由.md](docs/tsconfig/プリセットの選定理由.md) |
-| remark の選定理由 | [docs/remark/Markdownのlintはremarkで行う.md](docs/remark/Markdownのlintはremarkで行う.md) |
+全体マップは [docs/README.md](docs/README.md) にある。
+
+- [パッケージ設計](docs/パッケージ設計.md): 単一パッケージ構成・subpath・`src/` と `dist/` の分離
+- [リリース運用](docs/リリース運用.md): Release Please 設定と npm OIDC 公開
+- [導入スキル（nozomiishii-config-setup）](skills/nozomiishii-config-setup/SKILL.md): 利用側リポジトリへの導入手順（Agent Skill）
+
+## ESLint 設定のルール方針
+
+- 各 rule ファイルのコメントには概要を掴める短い 1 文だけ書き、詳細は公式ドキュメントへの `@see` リンクに委ねる。
+- Auto Fix できる rule は `warn`、Auto Fix できない rule は `error` を基本にする。
+- `src/eslint/rules/vitest.ts` は `configs.all` から不要ルールを実体験ベースで off にし、将来 `recommended` へ切り替える予定（追跡: [#2358](https://github.com/nozomiishii/configs/issues/2358)）。

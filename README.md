@@ -1,4 +1,4 @@
-# Configs
+# @nozomiishii/config
 
 English | [日本語](./README.ja.md)
 
@@ -14,6 +14,9 @@ English | [日本語](./README.ja.md)
 
 <!-- shields -->
 <div align="center">
+  <a target="_blank" href="https://badge.fury.io/js/@nozomiishii%2Fconfig">
+    <img alt="npm version" src="https://badge.fury.io/js/@nozomiishii%2Fconfig.svg">
+  </a>
   <a target="_blank" href="https://open.vscode.dev/nozomiishii/configs">
     <img alt="Open in VSCode" src="https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20VSCode&labelColor=2c2c32&color=007acc&logoColor=007acc">
   </a>
@@ -23,13 +26,40 @@ English | [日本語](./README.ja.md)
 </div>
 <br>
 
-## Packages
+Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeScript in a single package.
 
-| Package                                                                      | Version                                                                                                                                                  | Pages                                                  |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [@nozomiishii/commitlint-config](./packages/commitlint-config)               | [![npm version](https://badge.fury.io/js/@nozomiishii%2Fcommitlint-config.svg)](https://badge.fury.io/js/@nozomiishii%2Fcommitlint-config)               | -                                                      |
-| [@nozomiishii/eslint-config](./packages/eslint-config)                       | [![npm version](https://badge.fury.io/js/@nozomiishii%2Feslint-config.svg)](https://badge.fury.io/js/@nozomiishii%2Feslint-config)                       | [Rules](https://nozomiishii.github.io/configs/eslint/) |
-| [@nozomiishii/lefthook-config](./packages/lefthook-config)                   | [![npm version](https://badge.fury.io/js/@nozomiishii%2Flefthook-config.svg)](https://badge.fury.io/js/@nozomiishii%2Flefthook-config)                   | -                                                      |
-| [@nozomiishii/oxfmt-config](./packages/oxfmt-config)                         | [![npm version](https://badge.fury.io/js/@nozomiishii%2Foxfmt-config.svg)](https://badge.fury.io/js/@nozomiishii%2Foxfmt-config)                         | -                                                      |
-| [@nozomiishii/remark-config](./packages/remark-config)                       | [![npm version](https://badge.fury.io/js/@nozomiishii%2Fremark-config.svg)](https://badge.fury.io/js/@nozomiishii%2Fremark-config)                       | -                                                      |
-| [@nozomiishii/tsconfig](./packages/tsconfig)                                 | [![npm version](https://badge.fury.io/js/@nozomiishii%2Ftsconfig.svg)](https://badge.fury.io/js/@nozomiishii%2Ftsconfig)                                 | -                                                      |
+## Included Configs
+
+| Tool | Entry / Path | Required Peer Dependency | Notes |
+| --- | --- | --- | --- |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules (ja)](docs/commitlintのルール.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [Troubleshooting (ja)](docs/eslint-トラブルシューティング.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [Rules & Fragments (ja)](docs/lefthookの設定ルール.md) |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | Formatter config |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules (ja)](docs/remark-rules.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale (ja)](docs/tsconfigのプリセット選定理由.md) |
+
+## Quick Setup with AI
+
+An Agent Skill ([skills/nozomiishii-config-setup/SKILL.md (ja)](skills/nozomiishii-config-setup/SKILL.md)) is included to install only the tools and config files that fit your repository.
+
+Paste this prompt into your AI coding app to run the setup directly:
+
+```text
+Set up @nozomiishii/config in this repository.
+Follow https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup/SKILL.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
+```
+
+If you reuse this skill across multiple repositories, install it globally so you can invoke it (for example, `/nozomiishii-config-setup`):
+
+```bash
+npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
+```
+
+## Docs
+
+Package architecture, release operations, and per-tool design decisions are documented in [docs/README.md](docs/README.md) (Japanese).
+
+## License
+
+MIT

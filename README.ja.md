@@ -1,4 +1,4 @@
-# Configs
+# @nozomiishii/config
 
 [English](./README.md) | 日本語
 
@@ -14,6 +14,9 @@
 
 <!-- shields -->
 <div align="center">
+  <a target="_blank" href="https://badge.fury.io/js/@nozomiishii%2Fconfig">
+    <img alt="npm version" src="https://badge.fury.io/js/@nozomiishii%2Fconfig.svg">
+  </a>
   <a target="_blank" href="https://open.vscode.dev/nozomiishii/configs">
     <img alt="Open in VSCode" src="https://img.shields.io/static/v1?logo=visualstudiocode&label=&message=Open%20in%20VSCode&labelColor=2c2c32&color=007acc&logoColor=007acc">
   </a>
@@ -23,13 +26,40 @@
 </div>
 <br>
 
-## パッケージ
+commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 1 つのパッケージにまとめた設定集。
 
-| パッケージ                                                                   | バージョン                                                                                                                                               | Pages                                                  |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| [@nozomiishii/commitlint-config](./packages/commitlint-config)               | [![npm version](https://badge.fury.io/js/@nozomiishii%2Fcommitlint-config.svg)](https://badge.fury.io/js/@nozomiishii%2Fcommitlint-config)               | -                                                      |
-| [@nozomiishii/eslint-config](./packages/eslint-config)                       | [![npm version](https://badge.fury.io/js/@nozomiishii%2Feslint-config.svg)](https://badge.fury.io/js/@nozomiishii%2Feslint-config)                       | [Rules](https://nozomiishii.github.io/configs/eslint/) |
-| [@nozomiishii/lefthook-config](./packages/lefthook-config)                   | [![npm version](https://badge.fury.io/js/@nozomiishii%2Flefthook-config.svg)](https://badge.fury.io/js/@nozomiishii%2Flefthook-config)                   | -                                                      |
-| [@nozomiishii/oxfmt-config](./packages/oxfmt-config)                         | [![npm version](https://badge.fury.io/js/@nozomiishii%2Foxfmt-config.svg)](https://badge.fury.io/js/@nozomiishii%2Foxfmt-config)                         | -                                                      |
-| [@nozomiishii/remark-config](./packages/remark-config)                       | [![npm version](https://badge.fury.io/js/@nozomiishii%2Fremark-config.svg)](https://badge.fury.io/js/@nozomiishii%2Fremark-config)                       | -                                                      |
-| [@nozomiishii/tsconfig](./packages/tsconfig)                                 | [![npm version](https://badge.fury.io/js/@nozomiishii%2Ftsconfig.svg)](https://badge.fury.io/js/@nozomiishii%2Ftsconfig)                                 | -                                                      |
+## 含まれる設定
+
+| ツール | 参照先 | 必要な peer 依存 | 補足 |
+| --- | --- | --- | --- |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [ルール一覧](docs/commitlintのルール.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/configs/eslint/) / [トラブルシューティング](docs/eslint-トラブルシューティング.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [設定ルール](docs/lefthookの設定ルール.md) |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | フォーマッタ設定 |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark-rules.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](docs/tsconfigのプリセット選定理由.md) |
+
+## AI で導入する
+
+リポジトリの構成に合わせて必要なツールと設定ファイルだけを導入できる Agent Skill（[skills/nozomiishii-config-setup/SKILL.md](skills/nozomiishii-config-setup/SKILL.md)）を同梱しています。
+
+AI コーディングアプリのチャット欄へ下のプロンプトを貼ると、そのまま導入まで実行できます：
+
+```text
+このリポジトリに @nozomiishii/config を導入してください。
+https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup/SKILL.md の手順に従って、このリポジトリの構成に合うツールと設定ファイルを選び、インストール・設定ファイル配置・package.json scripts 追加・動作確認まで行ってください。
+```
+
+複数のリポジトリで繰り返し使う場合は、グローバルへスキル登録しておくと `/nozomiishii-config-setup` などで呼べます：
+
+```bash
+npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
+```
+
+## ドキュメント
+
+パッケージ設計・リリース運用・各ツールのルール設計は [docs/README.md](docs/README.md) にまとめています。
+
+## ライセンス
+
+MIT
