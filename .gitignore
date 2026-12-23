@@ -46,3 +46,6 @@ _site
 **/.claude/settings.local.json
 **/.claude/worktrees/
 **/.claude/debug/
+
+# Worktree
+.worktrees/
