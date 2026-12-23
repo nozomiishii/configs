@@ -2,15 +2,13 @@
 
 ## [1.0.1](https://github.com/nozomiishii/config/compare/v1.0.0...v1.0.1) (2026-12-23)
 
-
 ### Bug Fixes
 
-* use caret ranges for peerDependencies ([#3212](https://github.com/nozomiishii/config/issues/3212)) ([0d06d77](https://github.com/nozomiishii/config/commit/0d06d771c920235082d5ffba42cdd0c446187eb4))
-
+- use caret ranges for peerDependencies ([#3212](https://github.com/nozomiishii/config/issues/3212)) ([0d06d77](https://github.com/nozomiishii/config/commit/0d06d771c920235082d5ffba42cdd0c446187eb4))
 
 ### Miscellaneous
 
-* update nozomiishii/workflows action to v5 ([#3213](https://github.com/nozomiishii/config/issues/3213)) ([0615c56](https://github.com/nozomiishii/config/commit/0615c56a145237bbf5253712f0fee85224cbdb80))
+- update nozomiishii/workflows action to v5 ([#3213](https://github.com/nozomiishii/config/issues/3213)) ([0615c56](https://github.com/nozomiishii/config/commit/0615c56a145237bbf5253712f0fee85224cbdb80))
 
 ## 1.0.0 (2026-12-23)
 
