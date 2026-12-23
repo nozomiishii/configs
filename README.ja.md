@@ -43,19 +43,17 @@ commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 
 
 リポジトリの構成に合わせて必要なツールと設定ファイルだけを導入できる Agent Skill（[skills/nozomiishii-config-setup/SKILL.md](skills/nozomiishii-config-setup/SKILL.md)）を同梱しています。
 
-```bash
-# グローバルへ登録してどのリポジトリでも使う
-npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
-
-# スキルを登録せず 1 回だけ実行する（利用するエージェント名を指定）
-npx skills use nozomiishii/configs@nozomiishii-config-setup --agent claude-code
-```
-
-または下のプロンプトをそのまま AI エージェントへ渡します：
+AI コーディングアプリのチャット欄へ下のプロンプトを貼ると、そのまま導入まで実行できます：
 
 ```text
 このリポジトリに @nozomiishii/config を導入してください。
 https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup/SKILL.md の手順に従って、このリポジトリの構成に合うツールと設定ファイルを選び、インストール・設定ファイル配置・package.json scripts 追加・動作確認まで行ってください。
+```
+
+複数のリポジトリで繰り返し使う場合は、グローバルへスキル登録しておくと `/nozomiishii-config-setup` などで呼べます：
+
+```bash
+npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
 ```
 
 ## インストール

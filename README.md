@@ -43,19 +43,17 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 
 An Agent Skill ([skills/nozomiishii-config-setup/SKILL.md (ja)](skills/nozomiishii-config-setup/SKILL.md)) is included to install only the tools and config files that fit your repository.
 
-```bash
-# Install globally for use in any repository
-npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
-
-# Or run once without installing (specify your agent)
-npx skills use nozomiishii/configs@nozomiishii-config-setup --agent claude-code
-```
-
-Or pass this prompt directly to an AI agent:
+Paste this prompt into your AI coding app to run the setup directly:
 
 ```text
 Set up @nozomiishii/config in this repository.
 Follow https://github.com/nozomiishii/configs/blob/main/skills/nozomiishii-config-setup/SKILL.md to select the tools and config files matching this repository, install dependencies, add config files and package.json scripts, and verify everything passes.
+```
+
+If you reuse this skill across multiple repositories, install it globally so you can invoke it (for example, `/nozomiishii-config-setup`):
+
+```bash
+npx skills add nozomiishii/configs --skill nozomiishii-config-setup -g
 ```
 
 ## Install
