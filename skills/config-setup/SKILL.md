@@ -80,6 +80,17 @@ pre-push:
 export { default } from "@nozomiishii/config/oxfmt";
 ```
 
+設定を上書きする場合は `defineConfig` で展開する：
+
+```ts
+import config from "@nozomiishii/config/oxfmt";
+import { defineConfig } from "oxfmt";
+
+export default defineConfig({
+  ...config,
+});
+```
+
 ### `.remarkrc.js`
 
 `package.json` に `"type": "module"` が必要（`remark-cli` は `.remarkrc.ts` を自動認識しない）。

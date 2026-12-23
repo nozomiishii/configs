@@ -16,15 +16,15 @@ remark を採用した背景は [Markdown の lint は remark で行う](Markdow
 
 ## ルール早見表
 
-| ルール名 | 禁止・必須にする内容 | 実装 |
-| --- | --- | --- |
-| [`fenced-code-flag`](#fenced-code-flag) | コードブロックの言語指定を必須 | 公式プラグイン |
-| [`heading-increment`](#heading-increment) | 見出しレベルの飛ばし（`##` → `####` 等）を禁止 | 公式プラグイン |
-| [`no-multiple-toplevel-headings`](#no-multiple-toplevel-headings) | `#` 見出しの 2 個以上を禁止 | 公式プラグイン |
-| [`no-ordered-list`](#no-ordered-list) | 番号付きリスト（`1.`・`2.`）を禁止 | カスタムルール |
-| [`no-strong`](#no-strong) | 太字（`**...**`・`__...__`）を禁止 | カスタムルール |
-| [`no-em-dash`](#no-em-dash) | em dash（`—`）を禁止 | カスタムルール |
-| [`no-raw-encoded-url`](#no-raw-encoded-url) | パーセントエンコード済み URL の直貼りを禁止 | カスタムルール |
+| ルール名 | export 名 | 禁止・必須にする内容 | 実装 |
+| --- | --- | --- | --- |
+| [`fenced-code-flag`](#fenced-code-flag) | `remarkLintFencedCodeFlag` | コードブロックの言語指定を必須 | 公式プラグイン |
+| [`heading-increment`](#heading-increment) | `remarkLintHeadingIncrement` | 見出しレベルの飛ばし（`##` → `####` 等）を禁止 | 公式プラグイン |
+| [`no-multiple-toplevel-headings`](#no-multiple-toplevel-headings) | `remarkLintNoMultipleToplevelHeadings` | `#` 見出しの 2 個以上を禁止 | 公式プラグイン |
+| [`no-ordered-list`](#no-ordered-list) | `noOrderedList` | 番号付きリスト（`1.`・`2.`）を禁止 | カスタムルール |
+| [`no-strong`](#no-strong) | `noStrong` | 太字（`**...**`・`__...__`）を禁止 | カスタムルール |
+| [`no-em-dash`](#no-em-dash) | `noEmDash` | em dash（`—`）を禁止 | カスタムルール |
+| [`no-raw-encoded-url`](#no-raw-encoded-url) | `noRawEncodedUrl` | パーセントエンコード済み URL の直貼りを禁止 | カスタムルール |
 
 ## `fenced-code-flag`
 
@@ -71,3 +71,15 @@ em dash（`—`）を禁止します。
 `https://.../%E3%81%82` のようなエンコード済み URL の直貼りを禁止し、`[ラベル](URL)` 形式を促します。
 
 - エンコードされた文字列だけだとリンクを開かずに内容が判別できず、レビュー時の負担になるためです。
+
+## 一部だけルールを無効化する
+
+サブフォルダ単位でルールを無効化したいときは、対象フォルダへ `.remarkrc.js` を置いてベースプリセットと並べて指定します（ファイル内の局所無効化は `<!--lint disable <rule>-->` を使います）。
+
+```js
+import remarkConfig, { noOrderedList } from "@nozomiishii/config/remark";
+
+export default {
+  plugins: [remarkConfig, [noOrderedList, false]],
+};
+```
