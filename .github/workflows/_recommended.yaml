@@ -21,7 +21,7 @@ jobs:
       contents: read # required by actions/checkout
       pull-requests: write # write: format revert PR titles, read: validate PR titles / list PR files (dorny/paths-filter)
       actions: read # required by zizmor persona audits and referenced_workflows resolution
-    uses: nozomiishii/workflows/.github/workflows/recommended.yaml@15d62a2814e6d9d9a48e1b78abf35bb3fcb9867f # v4.8.0
+    uses: nozomiishii/workflows/.github/workflows/recommended.yaml@b57c0fa6c3e725138cc40e0aa0d9a9d0ad8332e9 # v5.0.0
     with:
       # CI / required でビルド済み設定を使って lint:md を実行するため（自己参照により未ビルド環境では解決不可）
       remark: false
