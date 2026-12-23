@@ -46,7 +46,7 @@ jobs:
         run: pnpm install
 
       - name: Build eslint config inspector
-        run: pnpm exec eslint-config-inspector build --base /configs/eslint/ --outDir _site/eslint
+        run: pnpm exec eslint-config-inspector build --base /config/eslint/ --outDir _site/eslint
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

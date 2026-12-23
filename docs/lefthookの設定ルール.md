@@ -51,7 +51,7 @@ extends:
 
 ## 共有方式の選定理由と見直しのタイミング
 
-Lefthook 公式の共有機能は Git リポジトリを参照する [`remotes`](https://lefthook.dev/configuration/remotes/) であり、npm パッケージ名での `extends`（例: `@nozomiishii/config/lefthook`）は未対応です（[evilmartians/lefthook#1356](https://github.com/evilmartians/lefthook/issues/1356)、追跡 Issue [#3206](https://github.com/nozomiishii/configs/issues/3206)）。
+Lefthook 公式の共有機能は Git リポジトリを参照する [`remotes`](https://lefthook.dev/configuration/remotes/) であり、npm パッケージ名での `extends`（例: `@nozomiishii/config/lefthook`）は未対応です（[evilmartians/lefthook#1356](https://github.com/evilmartians/lefthook/issues/1356)、追跡 Issue [#3206](https://github.com/nozomiishii/config/issues/3206)）。
 
 | 方式 | 扱い | 理由 |
 | --- | --- | --- |

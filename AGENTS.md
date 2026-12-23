@@ -14,4 +14,4 @@
 
 - 各 rule ファイルのコメントには概要を掴める短い 1 文だけ書き、詳細は公式ドキュメントへの `@see` リンクに委ねる。
 - Auto Fix できる rule は `warn`、Auto Fix できない rule は `error` を基本にする。
-- `src/eslint/rules/vitest.ts` は `configs.all` から不要ルールを実体験ベースで off にし、将来 `recommended` へ切り替える予定（追跡: [#2358](https://github.com/nozomiishii/configs/issues/2358)）。
+- `src/eslint/rules/vitest.ts` は `configs.all` から不要ルールを実体験ベースで off にし、将来 `recommended` へ切り替える予定（追跡: [#2358](https://github.com/nozomiishii/config/issues/2358)）。
