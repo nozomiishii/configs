@@ -1,0 +1,31 @@
+{
+  // 各オプションの選定理由: https://github.com/nozomiishii/configs/blob/main/docs/tsconfig/プリセットの選定理由.md
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "display": "@nozomiishii/config/tsconfig/lib",
+  "extends": "./tsconfig.json",
+
+  "compilerOptions": {
+    // ----------------------------------------------------------------
+    // Library Declaration emit
+    // ----------------------------------------------------------------
+    // baseはtypecheck専用のためemitを明示的に有効化する
+    "noEmit": false,
+
+    // emitする構成ではtscがこのオプションを拒否するためbaseの許可を戻す
+    "allowImportingTsExtensions": false,
+
+    // .d.tsファイルを生成する
+    "declaration": true,
+
+    // tsc以外のツールで.d.tsを並列生成できるようにする
+    "isolatedDeclarations": true,
+
+    // isolatedDeclarations と allowJs は同時に指定できない (TS5053) ため base の allowJs を無効化する
+    "allowJs": false,
+
+    // ----------------------------------------------------------------
+    // Output
+    // ----------------------------------------------------------------
+    "outDir": "${configDir}/dist"
+  }
+}

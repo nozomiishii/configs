@@ -1,1 +1,1 @@
-export { default } from "@nozomiishii/remark-config";
+export { default } from "@nozomiishii/config/remark";

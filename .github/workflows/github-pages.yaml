@@ -9,7 +9,10 @@ on:
     branches:
       - main
     paths:
-      - "packages/eslint-config/**"
+      - "src/eslint/**"
+      - "eslint.config.ts"
+      - "package.json"
+      - "pnpm-lock.yaml"
       - ".github/workflows/github-pages.yaml"
 
 permissions: {}
@@ -43,8 +46,7 @@ jobs:
         run: pnpm install
 
       - name: Build eslint config inspector
-        working-directory: packages/eslint-config
-        run: pnpx @eslint/config-inspector build --base /configs/eslint/ --outDir ../../_site/eslint
+        run: pnpm exec eslint-config-inspector build --base /configs/eslint/ --outDir _site/eslint
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

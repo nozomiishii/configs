@@ -8,10 +8,22 @@
 #   pnpx lefthook run --verbose pre-commit
 #   pnpx lefthook run --verbose commit-msg
 #   pnpx lefthook run --verbose post-merge
+assert_lefthook_installed: true
+
 extends:
-  - ./node_modules/@nozomiishii/lefthook-config/recommended.yaml
+  - ./src/lefthook/hooks/commit-msg/commitlint.yaml
+  - ./src/lefthook/hooks/post-merge/update-node-modules.yaml
+  - ./src/lefthook/hooks/pre-commit/remark.yaml
+  - ./src/lefthook/hooks/pre-commit/yaml.yaml
+
+commit-msg:
+  parallel: true
+
+post-merge:
+  parallel: true
 
 pre-commit:
+  parallel: true
   jobs:
     - name: format
       run: pnpm format
@@ -19,4 +31,4 @@ pre-commit:
 pre-push:
   jobs:
     - name: lint
-      run: pnpm -r --if-present run lint
+      run: pnpm lint

@@ -1,12 +1,12 @@
 # Repository Guidelines
 
-`packages/` からなる pnpm monorepo。
+単一パッケージ `@nozomiishii/config` のリポジトリ。公開ソースは `src/`、ビルド成果物は `dist/` に分離している。
 
 ## ドキュメントの入口
 
-| 対象                                            | 参照先                                                                                                                     |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `@nozomiishii/eslint-config` のガイドライン     | [packages/eslint-config/AGENTS.md](packages/eslint-config/AGENTS.md)                                                       |
-| `@nozomiishii/eslint-config` のドキュメント一覧 | [packages/eslint-config/docs/README.md](packages/eslint-config/docs/README.md)                                             |
-| `@nozomiishii/tsconfig` のプリセット選定理由    | [packages/tsconfig/docs/プリセットの選定理由.md](packages/tsconfig/docs/プリセットの選定理由.md)                           |
-| `@nozomiishii/remark-config` の選定理由         | [packages/remark-config/docs/Markdownのlintはremarkで行う.md](packages/remark-config/docs/Markdownのlintはremarkで行う.md) |
+| 対象 | 参照先 |
+| --- | --- |
+| ESLint 設定のガイドライン | [docs/eslint/AGENTS.md](docs/eslint/AGENTS.md) |
+| ESLint 設定のドキュメント一覧 | [docs/eslint/README.md](docs/eslint/README.md) |
+| TSConfig のプリセット選定理由 | [docs/tsconfig/プリセットの選定理由.md](docs/tsconfig/プリセットの選定理由.md) |
+| remark の選定理由 | [docs/remark/Markdownのlintはremarkで行う.md](docs/remark/Markdownのlintはremarkで行う.md) |

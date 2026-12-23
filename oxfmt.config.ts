@@ -1,1 +1,1 @@
-export { default } from "@nozomiishii/oxfmt-config";
+export { default } from "@nozomiishii/config/oxfmt";

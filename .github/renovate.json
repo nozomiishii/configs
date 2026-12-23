@@ -1,22 +1,4 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>nozomiishii/renovate"],
-  "packageRules": [
-    {
-      "description": "Packages: Use node versioning for LTS awareness",
-      "matchFileNames": ["packages/**/package.json"],
-      "matchManagers": ["npm"],
-      "matchDepNames": ["node"],
-      "versioning": "node",
-      "rangeStrategy": "bump"
-    },
-    {
-      "description": "Packages: Major updates only for node engines",
-      "matchFileNames": ["packages/**/package.json"],
-      "matchManagers": ["npm"],
-      "matchDepNames": ["node"],
-      "matchUpdateTypes": ["minor", "patch"],
-      "enabled": false
-    }
-  ]
+  "extends": ["github>nozomiishii/renovate"]
 }

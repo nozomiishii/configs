@@ -22,11 +22,6 @@ jobs:
     if: github.actor != 'nektos/act'
     permissions: {}
     uses: nozomiishii/workflows/.github/workflows/release-please.yaml@15d62a2814e6d9d9a48e1b78abf35bb3fcb9867f # v4.8.0
-    with:
-      # No umbrella tag exists (root `.` sets skip-github-release by design), but
-      # linked-versions syncs all components onto one commit, so the `eslint-config` tag reliably
-      # pins the publish job to the release commit.
-      tag-component: packages/eslint-config
     secrets:
       OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
@@ -58,5 +53,5 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Publish all public packages
-        run: pnpm -r publish --no-git-checks
+      - name: Publish package
+        run: pnpm publish --no-git-checks
