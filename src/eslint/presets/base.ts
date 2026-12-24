@@ -7,6 +7,7 @@ import {
   importX,
   javascript,
   jsdoc,
+  packageJson,
   perfectionist,
   regexp,
   stylistic,
@@ -58,6 +59,7 @@ export function base(options: Options = {}) {
     regexp(),
 
     vitest(),
+    packageJson(),
 
     perfectionist(),
     stylistic(),
