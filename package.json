@@ -115,7 +115,7 @@
     "remark-lint-heading-increment": "4.0.1",
     "remark-lint-no-multiple-toplevel-headings": "4.0.1",
     "tailwindcss": "4.3.5",
-    "typescript-eslint": "8.76.0",
+    "typescript-eslint": "8.77.0",
     "unified": "11.0.5",
     "unified-lint-rule": "3.0.1",
     "unist-util-visit": "5.2.0"
