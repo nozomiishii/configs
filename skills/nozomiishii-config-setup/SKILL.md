@@ -1,7 +1,7 @@
 ---
 name: nozomiishii-config-setup
 description: >-
-  リポジトリへ @nozomiishii/config（commitlint・ESLint・lefthook・oxfmt・remark・TSConfig）を導入・初期設定するときに使う。対象リポジトリの構成確認、必要な peer 依存のインストール、設定ファイル配置、package.json scripts 追加、動作確認までを行う。
+  リポジトリへ @nozomiishii/config（commitlint・ESLint・lefthook・oxfmt・remark・Storybook・TSConfig・Vitest）を導入・初期設定するときに使う。対象リポジトリの構成確認、必要な peer 依存のインストール、設定ファイル配置、package.json scripts 追加、動作確認までを行う。
 ---
 
 # nozomiishii-config-setup
@@ -25,11 +25,13 @@ description: >-
 | lefthook | `lefthook` | Git hook を自動で動かしたい |
 | oxfmt | `oxfmt` | コードや設定ファイルを整形したい |
 | remark | `remark-cli` | Markdown の書式を検査したい |
+| Storybook | `storybook`・フレームワーク（例: `@storybook/tanstack-react`） | UI カタログ・Storybook を使いたい |
 | TSConfig | `typescript` | TypeScript を使っている |
+| Vitest（Storybook VRT） | `vitest`・`@vitest/browser-playwright`・`playwright` | Storybook の VRT・A11y 自動テストを回したい |
 
 ```bash
 # 例: 全ツールを入れる場合
-pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli typescript
+pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli storybook @storybook/tanstack-react typescript vitest @vitest/browser-playwright playwright
 ```
 
 ## 設定ファイルを配置する
@@ -118,6 +120,72 @@ export { default } from "@nozomiishii/config/remark";
 }
 ```
 
+### `.storybook/main.ts`・`.storybook/preview.tsx`・`.storybook/manager.ts`
+
+公式の `defineMain`・`definePreview`・`addons.setConfig` を使い、ベース設定を展開してプロジェクト固有の設定だけを足す（詳細は [Storybook と VRT の設定](https://github.com/nozomiishii/config/blob/main/docs/storybook%E3%81%A8VRT%E3%81%AE%E8%A8%AD%E5%AE%9A.md)）。
+
+- 同梱アドオン内部の bare specifier 解決のため、利用側の `pnpm-workspace.yaml` に `publicHoistPattern: ["*storybook*"]` を追加する。
+- `basePreview.parameters` を上書きするときは `parameters: { ...basePreview.parameters, ... }` と展開し、`a11y.test: "error"` などが消えないようにする。
+
+```ts
+// .storybook/main.ts
+import { baseMain } from "@nozomiishii/config/storybook/main";
+import { defineMain } from "@storybook/tanstack-react/node";
+
+export default defineMain({
+  ...baseMain,
+  framework: "@storybook/tanstack-react",
+  staticDirs: ["../public"],
+});
+```
+
+```ts
+// .storybook/preview.tsx
+import { basePreview } from "@nozomiishii/config/storybook/preview";
+import { definePreview } from "@storybook/tanstack-react";
+import "../src/global.css";
+
+export default definePreview({
+  ...basePreview,
+});
+```
+
+```ts
+// .storybook/manager.ts
+import { baseManagerConfig, baseManagerTheme } from "@nozomiishii/config/storybook/manager";
+import { addons } from "storybook/manager-api";
+import { create } from "storybook/theming";
+
+addons.setConfig({
+  ...baseManagerConfig,
+  theme: create({
+    ...baseManagerTheme,
+    brandTitle: "My Storybook",
+  }),
+});
+```
+
+### `vitest.config.ts`（Storybook VRT を使う場合）
+
+`storybookProject` に利用側の `playwright` を渡し、アプリ固有のプラグインや `optimizeDeps` は `mergeConfig` で合成する。`.storybook/vitest.setup.ts` の個別配置は不要。`mergeConfig` は配列を結合するため、`test.browser.instances` を差し替えたい場合は展開で上書きする。
+
+```ts
+import { storybookProject } from "@nozomiishii/config/vitest";
+import tailwindcss from "@tailwindcss/vite";
+import { playwright } from "@vitest/browser-playwright";
+import { defineConfig, mergeConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    projects: [
+      mergeConfig(storybookProject({ provider: playwright }), {
+        plugins: [tailwindcss()],
+      }),
+    ],
+  },
+});
+```
+
 ## `package.json` にスクリプトを足す
 
 導入したツールに対応するコマンドだけを `scripts` へ追加する。
@@ -134,6 +202,9 @@ export { default } from "@nozomiishii/config/remark";
     "oxfmt": "oxfmt",
     "prepare": "lefthook install",
     "remark": "remark --silently-ignore --no-stdout --quiet",
+    "storybook:build": "storybook build",
+    "storybook:dev": "storybook dev --port 6006",
+    "test": "vitest",
     "tsc": "tsc"
   }
 }
@@ -143,3 +214,4 @@ export { default } from "@nozomiishii/config/remark";
 
 - `lefthook` を導入した場合は `pnpm exec lefthook install` が成功している。
 - 導入したツールの検査コマンド（`pnpm format`・`pnpm lint`・`pnpm lint:md`・`pnpm tsc`・`pnpm exec commitlint --last`）がすべてエラーなく通っている。
+- Storybook / Vitest を導入した場合は `pnpm storybook:build` と `pnpm test --project storybook` が成功している。

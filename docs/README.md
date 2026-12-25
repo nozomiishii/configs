@@ -37,6 +37,10 @@ aliases:
 - [Markdown の lint は remark で行う](Markdownのlintはremarkで行う.md): `remark` を選んだ理由と運用のコツ
 - [remark ルール一覧](remark-rules.md): 有効にしている 7 ルールの内容と理由
 
+### Storybook / Vitest
+
+- [Storybook と VRT の設定](storybookとVRTの設定.md): ベース設定の構成、同梱アドオン、`a11y.test: "error"`、reusable workflow の設計
+
 ### TSConfig
 
 - [TSConfig のプリセット選定理由](tsconfigのプリセット選定理由.md): 5 つのバリアントの選び方と各オプションの意図

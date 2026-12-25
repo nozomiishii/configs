@@ -1,0 +1,70 @@
+---
+tags:
+  - storybook
+  - vitest
+  - vrt
+  - a11y
+  - github-actions
+aliases:
+  - Storybook と VRT の設定
+  - baseMain
+  - basePreview
+  - storybookProject
+  - vrt.yaml
+  - storybook-preview.yaml
+  - storybook-deploy.yaml
+---
+
+# Storybook と VRT の設定
+
+Storybook・Vitest ブラウザ VRT・アクセシビリティ自動検査の共通ベース設定を `@nozomiishii/config` の subpath として提供し、CI 実行用の reusable workflow も同じリポジトリに同梱しています。
+
+## 提供する設定（subpath）
+
+独自ラッパーで隠蔽せず、ESLint や oxfmt と同様に公式 API（`defineMain`・`definePreview`・`mergeConfig`）で展開・上書きして使います。
+
+| subpath | 用途 | 主な中身 |
+| --- | --- | --- |
+| `@nozomiishii/config/storybook/main` | `.storybook/main.ts` | 同梱アドオン 4 件の絶対パス解決、`disableTelemetry` / `disableWhatsNewNotifications`、既定の `stories` |
+| `@nozomiishii/config/storybook/preview` | `.storybook/preview.tsx` | 共通アドオン 3 件、`MockDate` による時刻固定、`a11y.test: "error"`、`controls` / `docs` / `layout` 既定値 |
+| `@nozomiishii/config/storybook/manager` | `.storybook/manager.ts` | `sidebar.showRoots: true`、ライトテーマのベース（`brandTitle`・`brandImage` は利用側で指定） |
+| `@nozomiishii/config/storybook/vitest-setup` | `.storybook/vitest.setup.ts` | 失敗時の撮影スキップ、撮影前の `blur()`、`toMatchScreenshot` 実行（`storybookProject` の既定 `setupFiles`） |
+| `@nozomiishii/config/vitest` | `vitest.config.ts` | `storybookProject`（`storybookTest`・viewport `1920x1200`・`threshold: 0.2`・`-screenshots/` パス解決） |
+
+## 設計のポイント
+
+- 同梱するアドオンは全プロジェクトで副作用なく使える 4 つに絞る
+  - `@storybook/addon-a11y`・`@storybook/addon-docs`・`@storybook/addon-vitest`・`storybook-addon-pseudo-states` を `dependencies` に同梱しています。
+  - `storybook` 本体に統合済みの機能（Controls・Actions・Viewport・Backgrounds・Test など）は追加しません。
+  - `msw-storybook-addon`（`mockServiceWorker.js` が必要）や `@storybook/addon-designs`（Figma 連携向け）など個別準備が必要なアドオンは利用側で追加します。
+- pnpm 環境では `pnpm-workspace.yaml` に `publicHoistPattern: ["*storybook*"]` を設定する
+  - `baseMain` では `import.meta.resolve` でアドオンを絶対パス解決していますが、`@storybook/addon-vitest` や `@storybook/addon-docs` などが内部で bare specifier を Vite / Vitest へ渡すため、利用側ワークスペースでの巻き上げが必要です。
+- `basePreview` や `storybookProject` の拡張時は浅いスプレッドと配列結合に注意する
+  - `definePreview({ ...basePreview, parameters: { ...basePreview.parameters, ... } })` のようにネストした `parameters` は展開して上書きし、`a11y.test: "error"` などが消えないようにします。
+  - `mergeConfig` は配列を結合するため、`test.browser.instances` を差し替えたい場合は `mergeConfig` ではなく展開で上書きします。
+- `a11y.test` は既定で `"error"` にする
+  - `@storybook/addon-a11y` と `@storybook/addon-vitest` の連携により、個別のテストコードを書かずに全 story で `axe-core` の違反を自動検知します。
+  - 例外的に許容したい story だけ `parameters: { a11y: { test: "todo" } }` で個別に上書きします。
+- `@vitest/browser-playwright` は同梱せず利用側の `peerDependencies` に置く
+  - `@vitest/browser-playwright` は `vitest` のパッチバージョンまで厳密一致を要求するため、利用側で `vitest` と組にして管理します。
+  - `storybookProject({ provider: playwright })` のように利用側から関数を渡すことで、viewport `1920x1200` の設定だけを共通化しています。
+- 基準画像の保存先ディレクトリ名は `-screenshots/` にする
+  - 先頭に `-` を付けることで、`src/routes/` 配下に story を置いても TanStack Router のルート認識から自動除外されます。
+
+## 同梱する reusable workflow
+
+VRT と Cloudflare Workers への Storybook 配信ワークフローも `.github/workflows/` に同梱しています。
+
+| ワークフロー | 役割 | 主な前提 |
+| --- | --- | --- |
+| [vrt.yaml](../.github/workflows/vrt.yaml) | 同一リポジトリの PR では `--update` で全 story の検証・画像更新と GitHub App による自動 commit・push、fork PR や `push` / `workflow_dispatch` では差分検知のみ実行 | `OP_SERVICE_ACCOUNT_TOKEN`（`op://nozomiishii-ci/github/APP_ID`・`APP_PRIVATE_KEY`）、`mise.toml`（`node`・`pnpm`・`gh`）、`pnpm test --project storybook` |
+| [storybook-preview.yaml](../.github/workflows/storybook-preview.yaml) | `pull_request` ごとの Storybook ビルド・Cloudflare Workers preview 配信・Access 保護検証・PR への URL コメント | `OP_SERVICE_ACCOUNT_TOKEN`、`mise.toml`（`node`・`pnpm`・`op`・`jq`・`gh`）、`pnpm storybook:build`、`cf`、`.env.deploy`、`.storybook/cloudflare.config.ts` |
+| [storybook-deploy.yaml](../.github/workflows/storybook-deploy.yaml) | `main` マージ時の Storybook ビルド・Cloudflare Workers 本番配信・Access 保護検証 | `OP_SERVICE_ACCOUNT_TOKEN`、`mise.toml`（`node`・`pnpm`・`op`）、`pnpm storybook:build`、`cf`、`.env.deploy`、`.storybook/cloudflare.config.ts`、`verify-url` |
+
+- 各ワークフローは外部リポジトリから単体で呼べるよう、シェルスクリプトを YAML 内に自己完結させています。
+- 既定の `runs-on` は `ubuntu-latest` とし、private リポジトリでは `with: { runs-on: self-hosted }` を渡します。
+
+## 見直しのタイミング
+
+- 各リポジトリでの運用が安定したら、`.github/workflows/vrt.yaml`・`storybook-preview.yaml`・`storybook-deploy.yaml` を [nozomiishii/workflows](https://github.com/nozomiishii/workflows) へ切り出し、リリース周期を `@nozomiishii/config` から分離します。
+- Storybook 系の依存増加が非 Web リポジトリで問題になったときは、別パッケージへの分割を検討します（[パッケージ設計](パッケージ設計.md)）。
