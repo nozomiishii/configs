@@ -69,8 +69,8 @@ function Content({
 
   return (
     <DocsPage toc={toc}>
-      <DocsTitle>{title}</DocsTitle>
-      <DocsDescription>{description}</DocsDescription>
+      <DocsTitle className="max-sm:text-2xl">{title}</DocsTitle>
+      <DocsDescription className="max-sm:text-base">{description}</DocsDescription>
       <div className="flex flex-row items-center gap-2 border-b pt-2 pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover

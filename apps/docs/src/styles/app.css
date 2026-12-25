@@ -10,3 +10,20 @@ html > body[data-scroll-locked] {
   margin-right: 0 !important;
   --removed-body-scroll-bar-size: 0 !important;
 }
+
+@layer utilities {
+  :lang(ja) .prose:not(.prose-sm, .prose-xs) {
+    --tw-prose-size: 0.9375;
+    --tw-leading: 1.85;
+  }
+
+  @media (width < 40rem) {
+    .prose:not(.prose-sm, .prose-xs) {
+      --tw-prose-size: 0.9375;
+    }
+
+    :lang(ja) .prose:not(.prose-sm, .prose-xs) {
+      --tw-prose-size: 0.875;
+    }
+  }
+}
