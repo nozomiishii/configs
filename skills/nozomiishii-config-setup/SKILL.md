@@ -11,25 +11,26 @@ description: >-
 ## 進める前のルール
 
 - 先に対象リポジトリのフレームワーク・パッケージマネージャ・既存設定ファイルの有無を確認する。
-- このリポジトリで実際に使うツールの CLI だけを `devDependencies` へ追加し、不要なツールは入れない。
+- このリポジトリで実際に使うツールの CLI だけを導入し（JS/TS ツールは `devDependencies`、`lefthook` は `mise.toml` の `[tools]`）、不要なツールは入れない。
 - 既存の設定ファイルがある場合は、プロジェクト固有のルールや除外設定を消さないよう差分を確認してから置き換える。
 
 ## 使うツールと CLI を選ぶ
 
-`@nozomiishii/config` に加えて、使う設定に対応する peer 依存だけを `devDependencies` へ追加する。
+`@nozomiishii/config` に加えて、使う設定に対応する CLI だけを導入する（`lefthook` は `mise.toml` の `[tools]`、それ以外は `devDependencies`）。
 
-| 設定 | 追加する CLI（`devDependencies`） | 導入する目安 |
+| 設定 | 追加する CLI | 導入する目安 |
 | --- | --- | --- |
-| commitlint | `@commitlint/cli` | コミットメッセージを検査したい |
-| ESLint | `eslint`、`typescript` | JS / TS のコードがある |
-| lefthook | `lefthook` | Git hook を自動で動かしたい |
-| oxfmt | `oxfmt` | コードや設定ファイルを整形したい |
-| remark | `remark-cli` | Markdown の書式を検査したい |
-| TSConfig | `typescript` | TypeScript を使っている |
+| commitlint | `@commitlint/cli`（`devDependencies`） | コミットメッセージを検査したい |
+| ESLint | `eslint`、`typescript`（`devDependencies`） | JS / TS のコードがある |
+| lefthook | `lefthook`（`mise.toml` の `[tools]`） | Git hook を自動で動かしたい |
+| oxfmt | `oxfmt`（`devDependencies`） | コードや設定ファイルを整形したい |
+| remark | `remark-cli`（`devDependencies`） | Markdown の書式を検査したい |
+| TSConfig | `typescript`（`devDependencies`） | TypeScript を使っている |
 
 ```bash
 # 例: 全ツールを入れる場合
-pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli typescript
+pnpm add -D @nozomiishii/config @commitlint/cli eslint oxfmt remark-cli typescript
+mise use lefthook
 ```
 
 ## 設定ファイルを配置する
@@ -132,14 +133,27 @@ export { default } from "@nozomiishii/config/remark";
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "prepare": "lefthook install",
     "remark": "remark --silently-ignore --no-stdout --quiet",
     "tsc": "tsc"
   }
 }
 ```
 
+## `mise.toml` にセットアップタスクを足す
+
+`lefthook` を導入した場合は、`mise.toml` の `[tasks.setup]` に `lefthook install` を含める。
+
+```toml
+[tasks.setup]
+description = "Install tools, dependencies, and git hooks"
+run = """
+mise install
+pnpm install
+lefthook install
+"""
+```
+
 ## 完了条件
 
-- `lefthook` を導入した場合は `pnpm exec lefthook install` が成功している。
+- `lefthook` を導入した場合は `mise run setup`（`lefthook install`）が成功している。
 - 導入したツールの検査コマンド（`pnpm format`・`pnpm lint`・`pnpm lint:md`・`pnpm tsc`・`pnpm exec commitlint --last`）がすべてエラーなく通っている。

@@ -281,6 +281,9 @@ importers:
       jsonc-eslint-parser:
         specifier: 3.3.2
         version: 3.3.2
+      lefthook:
+        specifier: ^2.3.3
+        version: 2.3.3
       remark-frontmatter:
         specifier: 5.0.0
         version: 5.0.0(supports-color@9.4.0)
@@ -339,9 +342,6 @@ importers:
       eslint-typegen:
         specifier: 2.3.2
         version: 2.3.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))
-      lefthook:
-        specifier: 2.3.3
-        version: 2.3.3
       node:
         specifier: runtime:26.15.1
         version: runtime:26.15.1

@@ -6,7 +6,7 @@
 
 # 依存パッケージのライフサイクルスクリプトの許可リスト
 allowBuilds:
-  lefthook: false
+  lefthook: false # optional peerDependencies 経由で解決されるため postinstall を無効化（本体は mise で管理）
   "@swc/core": true # @swc-node/register → @swc-node/core → @swc/core | typegen 実行時に必要
   esbuild: true # @eslint/config-inspector → esbuild | config inspector のビルド（vitest / storybook 経由でも入る）
   unrs-resolver: true # eslint-import-resolver-typescript → eslint-import-context → unrs-resolver | eslint 実行に必要
