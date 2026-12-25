@@ -12,9 +12,21 @@ html > body[data-scroll-locked] {
 }
 
 @layer base {
-  /* 折りたたみ時も --fd-sidebar-width を引く docs レイアウトの計算を相殺して全幅を保つ */
-  #nd-docs-layout {
-    --fd-layout-width: calc(100% + var(--fd-sidebar-width, 0px) - var(--fd-sidebar-col, 0px));
+  #nd-notebook-layout {
+    --fd-layout-width: 100%;
+  }
+
+  #nd-notebook-layout [data-layout-main] {
+    justify-items: center;
+  }
+
+  #nd-notebook-layout #nd-page {
+    width: 100%;
+    max-width: 900px;
+  }
+
+  #nd-notebook-layout #nd-page[data-full="true"] {
+    max-width: 1285px;
   }
 }
 
