@@ -8,20 +8,21 @@ tags:
 
 ## Pick Tools and Peer Dependencies
 
-Install `@nozomiishii/config` alongside only the CLI peer dependencies for the configs you use. Unused tools do not need to be installed.
+Install `@nozomiishii/config` alongside only the CLI tools for the configs you use (`lefthook` in `mise.toml` `[tools]`, all others in `devDependencies`). Unused tools do not need to be installed.
 
-| Config | CLI to add (`devDependencies`) | When to enable |
+| Config | CLI to add | When to enable |
 | --- | --- | --- |
-| commitlint | `@commitlint/cli` | Validate commit messages |
-| ESLint | `eslint`, `typescript` | Repository has JS / TS source code |
-| lefthook | `lefthook` | Run Git hooks automatically |
-| oxfmt | `oxfmt` | Format code and config files |
-| remark | `remark-cli` | Lint Markdown documents |
-| TSConfig | `typescript` | Repository uses TypeScript |
+| commitlint | `@commitlint/cli` (`devDependencies`) | Validate commit messages |
+| ESLint | `eslint`, `typescript` (`devDependencies`) | Repository has JS / TS source code |
+| lefthook | `lefthook` (`mise.toml` `[tools]`) | Run Git hooks automatically |
+| oxfmt | `oxfmt` (`devDependencies`) | Format code and config files |
+| remark | `remark-cli` (`devDependencies`) | Lint Markdown documents |
+| TSConfig | `typescript` (`devDependencies`) | Repository uses TypeScript |
 
 ```bash
 # Example: install all tools
-pnpm add -D @nozomiishii/config @commitlint/cli eslint lefthook oxfmt remark-cli typescript
+pnpm add -D @nozomiishii/config @commitlint/cli eslint oxfmt remark-cli typescript
+mise use lefthook
 ```
 
 ## Quick Setup with AI
@@ -55,16 +56,29 @@ Add only the scripts matching the tools you installed.
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "prepare": "lefthook install",
     "remark": "remark --silently-ignore --no-stdout --quiet",
     "tsc": "tsc"
   }
 }
 ```
 
+## Add a Setup Task to `mise.toml`
+
+If you install `lefthook`, include `lefthook install` in `[tasks.setup]` in `mise.toml`.
+
+```toml
+[tasks.setup]
+description = "Install tools, dependencies, and git hooks"
+run = '''
+mise install
+pnpm install
+lefthook install
+'''
+```
+
 ## Verification Checklist
 
-- If `lefthook` is installed, `pnpm exec lefthook install` succeeds.
+- If `lefthook` is installed, `mise run setup` (`lefthook install`) succeeds.
 - All enabled checks (`pnpm format`, `pnpm lint`, `pnpm lint:md`, `pnpm tsc`, `pnpm exec commitlint --last`) pass with zero errors.
 
 ## Related Docs

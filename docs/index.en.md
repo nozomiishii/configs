@@ -13,7 +13,7 @@ Architecture, setup instructions, and per-tool configuration rationale for `@noz
 | --- | --- | --- | --- |
 | [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules](./tools/commitlint.en.md) |
 | [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [Troubleshooting](./tools/eslint-troubleshooting.en.md) |
-| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [Rules & Fragments](./tools/lefthook.en.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | None (install via `mise`, etc.) | [Rules & Fragments](./tools/lefthook.en.md) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [Formatter Config](./tools/oxfmt.en.md) |
 | [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules](./tools/remark.en.md) |
 | [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale](./tools/tsconfig.en.md) |

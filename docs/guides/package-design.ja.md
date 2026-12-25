@@ -34,7 +34,7 @@ aliases:
 - 1 パッケージにまとめる
   - ツールごとにパッケージを分けると、CI・リリース・Renovate PR がツール数だけ増えます。1 パッケージにまとめれば更新と管理が 1 回で済みます。
 - 実行用 CLI（`bin`）は同梱しない
-  - 各設定は純粋な設定データだけを提供し、実行用 CLI（`@commitlint/cli`・`eslint`・`lefthook`・`oxfmt`・`remark-cli`・`typescript`）は利用側が `devDependencies` に入れます。
+  - 各設定は純粋な設定データだけを提供し、実行用 CLI は利用側が導入します（`@commitlint/cli`・`eslint`・`oxfmt`・`remark-cli`・`typescript` は `devDependencies`、`lefthook` は `mise.toml` の `[tools]` または `devDependencies`）。
   - パッケージ側では `peerDependencies` と `peerDependenciesMeta`（`optional: true`）で宣言しているため、使わないツールを入れなくても警告が出ず、入れたツールだけバージョン整合性のチェックが効きます。
 - 配布物は `dist/` と `skills/` だけに絞る
   - `package.json` の `"files": ["dist", "skills"]` で、npm に入るファイルをビルド済み設定（`dist/`）と Agent Skill（`skills/`）に限定しています。

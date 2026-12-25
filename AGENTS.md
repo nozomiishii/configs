@@ -2,6 +2,12 @@
 
 単一パッケージ `@nozomiishii/config` のリポジトリ。公開ソースは `src/`、ビルド成果物は `dist/` に分離している。
 
+## セットアップ
+
+```sh
+mise run setup
+```
+
 ## ドキュメントの入口
 
 全体マップは [docs/index.ja.md](docs/index.ja.md) にある。

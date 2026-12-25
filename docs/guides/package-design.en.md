@@ -29,7 +29,7 @@ Repository root
 - Ship a single package
   - Splitting each tool into its own package multiplies CI workflows, releases, and Renovate PRs. Keeping them together means updates happen in one place.
 - Do not bundle CLI binaries (`bin`)
-  - Each export provides pure configuration data while consumers install the CLI tools they actually use (`@commitlint/cli`, `eslint`, `lefthook`, `oxfmt`, `remark-cli`, `typescript`) in `devDependencies`.
+  - Each export provides pure configuration data while consumers install the CLI tools they actually use (`@commitlint/cli`, `eslint`, `oxfmt`, `remark-cli`, `typescript` in `devDependencies`, and `lefthook` in `mise.toml` `[tools]` or `devDependencies`).
   - Declaring them in `peerDependencies` with `peerDependenciesMeta` (`optional: true`) suppresses warnings for unused tools while still checking version compatibility for enabled ones.
 - Publish only `dist/` and `skills/`
   - `"files": ["dist", "skills"]` in `package.json` limits the npm tarball to compiled configs and the Agent Skill.
