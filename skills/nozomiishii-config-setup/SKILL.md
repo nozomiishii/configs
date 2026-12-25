@@ -146,11 +146,11 @@ export { default } from "@nozomiishii/config/remark";
 ```toml
 [tasks.setup]
 description = "Install tools, dependencies, and git hooks"
-run = """
+run = '''
 mise install
 pnpm install
 lefthook install
-"""
+'''
 ```
 
 ## 完了条件

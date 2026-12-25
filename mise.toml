@@ -8,8 +8,8 @@ lockfile = true
 
 [tasks.setup]
 description = "Install tools, dependencies, and git hooks"
-run = """
+run = '''
 mise install
 pnpm install
 lefthook install
-"""
+'''
