@@ -273,8 +273,8 @@ importers:
         specifier: 81.0.2
         version: 81.0.2(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(typescript@6.0.3)
       globals:
-        specifier: 17.15.0
-        version: 17.15.0
+        specifier: 17.15.1
+        version: 17.15.1
       jiti:
         specifier: 2.7.0
         version: 2.7.0
@@ -2585,8 +2585,8 @@ packages:
     resolution: {integrity: sha512-7ACyT3wmyp3I61S4fG682L0VA2RGD9otkqGJIwNUMF1SWUombIIk+af1unuDYgMm082aHYwD+mzJvv9Iu8dsgg==}
     engines: {node: '>=18'}
 
-  globals@17.15.0:
-    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
+  globals@17.15.1:
+    resolution: {integrity: sha512-F38EYmQkyFjZRJYF47oJBW7OrGX7bwqDeMJVty5FjcsaP7yxt32w+cx+4unNrLBwfkGTiyDu1S+cHj+/ZL+7gQ==}
     engines: {node: '>=18'}
 
   globrex@0.1.2:
@@ -5912,7 +5912,7 @@ snapshots:
   eslint-plugin-playwright@2.12.3(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0)):
     dependencies:
       eslint: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
-      globals: 17.15.0
+      globals: 17.15.1
 
   eslint-plugin-react-dom@5.30.9(eslint@10.17.0(jiti@2.7.0)(supports-color@9.4.0))(supports-color@9.4.0)(typescript@6.0.3):
     dependencies:
@@ -6076,7 +6076,7 @@ snapshots:
       entities: 8.1.0
       eslint: 10.17.0(jiti@2.7.0)(supports-color@9.4.0)
       find-up-simple: 1.0.1
-      globals: 17.15.0
+      globals: 17.15.1
       identifier-regex: 1.1.0
       indent-string: 5.0.0
       is-builtin-module: 5.0.0
@@ -6274,7 +6274,7 @@ snapshots:
 
   globals@15.15.0: {}
 
-  globals@17.15.0: {}
+  globals@17.15.1: {}
 
   globrex@0.1.2: {}
 

@@ -105,7 +105,7 @@
     "eslint-plugin-regexp": "3.3.3",
     "eslint-plugin-storybook": "11.0.7",
     "eslint-plugin-unicorn": "81.0.2",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "jiti": "2.7.0",
     "jsonc-eslint-parser": "3.3.2",
     "remark-frontmatter": "5.0.0",
