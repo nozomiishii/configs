@@ -38,6 +38,9 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Sync docs types
+        run: pnpm --filter @nozomiishii/config-docs sync
+
       - name: Format check
         run: pnpm format
 
@@ -49,6 +52,17 @@ jobs:
 
       - name: Type check
         run: pnpm tsc
+
+      - name: Docs type check
+        run: pnpm --filter @nozomiishii/config-docs typecheck
+
+      - name: Build docs
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      - name: Dry-run Cloudflare deploy
+        env:
+          CF_SEND_TELEMETRY: "false"
+        run: pnpm --filter @nozomiishii/config-docs exec cf deploy dist --dry-run
 
   test:
     runs-on: ubuntu-slim

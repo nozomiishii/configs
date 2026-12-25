@@ -4,12 +4,16 @@
 # pnpm config list
 # ```
 
+packages:
+  - "apps/*"
+
 # 依存パッケージのライフサイクルスクリプトの許可リスト
 allowBuilds:
   lefthook: false
   "@swc/core": true # @swc-node/register → @swc-node/core → @swc/core | typegen 実行時に必要
   esbuild: true # @eslint/config-inspector → esbuild | config inspector のビルド（vitest / storybook 経由でも入る）
   unrs-resolver: true # eslint-import-resolver-typescript → eslint-import-context → unrs-resolver | eslint 実行に必要
+  workerd: false # cf のローカルランタイム実行（cf dev）は使わず cf deploy のみ使うため postinstall は不要
 
 # transitive dependencyをrootのnode_modulesまで巻き上げる
 publicHoistPattern:
