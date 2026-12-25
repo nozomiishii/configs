@@ -1,5 +1,5 @@
 {
-  // 各オプションの選定理由: https://github.com/nozomiishii/config/blob/main/docs/tsconfigのプリセット選定理由.md
+  // 各オプションの選定理由: https://github.com/nozomiishii/config/blob/main/docs/tools/tsconfig.ja.md
   // リファレンス: https://www.typescriptlang.org/tsconfig
   "$schema": "https://json.schemastore.org/tsconfig",
   "display": "@nozomiishii/config/tsconfig",

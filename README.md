@@ -32,12 +32,12 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 
 | Tool | Entry / Path | Required Peer Dependency | Notes |
 | --- | --- | --- | --- |
-| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules (ja)](docs/commitlintのルール.md) |
-| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [Troubleshooting (ja)](docs/eslint-トラブルシューティング.md) |
-| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [Rules & Fragments (ja)](docs/lefthookの設定ルール.md) |
-| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | Formatter config |
-| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules (ja)](docs/remark-rules.md) |
-| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale (ja)](docs/tsconfigのプリセット選定理由.md) |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules](docs/tools/commitlint.en.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [Troubleshooting](docs/tools/eslint-troubleshooting.en.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | `lefthook` | [Rules & Fragments](docs/tools/lefthook.en.md) |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [Formatter config](docs/tools/oxfmt.en.md) |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules](docs/tools/remark.en.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale](docs/tools/tsconfig.en.md) |
 
 ## Quick Setup with AI
 
@@ -58,7 +58,7 @@ npx skills add nozomiishii/config --skill nozomiishii-config-setup -g
 
 ## Docs
 
-Package architecture, release operations, and per-tool design decisions are documented in [docs/README.md](docs/README.md) (Japanese).
+Package architecture, release operations, and per-tool design decisions are documented in [docs/index.en.md](docs/index.en.md) (Japanese: [docs/index.ja.md](docs/index.ja.md)).
 
 ## License
 

@@ -4,10 +4,17 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { fumadocsMdx } from "fumadocs-mdx/vite";
 import { defineConfig } from "vite";
+import { remarkDocsLinks } from "./src/lib/remark-docs-links.ts";
 
 export default defineConfig({
   plugins: [
-    fumadocsMdx(),
+    fumadocsMdx({
+      globalOptions: {
+        mdxOptions: {
+          remarkPlugins: [remarkDocsLinks],
+        },
+      },
+    }),
     tailwindcss(),
     cloudflare({ viteEnvironment: { name: "ssr" } }),
     tanstackStart({

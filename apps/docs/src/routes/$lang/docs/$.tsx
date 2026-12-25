@@ -74,7 +74,10 @@ function Content({
       <div className="flex flex-row items-center gap-2 border-b pt-2 pb-6">
         <MarkdownCopyButton markdownUrl={markdownUrl} />
         <ViewOptionsPopover
-          githubUrl={`https://github.com/nozomiishii/config/blob/main/apps/docs/content/docs/${encodeURI(path)}`}
+          githubUrl={`https://github.com/nozomiishii/config/blob/main/docs/${path
+            .split("/")
+            .map((segment) => encodeURIComponent(segment))
+            .join("/")}`}
           markdownUrl={markdownUrl}
         />
       </div>
