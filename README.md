@@ -32,12 +32,12 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 
 | Tool | Entry / Path | Required Peer Dependency | Notes |
 | --- | --- | --- | --- |
-| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules](docs/tools/commitlint.en.md) |
-| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [Troubleshooting](docs/tools/eslint-troubleshooting.en.md) |
-| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | None (install via `mise`, etc.) | [Rules & Fragments](docs/tools/lefthook.en.md) |
-| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [Formatter config](docs/tools/oxfmt.en.md) |
-| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules](docs/tools/remark.en.md) |
-| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale](docs/tools/tsconfig.en.md) |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [Rules](docs/commitlint.en.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`, `typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [Troubleshooting](docs/eslint/troubleshooting.en.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | None (install via `mise`, etc.) | [Rules & Fragments](docs/lefthook.en.md) |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [Formatter config](docs/oxfmt.en.md) |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules](docs/remark.en.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale](docs/tsconfig.en.md) |
 
 ## Quick Setup with AI
 

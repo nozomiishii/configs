@@ -8,61 +8,32 @@ interface VirtualMetaEntry {
   locale: "en" | "ja";
   pages: string[];
   path: string;
-  title?: string;
 }
+
+const ROOT_PAGES = [
+  "index",
+  "getting-started",
+  "package-design",
+  "release-operations",
+  "commitlint",
+  "eslint",
+  "lefthook",
+  "oxfmt",
+  "remark",
+  "tsconfig",
+  "...",
+];
 
 const VIRTUAL_META: VirtualMetaEntry[] = [
   {
     locale: "ja",
-    pages: ["index", "guides", "tools", "..."],
+    pages: ROOT_PAGES,
     path: "meta.json",
   },
   {
     locale: "en",
-    pages: ["index", "guides", "tools", "..."],
+    pages: ROOT_PAGES,
     path: "meta.json",
-  },
-  {
-    locale: "ja",
-    pages: ["getting-started", "package-design", "release-operations", "..."],
-    path: "guides/meta.json",
-    title: "ガイド",
-  },
-  {
-    locale: "en",
-    pages: ["getting-started", "package-design", "release-operations", "..."],
-    path: "guides/meta.json",
-    title: "Guides",
-  },
-  {
-    locale: "ja",
-    pages: [
-      "commitlint",
-      "eslint",
-      "eslint-troubleshooting",
-      "lefthook",
-      "oxfmt",
-      "remark",
-      "tsconfig",
-      "...",
-    ],
-    path: "tools/meta.json",
-    title: "ツール",
-  },
-  {
-    locale: "en",
-    pages: [
-      "commitlint",
-      "eslint",
-      "eslint-troubleshooting",
-      "lefthook",
-      "oxfmt",
-      "remark",
-      "tsconfig",
-      "...",
-    ],
-    path: "tools/meta.json",
-    title: "Tools",
   },
 ];
 
@@ -77,11 +48,10 @@ const docs = defineDocs({
 
 const docsSource = update(docs.toFumadocsSource())
   .files((files) => [
-    ...VIRTUAL_META.map(({ locale, pages, path, title }) => ({
+    ...VIRTUAL_META.map(({ locale, pages, path }) => ({
       data: {
         info: { fullPath: path, path },
         pages,
-        ...(title !== undefined && { title }),
       },
       locale,
       path,

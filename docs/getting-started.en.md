@@ -27,7 +27,7 @@ mise use lefthook
 
 ## Quick Setup with AI
 
-An Agent Skill ([skills/nozomiishii-config-setup/SKILL.md](../../skills/nozomiishii-config-setup/SKILL.md)) is bundled to detect your repository stack and configure only the matching tools.
+An Agent Skill ([skills/nozomiishii-config-setup/SKILL.md](../skills/nozomiishii-config-setup/SKILL.md)) is bundled to detect your repository stack and configure only the matching tools.
 
 Paste this prompt into your AI coding app to run the setup directly.
 
@@ -84,5 +84,5 @@ lefthook install
 ## Related Docs
 
 - [Package Design](./package-design.en.md)
-- [ESLint](../tools/eslint.en.md)
-- [TSConfig](../tools/tsconfig.en.md)
+- [ESLint](./eslint/index.en.md)
+- [TSConfig](./tsconfig.en.md)

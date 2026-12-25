@@ -12,8 +12,8 @@ mise run setup
 
 全体マップは [docs/index.ja.md](docs/index.ja.md) にある。
 
-- [パッケージ設計](docs/guides/package-design.ja.md): 単一パッケージ構成・subpath・`src/` と `dist/` の分離
-- [リリース運用](docs/guides/release-operations.ja.md): Release Please 設定と npm OIDC 公開
+- [パッケージ設計](docs/package-design.ja.md): 単一パッケージ構成・subpath・`src/` と `dist/` の分離
+- [リリース運用](docs/release-operations.ja.md): Release Please 設定と npm OIDC 公開
 - [導入スキル（nozomiishii-config-setup）](skills/nozomiishii-config-setup/SKILL.md): 利用側リポジトリへの導入手順（Agent Skill）
 
 ## ESLint 設定のルール方針

@@ -30,7 +30,7 @@ function Layout() {
   const { pageTree } = useFumadocsLoader(Route.useLoaderData());
 
   return (
-    <DocsLayout {...baseOptions(lang)} tree={pageTree}>
+    <DocsLayout {...baseOptions(lang)} sidebar={{ defaultOpenLevel: 1 }} tree={pageTree}>
       <Outlet />
     </DocsLayout>
   );

@@ -55,7 +55,7 @@ export default defineConfig([...node({ typescript: { tsconfigRootDir: import.met
 
 ### `lefthook.yaml`
 
-`recommended.yaml` は `commitlint` と `remark` を動かすため、`@commitlint/cli` と `remark-cli` も一緒に導入する。`format` / `lint` ジョブは `oxfmt` / `eslint` を入れた場合だけ書く。一部のフックだけ使いたいときは `node_modules/@nozomiishii/config/dist/lefthook/hooks/` 配下（`commit-msg/commitlint.yaml`・`post-merge/update-node-modules.yaml`・`pre-commit/remark.yaml`・`pre-commit/yaml.yaml`）を個別に指定する（`recommended.yaml` との併用は不可。詳細は [lefthook の設定ルール](https://github.com/nozomiishii/config/blob/main/docs/tools/lefthook.ja.md)）。
+`recommended.yaml` は `commitlint` と `remark` を動かすため、`@commitlint/cli` と `remark-cli` も一緒に導入する。`format` / `lint` ジョブは `oxfmt` / `eslint` を入れた場合だけ書く。一部のフックだけ使いたいときは `node_modules/@nozomiishii/config/dist/lefthook/hooks/` 配下（`commit-msg/commitlint.yaml`・`post-merge/update-node-modules.yaml`・`pre-commit/remark.yaml`・`pre-commit/yaml.yaml`）を個別に指定する（`recommended.yaml` との併用は不可。詳細は [lefthook の設定ルール](https://github.com/nozomiishii/config/blob/main/docs/lefthook.ja.md)）。
 
 ```yaml
 assert_lefthook_installed: true
@@ -102,7 +102,7 @@ export { default } from "@nozomiishii/config/remark";
 
 ### `tsconfig.json`
 
-プロジェクト構成に合うバリアントを選ぶ（詳細は [TSConfig のプリセット選定理由](https://github.com/nozomiishii/config/blob/main/docs/tools/tsconfig.ja.md)）。
+プロジェクト構成に合うバリアントを選ぶ（詳細は [TSConfig のプリセット選定理由](https://github.com/nozomiishii/config/blob/main/docs/tsconfig.ja.md)）。
 
 - `@nozomiishii/config/tsconfig`（バンドラ前提・型チェック専用）
 - `@nozomiishii/config/tsconfig/tsc`（`tsc` で JS 出力）

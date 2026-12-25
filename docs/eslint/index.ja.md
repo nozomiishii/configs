@@ -30,7 +30,7 @@ export default defineConfig([...node({ typescript: { tsconfigRootDir: import.met
 
 - Auto Fix できるルールは `warn`、Auto Fix できないルールは `error` を基本にしています。
 - インラインの disable コメントは `noInlineConfig: true` で無効化しています。
-- 違反の直し方は [ESLint トラブルシューティング](./eslint-troubleshooting.ja.md) にまとめています。
+- 違反の直し方は [ESLint トラブルシューティング](./troubleshooting.ja.md) にまとめています。
 
 ## ESLint で import の拡張子を強制しない
 

@@ -1,5 +1,5 @@
 ---
-title: "ESLint Troubleshooting"
+title: "Troubleshooting"
 description: "How to resolve lint errors from @nozomiishii/config/eslint and pre-approved fixes for common rules."
 tags:
   - eslint
