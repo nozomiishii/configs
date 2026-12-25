@@ -1,0 +1,4 @@
+{
+  "title": "ガイド",
+  "pages": ["getting-started", "package-design", "release-operations"]
+}

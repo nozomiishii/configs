@@ -5,5 +5,5 @@
     "types": ["node"]
   },
   "include": ["**/*"],
-  "exclude": ["node_modules", "dist", "_site"]
+  "exclude": ["node_modules", "dist", "_site", "apps"]
 }

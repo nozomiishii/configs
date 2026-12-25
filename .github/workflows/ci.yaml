@@ -42,6 +42,11 @@ jobs:
         run: pnpm format
 
       - name: Lint
+        env:
+          # eslint-plugin-better-tailwindcss が内部で使う synckit の Atomics.wait() が
+          # CI ランナーの負荷でタイムアウトする問題への暫定対応（デフォルト 30s → 60s）
+          # https://github.com/schoero/eslint-plugin-better-tailwindcss/issues/261
+          SYNCKIT_TIMEOUT: "60000"
         run: pnpm lint
 
       - name: Markdown lint
@@ -49,6 +54,20 @@ jobs:
 
       - name: Type check
         run: pnpm tsc
+
+      - name: Build docs
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      - name: Check generated route tree
+        run: git diff --exit-code apps/docs/src/routeTree.gen.ts
+
+      - name: Docs type check
+        run: pnpm --filter @nozomiishii/config-docs typecheck
+
+      - name: Dry-run Cloudflare deploy
+        env:
+          CF_SEND_TELEMETRY: "false"
+        run: pnpm --filter @nozomiishii/config-docs exec cf deploy --prebuilt --dry-run
 
   test:
     runs-on: ubuntu-slim

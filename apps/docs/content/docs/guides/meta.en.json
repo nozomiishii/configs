@@ -1,0 +1,4 @@
+{
+  "title": "Guides",
+  "pages": ["getting-started", "package-design", "release-operations"]
+}

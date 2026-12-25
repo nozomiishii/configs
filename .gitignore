@@ -49,3 +49,8 @@ _site
 
 # Worktree
 .worktrees/
+
+# Docs build and cache
+.cloudflare
+apps/docs/.cloudflare
+apps/docs/.tanstack
