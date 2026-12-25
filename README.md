@@ -47,7 +47,7 @@ GitHub Actions reusable workflows for Storybook VRT and Cloudflare Workers deplo
 
 | Workflow | Purpose |
 | --- | --- |
-| [.github/workflows/vrt.yaml](.github/workflows/vrt.yaml) | Run Storybook VRT & a11y checks via Vitest and auto-commit updated screenshots |
+| [.github/workflows/storybook-test.yaml](.github/workflows/storybook-test.yaml) | Run Storybook VRT & a11y checks via Vitest and auto-commit updated screenshots |
 | [.github/workflows/storybook-preview.yaml](.github/workflows/storybook-preview.yaml) | Deploy per-PR Storybook preview to Cloudflare Workers, verify Access, and comment URL |
 | [.github/workflows/storybook-deploy.yaml](.github/workflows/storybook-deploy.yaml) | Deploy production Storybook to Cloudflare Workers on `main` and verify Access |
 

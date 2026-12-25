@@ -47,7 +47,7 @@ Storybook の VRT と Cloudflare Workers 配信用の GitHub Actions reusable wo
 
 | ワークフロー | 用途 |
 | --- | --- |
-| [.github/workflows/vrt.yaml](.github/workflows/vrt.yaml) | Vitest による全 story の VRT・A11y 検証と基準画像の自動 commit・push |
+| [.github/workflows/storybook-test.yaml](.github/workflows/storybook-test.yaml) | Vitest による全 story の VRT・A11y 検証と基準画像の自動 commit・push |
 | [.github/workflows/storybook-preview.yaml](.github/workflows/storybook-preview.yaml) | PR ごとの Storybook Preview 配信・Cloudflare Access 検証・PR コメント |
 | [.github/workflows/storybook-deploy.yaml](.github/workflows/storybook-deploy.yaml) | `main` マージ時の Storybook 本番配信・Cloudflare Access 検証 |
 

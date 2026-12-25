@@ -1,4 +1,4 @@
-name: Visual Regression Testing
+name: Storybook Test
 
 on:
   workflow_call:
@@ -8,10 +8,10 @@ on:
     #
     # @example
     # ```yaml
-    # vrt:
+    # storybook-test:
     #   permissions:
     #     contents: read
-    #   uses: nozomiishii/config/.github/workflows/vrt.yaml@<sha> # vX.Y.Z
+    #   uses: nozomiishii/config/.github/workflows/storybook-test.yaml@<sha> # vX.Y.Z
     #   with:
     #     working-directory: apps/home
     #     runs-on: self-hosted
