@@ -50,35 +50,6 @@ jobs:
       - name: Type check
         run: pnpm tsc
 
-  storybook:
-    # Storybook の docgen worker は TypeScript プログラム全体を読み込み ubuntu-slim (5 GB) で OOM するため ubuntu-latest を使う
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read # required by actions/checkout to fetch repository code
-
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup mise
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
-
-      - name: Install dependencies
-        run: pnpm install
-
-      - name: Build Storybook
-        run: pnpm storybook:build
-
-  storybook-test:
-    permissions:
-      contents: read
-    uses: $/.github/workflows/storybook-test.yaml
-    secrets:
-      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-
   test:
     runs-on: ubuntu-slim
     timeout-minutes: 15
@@ -98,12 +69,12 @@ jobs:
         run: pnpm install
 
       - name: Test
-        run: pnpm test --project unit
+        run: pnpm test
 
   required:
     # name 変更時は infra 側の required_status_checks も更新する
     name: CI / required
-    needs: [static, storybook, storybook-test, test]
+    needs: [static, test]
     if: always()
     runs-on: ubuntu-slim
     timeout-minutes: 1
