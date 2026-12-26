@@ -166,9 +166,14 @@ addons.setConfig({
 });
 ```
 
-### `vitest.config.ts`（Storybook VRT を使う場合）
+### `vitest.config.ts` と `.storybook/vitest.setup.ts`（Storybook VRT を使う場合）
 
-`storybookProject` に利用側の `playwright` を渡し、アプリ固有のプラグインや `optimizeDeps` は `mergeConfig` で合成する。`.storybook/vitest.setup.ts` の個別配置は不要。`mergeConfig` は配列を結合するため、`test.browser.instances` を差し替えたい場合は展開で上書きする。
+`.storybook/vitest.setup.ts` で共通の撮影フックを読み込み、`vitest.config.ts` では `storybookProject` に利用側の `playwright` を渡す。アプリ固有のプラグインや `optimizeDeps` は `mergeConfig` で合成する。`mergeConfig` は配列を結合するため、`test.browser.instances` を差し替えたい場合は展開で上書きする。
+
+```ts
+// .storybook/vitest.setup.ts
+import "@nozomiishii/config/storybook/vitest-setup";
+```
 
 ```ts
 import { storybookProject } from "@nozomiishii/config/vitest";

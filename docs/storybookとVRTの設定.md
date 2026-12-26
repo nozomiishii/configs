@@ -28,7 +28,7 @@ Storybook・Vitest ブラウザ VRT・アクセシビリティ自動検査の共
 | `@nozomiishii/config/storybook/main` | `.storybook/main.ts` | 同梱アドオン 4 件、`disableTelemetry` / `disableWhatsNewNotifications`、既定の `stories` |
 | `@nozomiishii/config/storybook/preview` | `.storybook/preview.tsx` | 共通アドオン 3 件、`MockDate` による時刻固定、`a11y.test: "error"`、`controls` / `docs` / `layout` 既定値 |
 | `@nozomiishii/config/storybook/manager` | `.storybook/manager.ts` | `sidebar.showRoots: true`、ライトテーマのベース（`brandTitle`・`brandImage` は利用側で指定） |
-| `@nozomiishii/config/storybook/vitest-setup` | `.storybook/vitest.setup.ts` | 失敗時の撮影スキップ、撮影前の `blur()`、`toMatchScreenshot` 実行（`storybookProject` の既定 `setupFiles`） |
+| `@nozomiishii/config/storybook/vitest-setup` | `.storybook/vitest.setup.ts` | 失敗時の撮影スキップ、撮影前の `blur()`、`toMatchScreenshot` 実行（利用側の `.storybook/vitest.setup.ts` から import） |
 | `@nozomiishii/config/vitest` | `vitest.config.ts` | `storybookProject`（`storybookTest`・viewport `1920x1200`・`threshold: 0.2`・`-screenshots/` パス解決） |
 
 ## 設計のポイント

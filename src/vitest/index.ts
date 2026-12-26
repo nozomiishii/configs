@@ -2,11 +2,10 @@ import type { playwright } from "@vitest/browser-playwright";
 import type { TestProjectInlineConfiguration } from "vitest/config";
 import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 export interface StorybookProjectOptions {
   /**
-  Storybook 設定ディレクトリ（既定: ".storybook"）
+  Storybook 設定ディレクトリ（既定: "./.storybook"）
   */
   configDir?: string;
   /**
@@ -15,14 +14,12 @@ export interface StorybookProjectOptions {
   provider: typeof playwright;
 }
 
-const defaultSetupFile = fileURLToPath(new URL("../storybook/vitest-setup.js", import.meta.url));
-
 /**
 Storybook の描画・VRT・A11y 検証を行う Vitest プロジェクトのベース設定を返す。
 アプリ固有の plugin や optimizeDeps は Vitest の `mergeConfig` で合成する。
 */
 export const storybookProject = ({
-  configDir = ".storybook",
+  configDir = "./.storybook",
   provider,
 }: StorybookProjectOptions): TestProjectInlineConfiguration => ({
   plugins: [storybookTest({ configDir })],
@@ -52,6 +49,6 @@ export const storybookProject = ({
       }),
     },
     name: "storybook",
-    setupFiles: [defaultSetupFile],
+    setupFiles: [`${configDir}/vitest.setup.ts`],
   },
 });
