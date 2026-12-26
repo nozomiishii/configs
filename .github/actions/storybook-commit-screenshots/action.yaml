@@ -32,9 +32,6 @@ runs:
         HEAD_SHA: ${{ inputs.head-sha }}
       run: |
         set -euo pipefail
-        : "${APP_SLUG:?}"
-        : "${APP_TOKEN:?}"
-        : "${HEAD_REF:?}"
         : "${HEAD_SHA:?}"
         cd -- "$WORKING_DIRECTORY"
 

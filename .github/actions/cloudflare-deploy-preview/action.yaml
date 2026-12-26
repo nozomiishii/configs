@@ -44,12 +44,9 @@ runs:
         CF_PREVIEW_OUTPUT_PATH: ${{ inputs.output-path }}
       run: |
         set -euo pipefail
-        : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
         : "${PR_NUMBER:?This workflow must run on pull_request events}"
         : "${CF_CONFIG_DIR:?}"
         : "${ASSETS_DIR:?}"
-        : "${CF_PREVIEW_OUTPUT_PATH:?}"
-        : "${GITHUB_OUTPUT:?}"
         cd -- "$WORKING_DIRECTORY"
 
         preview_name="pr${PR_NUMBER}"

@@ -30,7 +30,6 @@ runs:
         ASSETS_DIR: ${{ inputs.assets-dir }}
       run: |
         set -euo pipefail
-        : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
         : "${CF_CONFIG_DIR:?}"
         : "${ASSETS_DIR:?}"
         cd -- "$WORKING_DIRECTORY"

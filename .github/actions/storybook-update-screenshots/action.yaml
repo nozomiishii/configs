@@ -31,8 +31,6 @@ runs:
         SHOULD_UPDATE: ${{ inputs.should-update }}
       run: |
         set -euo pipefail
-        : "${GITHUB_OUTPUT:?}"
-        : "${GITHUB_STEP_SUMMARY:?}"
         cd -- "$WORKING_DIRECTORY"
 
         if [[ "$SHOULD_UPDATE" != "true" ]]; then
