@@ -139,7 +139,7 @@ export { default } from "@nozomiishii/config/remark";
 }
 ```
 
-`remark` の `--ignore-path .gitignore` は、ルートに `.gitignore` があり `.remarkignore` を使わない場合だけ付ける（該当しない場合は外す。制約と切り替え方は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark%E3%81%AE%E9%99%A4%E5%A4%96%E8%A8%AD%E5%AE%9A.md) を参照）。
+`.remarkignore` を使う場合やルートに `.gitignore` が無い場合は `--ignore-path .gitignore` を外す。`.remarkignore` を使うときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移す。詳細は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark%E3%81%AE%E9%99%A4%E5%A4%96%E8%A8%AD%E5%AE%9A.md) を参照する。
 
 ## `mise.toml` にセットアップタスクを足す
 
