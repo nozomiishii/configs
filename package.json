@@ -112,7 +112,7 @@
     "@storybook/addon-vitest": "11.1.0",
     "@stylistic/eslint-plugin": "6.1.0",
     "@tanstack/eslint-plugin-query": "5.108.9",
-    "@tanstack/eslint-plugin-router": "1.163.0",
+    "@tanstack/eslint-plugin-router": "1.163.1",
     "@types/mdast": "4.0.4",
     "@vitest/eslint-plugin": "1.6.28",
     "eslint-config-flat-gitignore": "2.4.0",
