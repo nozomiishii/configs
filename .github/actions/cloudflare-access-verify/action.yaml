@@ -1,0 +1,53 @@
+name: Verify Cloudflare Access
+description: Fail if any URL is reachable without Cloudflare Access protection.
+
+inputs:
+  urls:
+    description: HTTPS URLs to verify (one per line)
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Verify Cloudflare Access
+      shell: bash
+      env:
+        URLS: ${{ inputs.urls }}
+      run: |
+        set -euo pipefail
+        access_login='^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.cloudflareaccess\.com/cdn-cgi/access/login([/?#]|$)'
+        checked=0
+
+        while IFS= read -r url; do
+          if [[ "$url" == *$'\r'* ]]; then
+            echo "::error::URL must not contain CR characters" >&2
+            exit 1
+          fi
+          [[ "$url" =~ ^[[:space:]]*$ ]] && continue
+          if [[ ! "$url" =~ ^https://[^][:space:]{}]+$ ]]; then
+            echo "::error::invalid HTTPS URL" >&2
+            exit 1
+          fi
+          checked=$((checked + 1))
+
+          response=$(
+            curl -sS -g --proto '=https' --retry 3 --retry-all-errors --retry-delay 5 --max-time 30 \
+              -o /dev/null -w '%{http_code} %{redirect_url}' -- "$url"
+          ) || {
+            echo "::error::failed to reach $url" >&2
+            exit 1
+          }
+          read -r status location <<< "$response"
+
+          if [[ "$status" == 401 || "$status" == 403 || ( "$status" == 302 && "$location" =~ $access_login ) ]]; then
+            echo "Access is on: $status $url"
+          else
+            echo "::error::$url is not protected by Cloudflare Access (status: $status)" >&2
+            exit 1
+          fi
+        done <<< "$URLS"
+
+        if [ "$checked" -eq 0 ]; then
+          echo "::error::no URLs to verify" >&2
+          exit 1
+        fi
