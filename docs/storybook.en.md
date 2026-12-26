@@ -53,7 +53,7 @@ Reusable workflows for VRT and Cloudflare Workers Storybook deployment are also 
 | [storybook-preview.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-preview.yaml) | Builds Storybook per `pull_request`, deploys a Cloudflare Workers preview, verifies Access protection, and comments the URL on the PR | `OP_SERVICE_ACCOUNT_TOKEN`, `mise.toml` (`node`, `pnpm`, `op`, `jq`, `gh`), `pnpm storybook:build`, `cf`, `.env.deploy`, `.storybook/cloudflare.config.ts` |
 | [storybook-deploy.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-deploy.yaml) | Builds Storybook on `main` merges, deploys to Cloudflare Workers production, and verifies Access protection | `OP_SERVICE_ACCOUNT_TOKEN`, `mise.toml` (`node`, `pnpm`, `op`), `pnpm storybook:build`, `cf`, `.env.deploy`, `.storybook/cloudflare.config.ts`, `verify-url` |
 
-- Implementation steps are extracted into Composite Actions under `.github/actions/` and referenced with `uses: $/.github/actions/...` (self-repository syntax).
+- VRT steps for `storybook-test.yaml` and the shared Access verification (`cloudflare-access-verify`) are extracted into Composite Actions under `.github/actions/` and referenced with `uses: $/.github/actions/...` (self-repository syntax). Deployment steps for `storybook-preview.yaml` and `storybook-deploy.yaml` are written inline in each workflow.
 - `runs-on` defaults to `ubuntu-latest`; private repositories pass `with: { runs-on: self-hosted }`.
 
 ## When to Revisit

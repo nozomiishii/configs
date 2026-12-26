@@ -43,6 +43,6 @@ export const basePreview = {
     },
     layout: "fullscreen",
   },
-} satisfies ProjectAnnotations<A11yTypes & DocsTypes & PseudoTypes & Renderer> & {
+} satisfies ProjectAnnotations<A11yTypes & DocsTypes & PseudoTypes & Renderer & { csf4: true }> & {
   addons: PreviewAddonEntry[];
 };

@@ -61,7 +61,7 @@ VRT と Cloudflare Workers への Storybook 配信ワークフローも `.github
 | [storybook-preview.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-preview.yaml) | `pull_request` ごとの Storybook ビルド・Cloudflare Workers preview 配信・Access 保護検証・PR への URL コメント | `OP_SERVICE_ACCOUNT_TOKEN`、`mise.toml`（`node`・`pnpm`・`op`・`jq`・`gh`）、`pnpm storybook:build`、`cf`、`.env.deploy`、`.storybook/cloudflare.config.ts` |
 | [storybook-deploy.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-deploy.yaml) | `main` マージ時の Storybook ビルド・Cloudflare Workers 本番配信・Access 保護検証 | `OP_SERVICE_ACCOUNT_TOKEN`、`mise.toml`（`node`・`pnpm`・`op`）、`pnpm storybook:build`、`cf`、`.env.deploy`、`.storybook/cloudflare.config.ts`、`verify-url` |
 
-- 各ワークフローの実装処理は `.github/actions/` 配下の Composite Action へ切り出し、`uses: $/.github/actions/...`（self-repository syntax）で参照しています。
+- `storybook-test.yaml` の VRT 処理と複数箇所で共用する Access 検証（`cloudflare-access-verify`）は `.github/actions/` 配下の Composite Action へ切り出し、`uses: $/.github/actions/...`（self-repository syntax）で参照しています。`storybook-preview.yaml`・`storybook-deploy.yaml` のデプロイ手順は各ワークフローへ直書きしています。
 - 既定の `runs-on` は `ubuntu-latest` とし、private リポジトリでは `with: { runs-on: self-hosted }` を渡します。
 
 ## 見直しのタイミング
