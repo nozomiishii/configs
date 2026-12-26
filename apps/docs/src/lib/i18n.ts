@@ -6,11 +6,11 @@ export const i18n = defineI18n({
 });
 
 /**
-Checks whether a route parameter matches one of the configured locales.
+ルートパラメータが対応しているロケールかどうかを判定する。
 
-@param value - Candidate locale segment.
+@param value - 判定対象のロケール文字列。
 
-@returns True when the value is `ja` or `en`.
+@returns `ja` または `en` のとき `true`。
 */
 export function isValidLocale(value: string): value is "en" | "ja" {
   return value === "ja" || value === "en";

@@ -1,0 +1,94 @@
+name: Docs CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  changes:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read # dorny/paths-filter で PR の変更ファイル一覧を取得するため
+    outputs:
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - name: Detect docs changes
+        id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            docs:
+              - 'apps/docs/**'
+              - 'docs/**'
+              - '.github/workflows/docs-ci.yaml'
+              - 'mise.toml'
+              - 'mise.lock'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'package.json'
+              - 'src/tsconfig/**'
+              - 'src/eslint/**'
+
+  docs:
+    needs: [changes]
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # apps/docs/tsconfig.json が eslint.config.ts を含み ../../src/eslint を読むため先に生成する
+      - name: Generate ESLint types
+        run: pnpm run typegen
+
+      - name: Build docs
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      - name: Check generated route tree
+        run: git diff --exit-code apps/docs/src/routeTree.gen.ts
+
+      - name: Docs type check
+        run: pnpm --filter @nozomiishii/config-docs typecheck
+
+      - name: Dry-run Cloudflare deploy
+        env:
+          CF_SEND_TELEMETRY: "false"
+        run: pnpm --filter @nozomiishii/config-docs exec cf deploy --prebuilt --dry-run
+
+  required:
+    # name 変更時は infra 側の required_status_checks も更新する
+    name: Docs CI / required
+    needs: [changes, docs]
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    steps:
+      - name: Fail if any required job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

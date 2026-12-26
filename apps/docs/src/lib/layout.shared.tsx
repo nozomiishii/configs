@@ -2,11 +2,11 @@ import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { i18n } from "@/lib/i18n";
 
 /**
-Builds shared layout options for Fumadocs home and docs layouts.
+Fumadocs のホーム画面・ドキュメント画面で共有するレイアウト設定を組み立てる。
 
-@param locale - Active locale code (`ja` or `en`).
+@param locale - 表示中のロケールコード（`ja` または `en`）。
 
-@returns Shared layout properties including navigation and GitHub URL.
+@returns ナビゲーションと GitHub URL を含む共有レイアウト設定。
 */
 export function baseOptions(locale: string = i18n.defaultLanguage): BaseLayoutProps {
   return {
