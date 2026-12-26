@@ -37,7 +37,7 @@ jobs:
             docs:
               - 'apps/docs/**'
               - 'docs/**'
-              - '.github/actions/cloudflare-verify-access/**'
+              - '.github/actions/cloudflare-access-verify/**'
               - '.github/workflows/docs-ci.yaml'
               - '.github/workflows/docs-preview-cleanup.yaml'
               - 'mise.toml'
@@ -126,14 +126,27 @@ jobs:
             --prebuilt \
             --preview-name="$PREVIEW_NAME" \
             > "$CF_PREVIEW_OUTPUT_PATH"
+          urls=$(
+            jq -er '
+              [.preview_urls[], .deployment_urls[]]
+              | if length == 0 or any(type != "string" or (test("^https://[^\\r\\n]+\\z") | not))
+                then error("Expected non-empty HTTPS URL strings in preview_urls and deployment_urls")
+                else .[]
+                end
+            ' -- "$CF_PREVIEW_OUTPUT_PATH"
+          )
           preview_url=$(jq -er '.preview_urls[0] | strings | select(test("^https://[^\\r\\n]+\\z"))' -- "$CF_PREVIEW_OUTPUT_PATH")
-          echo "preview-url=$preview_url" >> "$GITHUB_OUTPUT"
+          {
+            echo "preview-url=$preview_url"
+            echo "urls<<EOF"
+            echo "$urls"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Fail if the preview URLs are reachable without Access
-        uses: $/.github/actions/cloudflare-verify-access
+        uses: $/.github/actions/cloudflare-access-verify
         with:
-          mode: preview
-          preview-output-path: ${{ runner.temp }}/cf-docs-preview-output.json
+          urls: ${{ steps.preview.outputs.urls }}
 
   comment:
     needs: [preview]
