@@ -1,3 +1,7 @@
-import { defineConfig, node } from "./src/eslint";
+import { defineConfig, node, prettier, storybook } from "./src/eslint";
 
-export default defineConfig([...node({ typescript: { tsconfigRootDir: import.meta.dirname } })]);
+export default defineConfig([
+  ...node({ typescript: { tsconfigRootDir: import.meta.dirname } }),
+  ...storybook(),
+  ...prettier(),
+]);

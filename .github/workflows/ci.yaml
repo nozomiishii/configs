@@ -50,6 +50,9 @@ jobs:
       - name: Type check
         run: pnpm tsc
 
+      - name: Build Storybook
+        run: pnpm storybook:build
+
   test:
     runs-on: ubuntu-slim
     timeout-minutes: 15
