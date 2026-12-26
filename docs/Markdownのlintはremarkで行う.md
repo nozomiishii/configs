@@ -37,7 +37,8 @@ Markdown の文書ルール検査には、`@nozomiishii/config/remark`（remark 
 - ルール単位の例外（特定ファイルだけ一部ルールを無効化）をルートの `.remarkrc.js` 1 箇所で一覧管理はできません。
   - サブフォルダに `.remarkrc.js` を置く場合は親の設定を自動継承しないため、ベースプリセットをもう一度読み込んで上書きします。
 - `remark-lint` には自動修正（`--fix`）が無いため、違反は手動またはエージェントで直します。
-- 共通 CI から `--no-config --use` で実行する場合はリポジトリ内の `.remarkrc.js` が読まれないため、`<!--lint disable ...-->` だけが例外として効きます。
+- 共通 CI（`nozomiishii/workflows` の `recommended.yaml`）でもリポジトリ内の `.remarkrc.js` は読まれますが、利用側の `devDependencies` はインストールされません。
+  - `.remarkrc.js` から参照できるのは `@nozomiishii/config/remark` のエクスポートだけです。詳細は [recommended.yaml の設計](https://github.com/nozomiishii/workflows/blob/main/docs/recommended.yaml%E3%81%AE%E8%A8%AD%E8%A8%88.md) を参照してください。
 
 ## 見直しのタイミング
 
