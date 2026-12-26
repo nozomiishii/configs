@@ -2,40 +2,48 @@
 @import "fumadocs-ui/css/neutral.css";
 @import "fumadocs-ui/css/preset.css";
 
+/* スクロールバーの有無で画面幅がガタつかないよう余白を常に確保する */
 html {
   scrollbar-gutter: stable;
 }
 
+/* モーダルやドロワー表示時の二重のスクロールバー余白補正を打ち消す */
 html > body[data-scroll-locked] {
   margin-right: 0 !important;
   --removed-body-scroll-bar-size: 0 !important;
 }
 
 @layer base {
+  /* サイドバーが画面左端に収まるようレイアウト全体幅を 100% に広げる */
   #nd-notebook-layout {
     --fd-layout-width: 100%;
   }
 
+  /* 全幅化したレイアウト内で本文エリアを中央寄せにする */
   #nd-notebook-layout [data-layout-main] {
     justify-items: center;
   }
 
+  /* 通常ページの本文が横に広がりすぎないよう最大幅を 900px に制限する */
   #nd-notebook-layout #nd-page {
     width: 100%;
     max-width: 900px;
   }
 
+  /* full 指定ページでは本文の最大幅を 1285px まで広げる */
   #nd-notebook-layout #nd-page[data-full="true"] {
     max-width: 1285px;
   }
 }
 
 @layer utilities {
+  /* 日本語は英字より大きく見えやすいため、本文サイズを下げて行間を広げる */
   :lang(ja) .prose:not(.prose-sm, .prose-xs) {
     --tw-prose-size: 0.9375;
     --tw-leading: 1.85;
   }
 
+  /* モバイル幅では英語・日本語とも本文サイズを 1 段小さくする */
   @media (width < 40rem) {
     .prose:not(.prose-sm, .prose-xs) {
       --tw-prose-size: 0.9375;

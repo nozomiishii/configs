@@ -10,29 +10,43 @@ interface VirtualMetaEntry {
   path: string;
 }
 
-const ROOT_PAGES = [
-  "index",
-  "getting-started",
-  "package-design",
-  "release-operations",
-  "commitlint",
-  "eslint",
-  "lefthook",
-  "oxfmt",
-  "remark",
-  "tsconfig",
-  "...",
-];
-
 const VIRTUAL_META: VirtualMetaEntry[] = [
   {
     locale: "ja",
-    pages: ROOT_PAGES,
+    pages: [
+      "---ガイド---",
+      "index",
+      "getting-started",
+      "package-design",
+      "release-operations",
+      "---ツール---",
+      "commitlint",
+      "eslint",
+      "lefthook",
+      "oxfmt",
+      "remark",
+      "tsconfig",
+      "...",
+    ],
     path: "meta.json",
   },
   {
     locale: "en",
-    pages: ROOT_PAGES,
+    pages: [
+      "---Introduction---",
+      "index",
+      "getting-started",
+      "package-design",
+      "release-operations",
+      "---Tools---",
+      "commitlint",
+      "eslint",
+      "lefthook",
+      "oxfmt",
+      "remark",
+      "tsconfig",
+      "...",
+    ],
     path: "meta.json",
   },
 ];

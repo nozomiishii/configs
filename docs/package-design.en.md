@@ -34,7 +34,7 @@ Repository root
 - Publish only `dist/` and `skills/`
   - `"files": ["dist", "skills"]` in `package.json` limits the npm tarball to compiled configs and the Agent Skill.
   - `tsdown` compiles `.ts` entries into `.js` + `.d.ts` so consumers can import them directly, and copies `.yaml` and `.json` assets verbatim into `dist/`.
-- Rely on the [nozomiishii-config-setup skill](../skills/nozomiishii-config-setup/SKILL.md) instead of a custom CLI
+- Rely on the [nozomiishii-config-setup skill](https://github.com/nozomiishii/config/blob/main/skills/nozomiishii-config-setup/SKILL.md) instead of a custom CLI
   - Skipping a scaffolding CLI keeps maintenance cost low while letting AI agents place only the files matching each consumer repository.
 
 ## Rejected Alternatives

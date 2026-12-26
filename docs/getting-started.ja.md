@@ -31,7 +31,7 @@ mise use lefthook
 
 ## AI エージェントで導入する
 
-リポジトリの構成に合わせて必要なツールと設定ファイルだけを導入できる Agent Skill（[skills/nozomiishii-config-setup/SKILL.md](../skills/nozomiishii-config-setup/SKILL.md)）を同梱しています。
+リポジトリの構成に合わせて必要なツールと設定ファイルだけを導入できる Agent Skill（[skills/nozomiishii-config-setup/SKILL.md](https://github.com/nozomiishii/config/blob/main/skills/nozomiishii-config-setup/SKILL.md)）を同梱しています。
 
 AI コーディングアプリのチャット欄へ下のプロンプトを貼ると、そのまま導入まで実行できます。
 
@@ -87,6 +87,6 @@ lefthook install
 
 ## 関連ドキュメント
 
-- [パッケージ設計](./package-design.ja.md)
-- [ESLint](./eslint/index.ja.md)
-- [TSConfig](./tsconfig.ja.md)
+- [パッケージ設計](/ja/docs/package-design)
+- [ESLint](/ja/docs/eslint)
+- [TSConfig](/ja/docs/tsconfig)

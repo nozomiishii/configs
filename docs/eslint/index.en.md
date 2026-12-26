@@ -25,7 +25,7 @@ export default defineConfig([...node({ typescript: { tsconfigRootDir: import.met
 
 - Auto-fixable rules default to `warn`; non-auto-fixable rules default to `error`.
 - Inline disable comments are turned off via `noInlineConfig: true`.
-- See [ESLint Troubleshooting](./troubleshooting.en.md) for the recommended fix order.
+- See [ESLint Troubleshooting](/en/docs/eslint/troubleshooting) for the recommended fix order.
 
 ## Do Not Enforce Import Extensions
 

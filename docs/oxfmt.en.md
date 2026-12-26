@@ -32,6 +32,6 @@ export default defineConfig({
 | Option | Value | Reason |
 | --- | --- | --- |
 | `ignorePatterns` | `"**/routeTree.gen.ts"` | Auto-generated and overwritten by TanStack Router |
-| `ignorePatterns` | `"*.md"`, `"*.mdx"` | Markdown checks are handled by `remark` ([remark](./remark.en.md)) |
+| `ignorePatterns` | `"*.md"`, `"*.mdx"` | Markdown checks are handled by `remark` ([remark](/en/docs/remark)) |
 | `ignorePatterns` | `"**/.claude/settings.json"` | Overwritten automatically by Claude Code |
 | `sortPackageJson` | `{ sortScripts: true }` | Keeps `package.json` keys and `scripts` deterministically sorted |

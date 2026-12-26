@@ -35,6 +35,6 @@ export default defineConfig({
 | オプション | 値 | 理由 |
 | --- | --- | --- |
 | `ignorePatterns` | `"**/routeTree.gen.ts"` | TanStack Router が route 変更のたびに自動生成・上書きするため |
-| `ignorePatterns` | `"*.md"`・`"*.mdx"` | Markdown の検査は `remark` で行うため（[remark](./remark.ja.md)） |
+| `ignorePatterns` | `"*.md"`・`"*.mdx"` | Markdown の検査は `remark` で行うため（[remark](/ja/docs/remark)） |
 | `ignorePatterns` | `"**/.claude/settings.json"` | Claude Code がフォーマットを上書きするため |
 | `sortPackageJson` | `{ sortScripts: true }` | `package.json` のキーと `scripts` をアルファベット順に揃えるため |
