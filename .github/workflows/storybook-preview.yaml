@@ -111,7 +111,7 @@ jobs:
         run: |
           set -euo pipefail
           : "${PREVIEW_PR_NUMBER:?This workflow must run on pull_request events}"
-          # Bash 5.2 以下は cd -- "" が 0 終了するため空入力を防ぐ
+          # cd -- "" がエラーにならない環境があるため空入力を防ぐ
           : "${CF_CONFIG_DIR:?}"
           : "${ASSETS_DIR:?}"
           preview_name="pr${PREVIEW_PR_NUMBER}"

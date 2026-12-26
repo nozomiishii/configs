@@ -108,7 +108,7 @@ jobs:
           ASSETS_DIR: ${{ inputs.assets-dir }}
         run: |
           set -euo pipefail
-          # Bash 5.2 以下は cd -- "" が 0 終了するため空入力を防ぐ
+          # cd -- "" がエラーにならない環境があるため空入力を防ぐ
           : "${CF_CONFIG_DIR:?}"
           : "${ASSETS_DIR:?}"
           assets_path=$(cd -- "$ASSETS_DIR" && pwd)
