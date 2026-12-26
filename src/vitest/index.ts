@@ -24,6 +24,10 @@ export const storybookProject = ({
 }: StorybookProjectOptions): TestProjectInlineConfiguration => ({
   plugins: [storybookTest({ configDir })],
   test: {
+    api: {
+      // @storybook/addon-vitest が既定で allowWrite を false にするため、toMatchScreenshot のスナップショット保存用に明示許可する
+      allowWrite: true,
+    },
     browser: {
       enabled: true,
       expect: {
