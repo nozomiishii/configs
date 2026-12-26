@@ -70,7 +70,7 @@
     "oxfmt": "oxfmt",
     "prepare": "pnpm run build",
     "prepublishOnly": "pnpm run build",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "test": "vitest run",
     "tsc": "tsc",
     "typegen": "node --import @swc-node/register/esm-register src/eslint/scripts/typegen.ts"

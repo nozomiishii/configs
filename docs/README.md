@@ -36,6 +36,7 @@ aliases:
 
 - [Markdown の lint は remark で行う](Markdownのlintはremarkで行う.md): `remark` を選んだ理由と運用のコツ
 - [remark ルール一覧](remark-rules.md): 有効にしている 7 ルールの内容と理由
+- [remark の除外設定](remarkの除外設定.md): `--ignore-path .gitignore` と `.remarkignore` の使い分け
 
 ### TSConfig
 
