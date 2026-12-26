@@ -85,6 +85,7 @@
     "clean:node": "npkill --delete-all --targets node_modules -y",
     "dev": "pnpm run typegen && eslint --inspect-config",
     "docs:dev": "pnpm --filter @nozomiishii/config-docs dev",
+    "docs:storybook:dev": "pnpm --filter @nozomiishii/config-docs storybook:dev",
     "eslint": "eslint --max-warnings=0",
     "format": "pnpm oxfmt --check .",
     "format:fix": "pnpm oxfmt .",

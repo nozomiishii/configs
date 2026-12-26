@@ -7,6 +7,9 @@
     "build": "vite build",
     "dev": "vite dev",
     "preview": "vite preview",
+    "storybook:build": "storybook build",
+    "storybook:dev": "storybook dev",
+    "test": "vitest run",
     "typecheck": "tsc"
   },
   "dependencies": {
@@ -22,16 +25,21 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.2.3",
+    "@storybook/tanstack-react": "11.1.0",
     "@tailwindcss/vite": "4.3.5",
     "@types/mdx": "2.0.14",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.4.0",
+    "@vitest/browser-playwright": "5.1.2",
     "cf": "1.4.0",
+    "playwright": "1.66.1",
+    "storybook": "11.1.0",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "vite": "8.4.5"
+    "vite": "8.4.5",
+    "vitest": "5.1.2"
   },
   "devEngines": {
     "packageManager": {
