@@ -23,6 +23,9 @@ export default defineConfig({
       prerender: {
         enabled: true,
       },
+      router: {
+        routeFileIgnorePattern: String.raw`\.stories\.tsx$`,
+      },
     }),
     react(),
   ],

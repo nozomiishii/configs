@@ -47,6 +47,10 @@ jobs:
               - 'package.json'
               - 'src/tsconfig/**'
               - 'src/eslint/**'
+              - 'src/storybook/**'
+              - 'src/vitest/**'
+              - '.github/workflows/storybook-test.yaml'
+              - '.github/actions/storybook-*/**'
 
   docs:
     needs: [changes]
@@ -83,6 +87,41 @@ jobs:
 
       - name: Dry-run Cloudflare deploy
         run: pnpm --filter @nozomiishii/config-docs exec cf deploy --prebuilt --dry-run
+
+  storybook:
+    needs: [changes]
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.docs == 'true'
+    # Storybook の docgen worker は TypeScript プログラム全体を読み込み ubuntu-slim (5 GB) で OOM するため ubuntu-latest を使う
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build Storybook
+        run: pnpm --filter @nozomiishii/config-docs storybook:build
+
+  storybook-test:
+    needs: [changes]
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.docs == 'true'
+    permissions:
+      contents: read
+    uses: $/.github/workflows/storybook-test.yaml
+    with:
+      working-directory: apps/docs
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
   preview:
     needs: [changes, docs]
@@ -175,7 +214,7 @@ jobs:
   required:
     # name 変更時は infra 側の required_status_checks も更新する
     name: Docs CI / required
-    needs: [changes, docs, preview]
+    needs: [changes, docs, preview, storybook, storybook-test]
     if: always()
     runs-on: ubuntu-slim
     timeout-minutes: 1
