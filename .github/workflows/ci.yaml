@@ -18,7 +18,8 @@ defaults:
 
 jobs:
   static:
-    runs-on: ubuntu-slim
+    # ルートと apps/docs の型付き ESLint を同時実行すると ubuntu-slim の既定ヒープ上限 (約 2 GB) を超えるため ubuntu-latest を使う
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read # required by actions/checkout to fetch repository code
