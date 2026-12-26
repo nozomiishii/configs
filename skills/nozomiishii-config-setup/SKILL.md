@@ -133,11 +133,13 @@ export { default } from "@nozomiishii/config/remark";
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "tsc": "tsc"
   }
 }
 ```
+
+`.remarkignore` を使う場合やルートに `.gitignore` が無い場合は `--ignore-path .gitignore` を外す。`.remarkignore` を使うときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移す。詳細は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark.ja.md) を参照する。
 
 ## `mise.toml` にセットアップタスクを足す
 

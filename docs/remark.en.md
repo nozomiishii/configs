@@ -107,11 +107,32 @@ export default {
 };
 ```
 
+## Ignore Configuration
+
+Each repository excludes `.gitignore` entries and `.git` via `--ignore-path .gitignore --ignore-pattern .git` in `package.json`. Repositories that use `.remarkignore` or do not have a root `.gitignore` drop `--ignore-path .gitignore`.
+
+By default, `remark-cli` (`unified-engine`) skips `node_modules` during folder traversal and auto-discovers `.remarkignore`, so `.gitignore` and `.git` are not ignored unless specified. Choose one of the following based on your repository setup:
+
+| Repository Setup | `package.json` Ignore Flags | Where Exclusions Live |
+| --- | --- | --- |
+| Root `.gitignore` exists and `.remarkignore` is unused | `--ignore-path .gitignore --ignore-pattern .git` | Root `.gitignore` |
+| Uses `.remarkignore` or lacks a root `.gitignore` | `--ignore-pattern .git` | `.remarkignore` (if present) |
+
+- Passing `--ignore-path` disables automatic `.remarkignore` discovery.
+  - When switching to `.remarkignore`, copy any patterns from `.gitignore` that should stay ignored.
+- `--ignore-path .gitignore` reads only the root `.gitignore`.
+  - Without a root `.gitignore`, `remark` exits with `Cannot find file` even when `--silently-ignore` is set.
+  - Subdirectory `.gitignore` files are not read; move patterns to the root or add `--ignore-pattern`.
+- `hooks/pre-commit/remark.yaml` omits both `--ignore-path` and `--ignore-pattern`.
+  - Pre-commit runs only on staged files, so ignoring `.gitignore` or `.git` is unnecessary and automatic `.remarkignore` discovery continues to work.
+
 ## Caveats
 
-- `unified-engine` does not support root-level per-file `overrides`. Subdirectory `.remarkrc.js` files do not inherit parent configs automatically, so re-import the base preset before overriding.
+- Rule-level exceptions (disabling specific rules for specific files) cannot be managed in one place from the root `.remarkrc.js`.
+  - Subdirectory `.remarkrc.js` files do not inherit parent configs automatically, so re-import the base preset before overriding.
 - `remark-lint` has no `--fix` flag, so violations must be edited directly.
-- When shared CI invokes `remark` with `--no-config --use`, repository `.remarkrc.js` files are skipped; only inline `<!--lint disable ...-->` comments apply.
+- Shared CI (`nozomiishii/workflows` `recommended.yaml`) reads the repository `.remarkrc.js`, but does not install consumer `devDependencies`.
+  - `.remarkrc.js` may only reference exports from `@nozomiishii/config/remark`. See [recommended.yaml design](https://github.com/nozomiishii/workflows/blob/main/docs/recommended.yaml%E3%81%AE%E8%A8%AD%E8%A8%88.md) for details.
 
 ## When to Revisit
 

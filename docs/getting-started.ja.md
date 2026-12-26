@@ -60,11 +60,13 @@ npx skills add nozomiishii/config --skill nozomiishii-config-setup -g
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "tsc": "tsc"
   }
 }
 ```
+
+`.remarkignore` を使う場合やルートに `.gitignore` が無い場合は `--ignore-path .gitignore` を外します。`.remarkignore` を使うときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移します。詳細は [remark](/ja/docs/remark) を参照してください。
 
 ## `mise.toml` にセットアップタスクを足す
 

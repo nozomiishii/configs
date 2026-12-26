@@ -56,11 +56,13 @@ Add only the scripts matching the tools you installed.
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "tsc": "tsc"
   }
 }
 ```
+
+If you use `.remarkignore` or do not have a root `.gitignore`, omit `--ignore-path .gitignore`. When using `.remarkignore`, copy any `.gitignore` patterns you still want ignored into `.remarkignore`. See [remark](/en/docs/remark) for details.
 
 ## Add a Setup Task to `mise.toml`
 

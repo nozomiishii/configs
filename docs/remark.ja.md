@@ -10,6 +10,9 @@ aliases:
   - remark-configの選定理由
   - remarkルール一覧
   - remark rules
+  - remarkignore
+  - remarkのgitignore
+  - ignore-path
 ---
 
 Markdown の文書ルール検査には、`@nozomiishii/config/remark`（remark + `remark-lint`）を採用しています。コードブロックやインラインコードの中身は構文木（mdast）で区別されるため、誤検知しません。
@@ -112,11 +115,32 @@ export default {
 };
 ```
 
+## 除外設定
+
+各リポジトリの `package.json` では `--ignore-path .gitignore --ignore-pattern .git` で除外し、`.remarkignore` を使うかルートに `.gitignore` が無いリポジトリでは `--ignore-path .gitignore` を外します。
+
+`remark-cli`（`unified-engine`）は既定でフォルダ探索時に `node_modules` を飛ばし、`.remarkignore` を自動探索するだけなので、`.gitignore` や `.git` は除外されません。リポジトリの状況に合わせて次のどちらかにします。
+
+| リポジトリの状況 | `package.json` の除外オプション | 除外を書く場所 |
+| --- | --- | --- |
+| ルートに `.gitignore` があり、`.remarkignore` を使わない | `--ignore-path .gitignore --ignore-pattern .git` | ルートの `.gitignore` |
+| `.remarkignore` を使う、またはルートに `.gitignore` が無い | `--ignore-pattern .git` | `.remarkignore`（置く場合） |
+
+- `--ignore-path` を指定すると `.remarkignore` の自動探索が止まります。
+  - `.remarkignore` へ切り替えるときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移します。
+- `--ignore-path .gitignore` はルートの `.gitignore` だけを読みます。
+  - ルートに `.gitignore` が無いと `--silently-ignore` 付きでも `Cannot find file` で終了します。
+  - サブディレクトリの `.gitignore` は読まれないため、サブディレクトリ側の除外はルートへ寄せるか `--ignore-pattern` を足します。
+- `hooks/pre-commit/remark.yaml` には `--ignore-path` と `--ignore-pattern` のどちらも付けていません。
+  - ステージ済みファイルのみを対象とするため `.gitignore` や `.git` の除外は不要で、`.remarkignore` の自動探索もそのまま活かせます。
+
 ## 注意点
 
-- ルートの設定ファイル 1 箇所で「このファイルだけ例外」と一覧管理はできません。サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットをもう一度読み込んで上書きします。
+- ルール単位の例外（特定ファイルだけ一部ルールを無効化）をルートの `.remarkrc.js` 1 箇所で一覧管理はできません。
+  - サブフォルダに `.remarkrc.js` を置く場合は親の設定を自動継承しないため、ベースプリセットをもう一度読み込んで上書きします。
 - `remark-lint` には自動修正（`--fix`）が無いため、違反は手動またはエージェントで直します。
-- 共通 CI から `--no-config --use` で実行する場合はリポジトリ内の `.remarkrc.js` が読まれないため、`<!--lint disable ...-->` だけが例外として効きます。
+- 共通 CI（`nozomiishii/workflows` の `recommended.yaml`）でもリポジトリ内の `.remarkrc.js` は読まれますが、利用側の `devDependencies` はインストールされません。
+  - `.remarkrc.js` から参照できるのは `@nozomiishii/config/remark` のエクスポートだけです。詳細は [recommended.yaml の設計](https://github.com/nozomiishii/workflows/blob/main/docs/recommended.yaml%E3%81%AE%E8%A8%AD%E8%A8%88.md) を参照してください。
 
 ## 見直しのタイミング
 
