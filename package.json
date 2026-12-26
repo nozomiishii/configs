@@ -59,9 +59,9 @@
       "types": "./dist/storybook/preview.d.ts",
       "default": "./dist/storybook/preview.js"
     },
-    "./storybook/vitest-setup": {
-      "types": "./dist/storybook/vitest-setup.d.ts",
-      "default": "./dist/storybook/vitest-setup.js"
+    "./storybook/vitest.setup": {
+      "types": "./dist/storybook/vitest.setup.d.ts",
+      "default": "./dist/storybook/vitest.setup.js"
     },
     "./tsconfig": "./dist/tsconfig/tsconfig.json",
     "./tsconfig/base": "./dist/tsconfig/tsconfig.json",

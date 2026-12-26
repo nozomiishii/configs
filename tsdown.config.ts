@@ -16,7 +16,7 @@ export default defineConfig({
     "storybook/main": "src/storybook/main.ts",
     "storybook/manager": "src/storybook/manager.ts",
     "storybook/preview": "src/storybook/preview.ts",
-    "storybook/vitest-setup": "src/storybook/vitest-setup.ts",
+    "storybook/vitest.setup": "src/storybook/vitest.setup.ts",
     "vitest/index": "src/vitest/index.ts",
   },
   format: ["esm"],

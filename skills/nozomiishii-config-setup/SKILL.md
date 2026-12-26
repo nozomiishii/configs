@@ -172,7 +172,7 @@ addons.setConfig({
 
 ```ts
 // .storybook/vitest.setup.ts
-import "@nozomiishii/config/storybook/vitest-setup";
+import "@nozomiishii/config/storybook/vitest.setup";
 ```
 
 ```ts
