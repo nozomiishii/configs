@@ -38,6 +38,10 @@ aliases:
 - [remark ルール一覧](remark-rules.md): 有効にしている 7 ルールの内容と理由
 - [remark の除外設定](remarkの除外設定.md): `--ignore-path .gitignore` と `.remarkignore` の使い分け
 
+### Storybook / Vitest
+
+- [Storybook と VRT の設定](storybookとVRTの設定.md): ベース設定の構成、同梱アドオン、`a11y.test: "error"`、reusable workflow の設計
+
 ### TSConfig
 
 - [TSConfig のプリセット選定理由](tsconfigのプリセット選定理由.md): 5 つのバリアントの選び方と各オプションの意図

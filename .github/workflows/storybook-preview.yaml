@@ -1,0 +1,124 @@
+name: Storybook Preview
+
+on:
+  workflow_call:
+    # 前提:
+    # - pull_request イベント（同一リポジトリ PR）から呼び出すこと。
+    # - 利用側の mise.toml に node・pnpm・op・jq・gh が定義されており、pnpm storybook:build と cf CLI が使えること。
+    # - working-directory に .env.deploy、cf-config-dir に cloudflare.config.ts があること。
+    #
+    # @example
+    # ```yaml
+    # storybook-preview:
+    #   permissions:
+    #     contents: read
+    #     pull-requests: write
+    #   uses: nozomiishii/config/.github/workflows/storybook-preview.yaml@<sha> # vX.Y.Z
+    #   with:
+    #     working-directory: apps/home
+    #     runs-on: self-hosted
+    #   secrets:
+    #     OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+    # ```
+    inputs:
+      working-directory:
+        description: "Directory of the Storybook project"
+        required: false
+        type: string
+        default: "."
+      cf-config-dir:
+        description: "Directory containing cloudflare.config.ts relative to working-directory"
+        required: false
+        type: string
+        default: ".storybook"
+      assets-dir:
+        description: "Directory of built Storybook static assets relative to working-directory"
+        required: false
+        type: string
+        default: "storybook-static"
+      figma-access-token:
+        description: "1Password reference to the Figma token for figspec stories"
+        required: false
+        type: string
+        default: ""
+      runs-on:
+        description: "Runner label for the Storybook preview job"
+        required: false
+        type: string
+        default: "ubuntu-latest"
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN:
+        description: "1Password service account token for Cloudflare deploy credentials"
+        required: true
+
+permissions: {}
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+jobs:
+  deploy:
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 20
+    permissions:
+      contents: read # required by actions/checkout
+      pull-requests: write # required by gh pr comment to post the Storybook URL
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ inputs.working-directory }}
+
+    steps:
+      - name: Get code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          # self-hosted runner ではツールが $HOME に残るのでキャッシュは不要
+          cache: ${{ runner.environment == 'github-hosted' }}
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Load Figma token
+        id: figma
+        if: ${{ inputs.figma-access-token != '' }}
+        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5.0.2
+        with:
+          # renovate: datasource=docker depName=1password/op versioning=semver
+          version: "2.44.0"
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          STORYBOOK_FIGMA_ACCESS_TOKEN: ${{ inputs.figma-access-token }}
+
+      - name: Build Storybook
+        env:
+          STORYBOOK_FIGMA_ACCESS_TOKEN: ${{ steps.figma.outputs.STORYBOOK_FIGMA_ACCESS_TOKEN }}
+        run: pnpm storybook:build
+
+      - name: Deploy preview
+        id: preview
+        uses: $/.github/actions/cloudflare-deploy-preview
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          cf-config-dir: ${{ inputs.cf-config-dir }}
+          assets-dir: ${{ inputs.assets-dir }}
+          pr-number: ${{ github.event.pull_request.number }}
+          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          output-path: ${{ runner.temp }}/cf-storybook-preview-output.json
+
+      - name: Fail if the preview URLs are reachable without Access
+        uses: $/.github/actions/cloudflare-verify-access
+        with:
+          mode: preview
+          preview-output-path: ${{ runner.temp }}/cf-storybook-preview-output.json
+
+      - name: Comment Storybook URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          STORYBOOK_URL: ${{ steps.preview.outputs.preview-url }}
+        run: 'gh pr comment "$PR_NUMBER" --body "🏰 Storybook URL: $STORYBOOK_URL"'

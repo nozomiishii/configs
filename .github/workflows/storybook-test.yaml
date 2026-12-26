@@ -1,0 +1,121 @@
+name: Storybook Test
+
+on:
+  workflow_call:
+    # 前提: 利用側の mise.toml に node・pnpm・gh が定義されており、pnpm test --project storybook が実行可能であること。
+    # 同一リポジトリの pull_request では --update 付きで実行し、差分があるときだけ GitHub App で自動 commit・push する。
+    # fork PR や push / workflow_dispatch では --update なしで実行し、差分があれば失敗させる。
+    #
+    # @example
+    # ```yaml
+    # storybook-test:
+    #   permissions:
+    #     contents: read
+    #   uses: nozomiishii/config/.github/workflows/storybook-test.yaml@<sha> # vX.Y.Z
+    #   with:
+    #     working-directory: apps/home
+    #     runs-on: self-hosted
+    #   secrets:
+    #     OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+    # ```
+    inputs:
+      working-directory:
+        description: "Directory of the Storybook project"
+        required: false
+        type: string
+        default: "."
+      runs-on:
+        description: "Runner label for the VRT job"
+        required: false
+        type: string
+        default: "ubuntu-latest"
+      screenshot-glob:
+        description: "Git pathspec for VRT screenshot files"
+        required: false
+        type: string
+        default: ":(glob)src/**/-screenshots/**/*.png"
+    secrets:
+      OP_SERVICE_ACCOUNT_TOKEN:
+        description: "1Password service account token for loading GitHub App credentials"
+        required: true
+
+permissions: {}
+
+jobs:
+  run:
+    runs-on: ${{ inputs.runs-on }}
+    timeout-minutes: 20
+    permissions:
+      contents: read # required by actions/checkout
+    defaults:
+      run:
+        shell: bash
+        working-directory: ${{ inputs.working-directory }}
+
+    steps:
+      # GITHUB_TOKEN による push では後続の CI が起動しないため、差分があった場合は GitHub App のトークンで PR の head へ push する
+      - name: Get code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          # self-hosted runner ではツールが $HOME に残るのでキャッシュは不要
+          cache: ${{ runner.environment == 'github-hosted' }}
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Install Playwright Browsers
+        run: pnpm exec playwright install chromium --with-deps --only-shell
+
+      - name: Update and verify story screenshots
+        id: vrt
+        uses: $/.github/actions/storybook-update-screenshots
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          screenshot-glob: ${{ inputs.screenshot-glob }}
+          should-update: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
+
+      - name: Load secrets from 1Password
+        id: secrets
+        if: >-
+          steps.vrt.outputs.changed == 'true' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: 1password/load-secrets-action@55bb48c218ea7595f76ba4566718d9d09d9ab9c8 # v5.0.2
+        with:
+          # renovate: datasource=docker depName=1password/op versioning=semver
+          version: "2.44.0"
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          APP_ID: op://nozomiishii-ci/github/APP_ID
+          APP_PRIVATE_KEY: op://nozomiishii-ci/github/APP_PRIVATE_KEY
+
+      - name: Generate GitHub App token
+        id: app-token
+        if: >-
+          steps.vrt.outputs.changed == 'true' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ steps.secrets.outputs.APP_ID }}
+          private-key: ${{ steps.secrets.outputs.APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: Commit and push updated screenshots
+        if: >-
+          steps.vrt.outputs.changed == 'true' &&
+          github.event_name == 'pull_request' &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        uses: $/.github/actions/storybook-commit-screenshots
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          app-slug: ${{ steps.app-token.outputs.app-slug }}
+          app-token: ${{ steps.app-token.outputs.token }}
+          head-ref: ${{ github.event.pull_request.head.ref }}
+          head-sha: ${{ github.event.pull_request.head.sha }}
