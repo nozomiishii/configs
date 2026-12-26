@@ -208,7 +208,7 @@ export default defineConfig({
     "oxfmt": "oxfmt",
     "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "storybook:build": "storybook build",
-    "storybook:dev": "storybook dev --port 6006",
+    "storybook:dev": "storybook dev",
     "test": "vitest",
     "tsc": "tsc"
   }
