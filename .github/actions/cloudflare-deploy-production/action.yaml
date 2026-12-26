@@ -1,0 +1,49 @@
+name: Deploy Cloudflare Workers production assets
+description: Deploy built static assets to Cloudflare Workers production using cf CLI and 1Password.
+
+inputs:
+  working-directory:
+    description: Directory of the project containing .env.deploy
+    required: false
+    default: "."
+  cf-config-dir:
+    description: Directory containing cloudflare.config.ts relative to working-directory
+    required: false
+    default: ".storybook"
+  assets-dir:
+    description: Directory of built static assets relative to working-directory
+    required: false
+    default: "storybook-static"
+  op-service-account-token:
+    description: 1Password service account token
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Deploy production
+      shell: bash
+      env:
+        WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.op-service-account-token }}
+        CF_CONFIG_DIR: ${{ inputs.cf-config-dir }}
+        ASSETS_DIR: ${{ inputs.assets-dir }}
+      run: |
+        set -euo pipefail
+        : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
+        : "${CF_CONFIG_DIR:?}"
+        : "${ASSETS_DIR:?}"
+        cd -- "$WORKING_DIRECTORY"
+
+        assets_path=$(cd -- "$ASSETS_DIR" && pwd)
+        env_deploy="$(pwd)/.env.deploy"
+        tag=$(git rev-parse --short HEAD)
+        # Version History の message はリンクにならないので、コピーして開ける PR の URL にする
+        message=$(git log -1 --format=%s | sed -E "s|\\(#([0-9]+)\\)\$|(https://github.com/${GITHUB_REPOSITORY}/pull/\\1)|")
+
+        (
+          cd -- "$CF_CONFIG_DIR"
+          op run --env-file="$env_deploy" -- pnpm exec cf deploy "$assets_path" \
+            --tag "$tag" \
+            --message "$message"
+        )

@@ -64,7 +64,7 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           # self-hosted runner ではツールが $HOME に残るのでキャッシュは不要
-          cache: ${{ inputs.runs-on != 'self-hosted' }}
+          cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: Install dependencies
         run: pnpm install
@@ -74,43 +74,11 @@ jobs:
 
       - name: Update and verify story screenshots
         id: vrt
-        env:
-          SCREENSHOT_GLOB: ${{ inputs.screenshot-glob }}
-          SHOULD_UPDATE: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
-        run: |
-          set -euo pipefail
-          : "${GITHUB_OUTPUT:?}"
-          : "${GITHUB_STEP_SUMMARY:?}"
-
-          if [[ "$SHOULD_UPDATE" != "true" ]]; then
-            # fork PR や push / workflow_dispatch では自動 commit できないため、差分検知モードで実行して不一致なら落とす
-            pnpm test --project storybook
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          # 全 story の描画検証と基準画像の更新を実行する
-          pnpm test --project storybook --update
-
-          # 対象パスに変更ファイルが無い（0 件一致を含む）場合は差分なしで終了する
-          if [[ -z "$(git status --porcelain -- "$SCREENSHOT_GLOB")" ]]; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          git add --all -- "$SCREENSHOT_GLOB"
-          if git diff --cached --quiet; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          # 差分一覧をジョブサマリーへ出力し、後続のコミット処理を有効にする
-          {
-            echo '```text'
-            git diff --cached --name-status
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
-          echo "changed=true" >> "$GITHUB_OUTPUT"
+        uses: $/.github/actions/storybook-update-screenshots
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          screenshot-glob: ${{ inputs.screenshot-glob }}
+          should-update: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
 
       - name: Load secrets from 1Password
         id: secrets
@@ -144,35 +112,10 @@ jobs:
           steps.vrt.outputs.changed == 'true' &&
           github.event_name == 'pull_request' &&
           github.event.pull_request.head.repo.full_name == github.repository
-        env:
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
-          HEAD_REF: ${{ github.event.pull_request.head.ref }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-          : "${APP_SLUG:?}"
-          : "${APP_TOKEN:?}"
-          : "${HEAD_REF:?}"
-          : "${HEAD_SHA:?}"
-
-          bot_name="${APP_SLUG}[bot]"
-          bot_id=$(GH_TOKEN="$APP_TOKEN" gh api "/users/${bot_name}" --jq .id)
-          bot_email="${bot_id}+${bot_name}@users.noreply.github.com"
-
-          # commit / push の git hook 実行とトークン漏えいを防ぐため hooksPath を無効化する
-          env -u APP_TOKEN git \
-            -c core.hooksPath=/dev/null \
-            -c user.name="$bot_name" \
-            -c user.email="$bot_email" \
-            commit -m "chore: update the story screenshots"
-
-          # 既存の credential.helper を打ち消してこの push だけ gh 認証を使い、PR ブランチへ push する
-          # 撮影中にブランチが更新・削除されていた場合は --force-with-lease で安全に中止する
-          env -u APP_TOKEN GH_TOKEN="$APP_TOKEN" git \
-            -c core.hooksPath=/dev/null \
-            -c credential.helper= \
-            -c credential.helper='!gh auth git-credential' \
-            push \
-            --force-with-lease="refs/heads/${HEAD_REF}:${HEAD_SHA}" \
-            origin "HEAD:refs/heads/${HEAD_REF}"
+        uses: $/.github/actions/storybook-commit-screenshots
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          app-slug: ${{ steps.app-token.outputs.app-slug }}
+          app-token: ${{ steps.app-token.outputs.token }}
+          head-ref: ${{ github.event.pull_request.head.ref }}
+          head-sha: ${{ github.event.pull_request.head.sha }}

@@ -80,7 +80,7 @@ jobs:
         uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           # self-hosted runner ではツールが $HOME に残るのでキャッシュは不要
-          cache: ${{ inputs.runs-on != 'self-hosted' }}
+          cache: ${{ runner.environment == 'github-hosted' }}
 
       - name: Install dependencies
         run: pnpm install
@@ -102,70 +102,15 @@ jobs:
         run: pnpm storybook:build
 
       - name: Deploy production
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          CF_CONFIG_DIR: ${{ inputs.cf-config-dir }}
-          ASSETS_DIR: ${{ inputs.assets-dir }}
-        run: |
-          set -euo pipefail
-          : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
-          : "${CF_CONFIG_DIR:?}"
-          : "${ASSETS_DIR:?}"
-
-          assets_path=$(cd -- "$ASSETS_DIR" && pwd)
-          env_deploy="$(pwd)/.env.deploy"
-          tag=$(git rev-parse --short HEAD)
-          # Version History の message はリンクにならないので、コピーして開ける PR の URL にする
-          message=$(git log -1 --format=%s | sed -E "s|\\(#([0-9]+)\\)\$|(https://github.com/${GITHUB_REPOSITORY}/pull/\\1)|")
-
-          (
-            cd -- "$CF_CONFIG_DIR"
-            op run --env-file="$env_deploy" -- pnpm exec cf deploy "$assets_path" \
-              --tag "$tag" \
-              --message "$message"
-          )
+        uses: $/.github/actions/cloudflare-deploy-production
+        with:
+          working-directory: ${{ inputs.working-directory }}
+          cf-config-dir: ${{ inputs.cf-config-dir }}
+          assets-dir: ${{ inputs.assets-dir }}
+          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
 
       - name: Fail if the deployed URL is reachable without Access
-        env:
-          VERIFY_URL: ${{ inputs.verify-url }}
-        run: |
-          set -euo pipefail
-          : "${VERIFY_URL:?}"
-
-          response=$(
-            curl -s \
-              --retry 3 \
-              --retry-all-errors \
-              --retry-delay 5 \
-              --max-time 30 \
-              -o /dev/null \
-              -w '%{http_code} %{redirect_url}' \
-              "$VERIFY_URL"
-          ) || {
-            echo "::error::failed to reach $VERIFY_URL"
-            exit 1
-          }
-
-          read -r status redirect_url <<< "$response"
-
-          case "$status" in
-            302)
-              if [[ "$redirect_url" == https://*.cloudflareaccess.com/cdn-cgi/access/login* ]]; then
-                echo "Access is on: $status $VERIFY_URL -> $redirect_url"
-              else
-                echo "::error::$VERIFY_URL redirected to non-Access URL: $redirect_url"
-                exit 1
-              fi
-              ;;
-            401 | 403)
-              echo "Access is on: $status $VERIFY_URL"
-              ;;
-            200)
-              echo "::error::$VERIFY_URL returned 200: Cloudflare Access is not protecting it"
-              exit 1
-              ;;
-            *)
-              echo "::error::unexpected status $status from $VERIFY_URL"
-              exit 1
-              ;;
-          esac
+        uses: $/.github/actions/cloudflare-verify-access
+        with:
+          mode: url
+          url: ${{ inputs.verify-url }}

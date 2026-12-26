@@ -61,10 +61,10 @@ VRT と Cloudflare Workers への Storybook 配信ワークフローも `.github
 | [storybook-preview.yaml](../.github/workflows/storybook-preview.yaml) | `pull_request` ごとの Storybook ビルド・Cloudflare Workers preview 配信・Access 保護検証・PR への URL コメント | `OP_SERVICE_ACCOUNT_TOKEN`、`mise.toml`（`node`・`pnpm`・`op`・`jq`・`gh`）、`pnpm storybook:build`、`cf`、`.env.deploy`、`.storybook/cloudflare.config.ts` |
 | [storybook-deploy.yaml](../.github/workflows/storybook-deploy.yaml) | `main` マージ時の Storybook ビルド・Cloudflare Workers 本番配信・Access 保護検証 | `OP_SERVICE_ACCOUNT_TOKEN`、`mise.toml`（`node`・`pnpm`・`op`）、`pnpm storybook:build`、`cf`、`.env.deploy`、`.storybook/cloudflare.config.ts`、`verify-url` |
 
-- 各ワークフローは外部リポジトリから単体で呼べるよう、シェルスクリプトを YAML 内に自己完結させています。
+- 各ワークフローの実装処理は `.github/actions/` 配下の Composite Action へ切り出し、`uses: $/.github/actions/...`（self-repository syntax）で参照しています。
 - 既定の `runs-on` は `ubuntu-latest` とし、private リポジトリでは `with: { runs-on: self-hosted }` を渡します。
 
 ## 見直しのタイミング
 
-- 各リポジトリでの運用が安定したら、`.github/workflows/storybook-test.yaml`・`storybook-preview.yaml`・`storybook-deploy.yaml` を [nozomiishii/workflows](https://github.com/nozomiishii/workflows) へ切り出し、リリース周期を `@nozomiishii/config` から分離します。
+- 各リポジトリでの運用が安定したら、`.github/workflows/storybook-{test,preview,deploy}.yaml` と対応する `.github/actions/` を [nozomiishii/workflows](https://github.com/nozomiishii/workflows) へ切り出し、リリース周期を `@nozomiishii/config` から分離します。
 - Storybook 系の依存増加が非 Web リポジトリで問題になったときは、別パッケージへの分割を検討します（[パッケージ設計](パッケージ設計.md)）。

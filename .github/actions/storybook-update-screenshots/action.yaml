@@ -1,0 +1,66 @@
+name: Update and verify Storybook screenshots
+description: Run Vitest Storybook VRT and stage updated screenshots when auto-update is enabled.
+
+inputs:
+  working-directory:
+    description: Directory of the Storybook project
+    required: false
+    default: "."
+  screenshot-glob:
+    description: Git pathspec for VRT screenshot files
+    required: false
+    default: ":(glob)src/**/-screenshots/**/*.png"
+  should-update:
+    description: Whether to run with --update and stage diffs ("true" or "false")
+    required: true
+
+outputs:
+  changed:
+    description: Whether any screenshot files changed ("true" or "false")
+    value: ${{ steps.run.outputs.changed }}
+
+runs:
+  using: composite
+  steps:
+    - name: Run Storybook VRT
+      id: run
+      shell: bash
+      env:
+        WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        SCREENSHOT_GLOB: ${{ inputs.screenshot-glob }}
+        SHOULD_UPDATE: ${{ inputs.should-update }}
+      run: |
+        set -euo pipefail
+        : "${GITHUB_OUTPUT:?}"
+        : "${GITHUB_STEP_SUMMARY:?}"
+        cd -- "$WORKING_DIRECTORY"
+
+        if [[ "$SHOULD_UPDATE" != "true" ]]; then
+          # fork PR や push / workflow_dispatch では自動 commit できないため、差分検知モードで実行して不一致なら落とす
+          pnpm test --project storybook
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        # 全 story の描画検証と基準画像の更新を実行する
+        pnpm test --project storybook --update
+
+        # 対象パスに変更ファイルが無い（0 件一致を含む）場合は差分なしで終了する
+        if [[ -z "$(git status --porcelain -- "$SCREENSHOT_GLOB")" ]]; then
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        git add --all -- "$SCREENSHOT_GLOB"
+        if git diff --cached --quiet; then
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          exit 0
+        fi
+
+        # 差分一覧をジョブサマリーへ出力し、後続のコミット処理を有効にする
+        {
+          echo '```text'
+          git diff --cached --name-status
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+        echo "changed=true" >> "$GITHUB_OUTPUT"
