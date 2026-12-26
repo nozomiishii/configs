@@ -13,8 +13,8 @@ export default defineConfig({
     tanstackStart({
       pages: [
         { path: "/", prerender: { enabled: false } },
-        { path: "/ja" },
-        { path: "/en" },
+        { path: "/ja", prerender: { enabled: false } },
+        { path: "/en", prerender: { enabled: false } },
         { path: "/ja/docs" },
         { path: "/en/docs" },
         { path: "/llms.txt" },

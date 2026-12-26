@@ -37,11 +37,6 @@ html > body[data-scroll-locked] {
 }
 
 @layer utilities {
-  /* ホーム画面（HomeLayout）のヘッダーも全幅に広げる（Fumadocs 既定の utilities 指定を上書き） */
-  #nd-home-layout {
-    --fd-layout-width: 100%;
-  }
-
   /* 日本語は英字より大きく見えやすいため、本文サイズを下げて行間を広げる */
   :lang(ja) .prose:not(.prose-sm, .prose-xs) {
     --tw-prose-size: 0.9375;
