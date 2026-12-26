@@ -12,7 +12,7 @@ export const Route = createFileRoute("/llms.txt")({
         const body = [
           "# @nozomiishii/config",
           "",
-          "> commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定パッケージ。",
+          "> commitlint・ESLint・lefthook・oxfmt・remark・Storybook・TypeScript・Vitest の共有設定パッケージ。",
           "",
           `- [Full Markdown](${SITE_ORIGIN}/llms-full.txt)`,
           "",

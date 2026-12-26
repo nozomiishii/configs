@@ -1,0 +1,57 @@
+name: Commit and push Storybook screenshots
+description: Commit staged VRT screenshots as a GitHub App bot and push to the PR branch.
+
+inputs:
+  working-directory:
+    description: Directory of the Storybook project
+    required: false
+    default: "."
+  app-slug:
+    description: GitHub App slug
+    required: true
+  app-token:
+    description: GitHub App installation token
+    required: true
+  head-ref:
+    description: PR head branch name
+    required: true
+  head-sha:
+    description: PR head commit SHA
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Commit and push updated screenshots
+      shell: bash
+      env:
+        WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        APP_SLUG: ${{ inputs.app-slug }}
+        APP_TOKEN: ${{ inputs.app-token }}
+        HEAD_REF: ${{ inputs.head-ref }}
+        HEAD_SHA: ${{ inputs.head-sha }}
+      run: |
+        set -euo pipefail
+        : "${HEAD_SHA:?}"
+        cd -- "$WORKING_DIRECTORY"
+
+        bot_name="${APP_SLUG}[bot]"
+        bot_id=$(GH_TOKEN="$APP_TOKEN" gh api "/users/${bot_name}" --jq .id)
+        bot_email="${bot_id}+${bot_name}@users.noreply.github.com"
+
+        # commit / push の git hook 実行とトークン漏えいを防ぐため hooksPath を無効化する
+        env -u APP_TOKEN git \
+          -c core.hooksPath=/dev/null \
+          -c user.name="$bot_name" \
+          -c user.email="$bot_email" \
+          commit -m "chore: update the story screenshots"
+
+        # 既存の credential.helper を打ち消してこの push だけ gh 認証を使い、PR ブランチへ push する
+        # 撮影中にブランチが更新・削除されていた場合は --force-with-lease で安全に中止する
+        env -u APP_TOKEN GH_TOKEN="$APP_TOKEN" git \
+          -c core.hooksPath=/dev/null \
+          -c credential.helper= \
+          -c credential.helper='!gh auth git-credential' \
+          push \
+          --force-with-lease="refs/heads/${HEAD_REF}:${HEAD_SHA}" \
+          origin "HEAD:refs/heads/${HEAD_REF}"

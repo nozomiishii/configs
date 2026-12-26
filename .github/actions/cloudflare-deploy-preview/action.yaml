@@ -1,0 +1,63 @@
+name: Deploy Cloudflare Workers preview assets
+description: Deploy built static assets to a Cloudflare Workers PR preview using cf CLI and 1Password.
+
+inputs:
+  working-directory:
+    description: Directory of the project containing .env.deploy
+    required: false
+    default: "."
+  cf-config-dir:
+    description: Directory containing cloudflare.config.ts relative to working-directory
+    required: false
+    default: ".storybook"
+  assets-dir:
+    description: Directory of built static assets relative to working-directory
+    required: false
+    default: "storybook-static"
+  pr-number:
+    description: Pull request number
+    required: true
+  op-service-account-token:
+    description: 1Password service account token
+    required: true
+  output-path:
+    description: File path to save the cf previews deploy JSON output
+    required: true
+
+outputs:
+  preview-url:
+    description: Primary preview URL returned by cf previews deploy
+    value: ${{ steps.deploy.outputs.preview-url }}
+
+runs:
+  using: composite
+  steps:
+    - name: Deploy preview
+      id: deploy
+      shell: bash
+      env:
+        WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.op-service-account-token }}
+        PR_NUMBER: ${{ inputs.pr-number }}
+        CF_CONFIG_DIR: ${{ inputs.cf-config-dir }}
+        ASSETS_DIR: ${{ inputs.assets-dir }}
+        CF_PREVIEW_OUTPUT_PATH: ${{ inputs.output-path }}
+      run: |
+        set -euo pipefail
+        : "${PR_NUMBER:?This workflow must run on pull_request events}"
+        : "${CF_CONFIG_DIR:?}"
+        : "${ASSETS_DIR:?}"
+        cd -- "$WORKING_DIRECTORY"
+
+        preview_name="pr${PR_NUMBER}"
+        assets_path=$(cd -- "$ASSETS_DIR" && pwd)
+        env_deploy="$(pwd)/.env.deploy"
+
+        (
+          cd -- "$CF_CONFIG_DIR"
+          op run --env-file="$env_deploy" -- pnpm exec cf previews deploy "$assets_path" \
+            --preview-name "$preview_name"
+        ) > "$CF_PREVIEW_OUTPUT_PATH"
+
+        preview_url=$(jq -er '.preview_urls[0]' "$CF_PREVIEW_OUTPUT_PATH")
+        echo "preview-url=$preview_url" >> "$GITHUB_OUTPUT"

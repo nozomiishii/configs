@@ -22,6 +22,7 @@ const ROOT_PAGES = [
   "lefthook",
   "oxfmt",
   "remark",
+  "storybook",
   "tsconfig",
   "...",
 ];

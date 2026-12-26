@@ -26,7 +26,7 @@
 </div>
 <br>
 
-commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 1 つのパッケージにまとめた設定集。
+commitlint・ESLint・lefthook・oxfmt・remark・Storybook・TypeScript・Vitest の共有設定を 1 つのパッケージにまとめた設定集。
 
 ## 含まれる設定
 
@@ -37,7 +37,19 @@ commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 
 | [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | なし（`mise` 等で導入） | [設定ルール](docs/lefthook.ja.md) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [フォーマッタ設定](docs/oxfmt.ja.md) |
 | [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark.ja.md) |
+| [Storybook](https://storybook.js.org) | `@nozomiishii/config/storybook/{main,preview,manager,vitest.setup}` | `storybook` | [Storybook・Vitest](docs/storybook.ja.md) |
 | [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](docs/tsconfig.ja.md) |
+| [Vitest](https://vitest.dev) | `@nozomiishii/config/vitest` | `vitest`・`@vitest/browser-playwright`・`playwright` | [Storybook・Vitest](docs/storybook.ja.md) |
+
+## 再利用ワークフロー
+
+Storybook の VRT と Cloudflare Workers 配信用の GitHub Actions reusable workflow も同梱しています（安定後に [nozomiishii/workflows](https://github.com/nozomiishii/workflows) へ切り出し予定）。
+
+| ワークフロー | 用途 |
+| --- | --- |
+| [.github/workflows/storybook-test.yaml](.github/workflows/storybook-test.yaml) | Vitest による全 story の VRT・A11y 検証と基準画像の自動 commit・push |
+| [.github/workflows/storybook-preview.yaml](.github/workflows/storybook-preview.yaml) | PR ごとの Storybook Preview 配信・Cloudflare Access 検証・PR コメント |
+| [.github/workflows/storybook-deploy.yaml](.github/workflows/storybook-deploy.yaml) | `main` マージ時の Storybook 本番配信・Cloudflare Access 検証 |
 
 ## AI で導入する
 

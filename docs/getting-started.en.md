@@ -17,11 +17,13 @@ Install `@nozomiishii/config` alongside only the CLI tools for the configs you u
 | lefthook | `lefthook` (`mise.toml` `[tools]`) | Run Git hooks automatically |
 | oxfmt | `oxfmt` (`devDependencies`) | Format code and config files |
 | remark | `remark-cli` (`devDependencies`) | Lint Markdown documents |
+| Storybook | `storybook` and framework package (e.g. `@storybook/tanstack-react`) (`devDependencies`) | Build a UI catalog with Storybook |
 | TSConfig | `typescript` (`devDependencies`) | Repository uses TypeScript |
+| Vitest (Storybook VRT) | `vitest`, `@vitest/browser-playwright`, `playwright` (`devDependencies`) | Run Storybook VRT & a11y checks |
 
 ```bash
 # Example: install all tools
-pnpm add -D @nozomiishii/config @commitlint/cli eslint oxfmt remark-cli typescript
+pnpm add -D @nozomiishii/config @commitlint/cli eslint oxfmt remark-cli storybook @storybook/tanstack-react typescript vitest @vitest/browser-playwright playwright
 mise use lefthook
 ```
 
@@ -57,6 +59,9 @@ Add only the scripts matching the tools you installed.
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
     "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
+    "storybook:build": "storybook build",
+    "storybook:dev": "storybook dev",
+    "test": "vitest",
     "tsc": "tsc"
   }
 }
@@ -82,9 +87,11 @@ lefthook install
 
 - If `lefthook` is installed, `mise run setup` (`lefthook install`) succeeds.
 - All enabled checks (`pnpm format`, `pnpm lint`, `pnpm lint:md`, `pnpm tsc`, `pnpm exec commitlint --last`) pass with zero errors.
+- If Storybook / Vitest is installed, `pnpm storybook:build` and `pnpm test --project storybook` succeed.
 
 ## Related Docs
 
 - [Package Design](/en/docs/package-design)
 - [ESLint](/en/docs/eslint)
+- [Storybook & Vitest](/en/docs/storybook)
 - [TSConfig](/en/docs/tsconfig)

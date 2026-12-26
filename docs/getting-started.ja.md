@@ -21,11 +21,13 @@ aliases:
 | lefthook | `lefthook`（`mise.toml` の `[tools]`） | Git hook を自動で動かしたい |
 | oxfmt | `oxfmt`（`devDependencies`） | コードや設定ファイルを整形したい |
 | remark | `remark-cli`（`devDependencies`） | Markdown の書式を検査したい |
+| Storybook | `storybook`・フレームワーク（例: `@storybook/tanstack-react`）（`devDependencies`） | UI カタログ・Storybook を使いたい |
 | TSConfig | `typescript`（`devDependencies`） | TypeScript を使っている |
+| Vitest（Storybook VRT） | `vitest`・`@vitest/browser-playwright`・`playwright`（`devDependencies`） | Storybook の VRT・A11y 自動テストを回したい |
 
 ```bash
 # 例: 全ツールを入れる場合
-pnpm add -D @nozomiishii/config @commitlint/cli eslint oxfmt remark-cli typescript
+pnpm add -D @nozomiishii/config @commitlint/cli eslint oxfmt remark-cli storybook @storybook/tanstack-react typescript vitest @vitest/browser-playwright playwright
 mise use lefthook
 ```
 
@@ -61,6 +63,9 @@ npx skills add nozomiishii/config --skill nozomiishii-config-setup -g
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
     "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
+    "storybook:build": "storybook build",
+    "storybook:dev": "storybook dev",
+    "test": "vitest",
     "tsc": "tsc"
   }
 }
@@ -86,9 +91,11 @@ lefthook install
 
 - `lefthook` を導入した場合は `mise run setup`（`lefthook install`）が成功している。
 - 導入したツールの検査コマンド（`pnpm format`・`pnpm lint`・`pnpm lint:md`・`pnpm tsc`・`pnpm exec commitlint --last`）がすべてエラーなく通っている。
+- Storybook / Vitest を導入した場合は `pnpm storybook:build` と `pnpm test --project storybook` が成功している。
 
 ## 関連ドキュメント
 
 - [パッケージ設計](/ja/docs/package-design)
 - [ESLint](/ja/docs/eslint)
+- [Storybook・Vitest](/ja/docs/storybook)
 - [TSConfig](/ja/docs/tsconfig)

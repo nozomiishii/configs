@@ -26,7 +26,7 @@ English | [日本語](./README.ja.md)
 </div>
 <br>
 
-Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeScript in a single package.
+Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, Storybook, TypeScript, and Vitest in a single package.
 
 ## Included Configs
 
@@ -37,7 +37,19 @@ Shared configurations for commitlint, ESLint, lefthook, oxfmt, remark, and TypeS
 | [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | None (install via `mise`, etc.) | [Rules & Fragments](docs/lefthook.en.md) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [Formatter config](docs/oxfmt.en.md) |
 | [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [Rules](docs/remark.en.md) |
+| [Storybook](https://storybook.js.org) | `@nozomiishii/config/storybook/{main,preview,manager,vitest.setup}` | `storybook` | [Storybook & Vitest](docs/storybook.en.md) |
 | [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [Preset Rationale](docs/tsconfig.en.md) |
+| [Vitest](https://vitest.dev) | `@nozomiishii/config/vitest` | `vitest`, `@vitest/browser-playwright`, `playwright` | [Storybook & Vitest](docs/storybook.en.md) |
+
+## Reusable Workflows
+
+GitHub Actions reusable workflows for Storybook VRT and Cloudflare Workers deployment are also included (planned to move to [nozomiishii/workflows](https://github.com/nozomiishii/workflows) once stabilized).
+
+| Workflow | Purpose |
+| --- | --- |
+| [.github/workflows/storybook-test.yaml](.github/workflows/storybook-test.yaml) | Run Storybook VRT & a11y checks via Vitest and auto-commit updated screenshots |
+| [.github/workflows/storybook-preview.yaml](.github/workflows/storybook-preview.yaml) | Deploy per-PR Storybook preview to Cloudflare Workers, verify Access, and comment URL |
+| [.github/workflows/storybook-deploy.yaml](.github/workflows/storybook-deploy.yaml) | Deploy production Storybook to Cloudflare Workers on `main` and verify Access |
 
 ## Quick Setup with AI
 

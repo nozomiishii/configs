@@ -1,6 +1,6 @@
 ---
 title: "概要"
-description: "commitlint・ESLint・lefthook・oxfmt・remark・TypeScript の共有設定を 1 つのパッケージにまとめた設定集。"
+description: "commitlint・ESLint・lefthook・oxfmt・remark・Storybook・TypeScript・Vitest の共有設定を 1 つのパッケージにまとめた設定集。"
 tags:
   - index
 aliases:
@@ -20,7 +20,19 @@ aliases:
 | [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | なし（`mise` 等で導入） | [設定ルール](/ja/docs/lefthook) |
 | [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [フォーマッタ設定](/ja/docs/oxfmt) |
 | [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](/ja/docs/remark) |
+| [Storybook](https://storybook.js.org) | `@nozomiishii/config/storybook/{main,preview,manager,vitest.setup}` | `storybook` | [Storybook・Vitest](/ja/docs/storybook) |
 | [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](/ja/docs/tsconfig) |
+| [Vitest](https://vitest.dev) | `@nozomiishii/config/vitest` | `vitest`・`@vitest/browser-playwright`・`playwright` | [Storybook・Vitest](/ja/docs/storybook) |
+
+## 再利用ワークフロー
+
+Storybook の VRT と Cloudflare Workers 配信用の GitHub Actions reusable workflow も同梱しています（安定後に [nozomiishii/workflows](https://github.com/nozomiishii/workflows) へ切り出し予定）。
+
+| ワークフロー | 用途 |
+| --- | --- |
+| [storybook-test.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-test.yaml) | Vitest による全 story の VRT・A11y 検証と基準画像の自動 commit・push |
+| [storybook-preview.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-preview.yaml) | PR ごとの Storybook Preview 配信・Cloudflare Access 検証・PR コメント |
+| [storybook-deploy.yaml](https://github.com/nozomiishii/config/blob/main/.github/workflows/storybook-deploy.yaml) | `main` マージ時の Storybook 本番配信・Cloudflare Access 検証 |
 
 ## 全体と運用
 
@@ -37,4 +49,5 @@ aliases:
 - [lefthook](/ja/docs/lefthook): 使えるフラグメント一覧、`extends` の落とし穴、共有方式の選定理由
 - [oxfmt](/ja/docs/oxfmt): 使い方、除外パターン、`package.json` の並び替え設定
 - [remark](/ja/docs/remark): `remark` を選んだ理由、7 ルールの内容と理由、無効化方法
+- [Storybook・Vitest](/ja/docs/storybook): subpath 一覧、設計のポイント、同梱 reusable workflow
 - [TSConfig](/ja/docs/tsconfig): 5 つのバリアントの選び方と各オプションの意図
