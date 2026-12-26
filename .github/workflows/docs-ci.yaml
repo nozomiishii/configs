@@ -1,0 +1,185 @@
+name: Docs CI
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  changes:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read # dorny/paths-filter で PR の変更ファイル一覧を取得するため
+    outputs:
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - name: Detect docs changes
+        id: filter
+        if: github.event_name == 'pull_request'
+        uses: dorny/paths-filter@ceb8a2b8f2d89434be7ff52d3de7ec3738c5cc9d # v4.0.3
+        with:
+          filters: |
+            docs:
+              - 'apps/docs/**'
+              - 'docs/**'
+              - '.github/actions/cloudflare-access-verify/**'
+              - '.github/workflows/docs-ci.yaml'
+              - '.github/workflows/docs-preview-cleanup.yaml'
+              - 'mise.toml'
+              - 'mise.lock'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+              - 'package.json'
+              - 'src/tsconfig/**'
+              - 'src/eslint/**'
+
+  docs:
+    needs: [changes]
+    if: github.event_name == 'workflow_dispatch' || needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # apps/docs/tsconfig.json が eslint.config.ts を含み ../../src/eslint を読むため先に生成する
+      - name: Generate ESLint types
+        run: pnpm run typegen
+
+      - name: Build docs
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      - name: Check generated route tree
+        run: git diff --exit-code apps/docs/src/routeTree.gen.ts
+
+      - name: Docs type check
+        run: pnpm --filter @nozomiishii/config-docs typecheck
+
+      - name: Dry-run Cloudflare deploy
+        run: pnpm --filter @nozomiishii/config-docs exec cf deploy --prebuilt --dry-run
+
+  preview:
+    needs: [changes, docs]
+    # 公開リポジトリのため fork PR では OP_SERVICE_ACCOUNT_TOKEN を使わないよう除外する
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+    outputs:
+      preview-url: ${{ steps.preview.outputs.preview-url }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # cf previews deploy --prebuilt が buildContext.isPreview === true を要求するため専用 env でビルドする
+      - name: Build docs for preview
+        env:
+          CLOUDFLARE_PREVIEW_BUILD: "true"
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      - name: Deploy preview
+        id: preview
+        working-directory: apps/docs
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          # Cloudflare ダッシュボードで PR タイトル・URL 表示が消えるため、環境変数名に PR_NUMBER を使わない
+          PREVIEW_NAME: pr${{ github.event.pull_request.number }}
+          CF_PREVIEW_OUTPUT_PATH: ${{ runner.temp }}/cf-docs-preview-output.json
+        run: |
+          op run --env-file=.env.deploy -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf previews deploy \
+            --prebuilt \
+            --preview-name="$PREVIEW_NAME" \
+            > "$CF_PREVIEW_OUTPUT_PATH"
+          urls=$(
+            jq -er '
+              [.preview_urls[], .deployment_urls[]]
+              | if length == 0 or any(type != "string" or (test("^https://[^\\r\\n]+\\z") | not))
+                then error("Expected non-empty HTTPS URL strings in preview_urls and deployment_urls")
+                else .[]
+                end
+            ' -- "$CF_PREVIEW_OUTPUT_PATH"
+          )
+          preview_url=$(jq -er '.preview_urls[0] | strings | select(test("^https://[^\\r\\n]+\\z"))' -- "$CF_PREVIEW_OUTPUT_PATH")
+          {
+            echo "preview-url=$preview_url"
+            echo "urls<<EOF"
+            echo "$urls"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Fail if the preview URLs are reachable without Access
+        uses: $/.github/actions/cloudflare-access-verify
+        with:
+          urls: ${{ steps.preview.outputs.urls }}
+
+  comment:
+    needs: [preview]
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read # actions/checkout で mise.toml を取得するため
+      pull-requests: write # gh pr comment で preview URL を PR に投稿するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ needs.preview.outputs.preview-url }}
+        run: 'gh pr comment "$PR_NUMBER" --body "📖 Docs Preview URL: $PREVIEW_URL"'
+
+  required:
+    # name 変更時は infra 側の required_status_checks も更新する
+    name: Docs CI / required
+    needs: [changes, docs, preview]
+    if: always()
+    runs-on: ubuntu-slim
+    timeout-minutes: 1
+    steps:
+      - name: Fail if any required job failed or was cancelled
+        if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1

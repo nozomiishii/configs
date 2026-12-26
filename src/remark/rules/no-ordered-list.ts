@@ -6,7 +6,7 @@ import { visit } from "unist-util-visit";
 export const noOrderedList = lintRule<Root>(
   {
     origin: "remark-lint:no-ordered-list",
-    url: "https://github.com/nozomiishii/config/blob/main/docs/remark-rules.md#no-ordered-list",
+    url: "https://github.com/nozomiishii/config/blob/main/docs/remark.ja.md#no-ordered-list",
   },
   (tree, file) => {
     visit(tree, "list", (node) => {

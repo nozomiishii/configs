@@ -1,4 +1,6 @@
 ---
+title: "commitlint"
+description: "GitHub の squash merge と Release Please 運用に合わせた commitlint の既定ルールと上書き方法です。"
 tags:
   - commitlint
 aliases:
@@ -7,9 +9,15 @@ aliases:
   - commit-message-ascii-only
 ---
 
-# commitlint のルール
-
 `@nozomiishii/config/commitlint` は `@commitlint/config-conventional` を土台に、GitHub の squash merge と Release Please 運用に合わせた 4 つのルールを加えています。
+
+## 設定ファイル
+
+`commitlint.config.ts` に次の 1 行を置きます。
+
+```ts
+export default { extends: ["@nozomiishii/config/commitlint"] };
+```
 
 ## 既定ルール一覧
 

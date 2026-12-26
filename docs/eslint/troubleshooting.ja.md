@@ -1,13 +1,14 @@
 ---
+title: "トラブルシューティング"
+description: "@nozomiishii/config/eslint で lint エラーが出たときの対応の順番と、よく出るルール別の直し方をまとめています。"
 tags:
   - eslint
   - troubleshooting
 aliases:
+  - ESLint トラブルシューティング
   - トラブルシューティング
   - lintエラー対応
 ---
-
-# ESLint トラブルシューティング
 
 `@nozomiishii/config/eslint` で lint エラーが出たときの対応の順番と、よく出るルール別の直し方をまとめています。
 

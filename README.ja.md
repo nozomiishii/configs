@@ -32,14 +32,14 @@ commitlint・ESLint・lefthook・oxfmt・remark・Storybook・TypeScript・Vites
 
 | ツール | 参照先 | 必要な peer 依存 | 補足 |
 | --- | --- | --- | --- |
-| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [ルール一覧](docs/commitlintのルール.md) |
-| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [トラブルシューティング](docs/eslint-トラブルシューティング.md) |
-| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | なし（`mise` 等で導入） | [設定ルール](docs/lefthookの設定ルール.md) |
-| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | フォーマッタ設定 |
-| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark-rules.md) |
-| [Storybook](https://storybook.js.org) | `@nozomiishii/config/storybook/{main,preview,manager,vitest.setup}` | `storybook` | [Storybook と VRT の設定](docs/storybookとVRTの設定.md) |
-| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](docs/tsconfigのプリセット選定理由.md) |
-| [Vitest](https://vitest.dev) | `@nozomiishii/config/vitest` | `vitest`・`@vitest/browser-playwright`・`playwright` | [Storybook と VRT の設定](docs/storybookとVRTの設定.md) |
+| [commitlint](https://commitlint.js.org) | `@nozomiishii/config/commitlint` | `@commitlint/cli` | [ルール一覧](docs/commitlint.ja.md) |
+| [ESLint](https://eslint.org/) | `@nozomiishii/config/eslint` | `eslint`・`typescript` | [Config Inspector](https://nozomiishii.github.io/config/eslint/) / [トラブルシューティング](docs/eslint/troubleshooting.ja.md) |
+| [lefthook](https://github.com/evilmartians/lefthook) | `node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml` | なし（`mise` 等で導入） | [設定ルール](docs/lefthook.ja.md) |
+| [oxfmt](https://oxc.rs/docs/guide/usage/formatter) | `@nozomiishii/config/oxfmt` | `oxfmt` | [フォーマッタ設定](docs/oxfmt.ja.md) |
+| [remark](https://remark.js.org) | `@nozomiishii/config/remark` | `remark-cli` | [ルール一覧](docs/remark.ja.md) |
+| [Storybook](https://storybook.js.org) | `@nozomiishii/config/storybook/{main,preview,manager,vitest.setup}` | `storybook` | [Storybook・Vitest](docs/storybook.ja.md) |
+| [TSConfig](https://www.typescriptlang.org/tsconfig) | `@nozomiishii/config/tsconfig` | `typescript` | [プリセット選定理由](docs/tsconfig.ja.md) |
+| [Vitest](https://vitest.dev) | `@nozomiishii/config/vitest` | `vitest`・`@vitest/browser-playwright`・`playwright` | [Storybook・Vitest](docs/storybook.ja.md) |
 
 ## 再利用ワークフロー
 
@@ -70,7 +70,7 @@ npx skills add nozomiishii/config --skill nozomiishii-config-setup -g
 
 ## ドキュメント
 
-パッケージ設計・リリース運用・各ツールのルール設計は [docs/README.md](docs/README.md) にまとめています。
+パッケージ設計・リリース運用・各ツールのルール設計は [docs/index.ja.md](docs/index.ja.md) にまとめています（英語: [docs/index.en.md](docs/index.en.md)）。
 
 ## ライセンス
 

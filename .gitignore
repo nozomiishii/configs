@@ -10,6 +10,7 @@ node_modules
 
 # env files
 .env*
+!.env.deploy
 !.env.example
 !.envrc
 
@@ -49,3 +50,8 @@ _site
 
 # Worktree
 .worktrees/
+
+# Docs build and cache
+.cloudflare
+apps/docs/.cloudflare
+apps/docs/.tanstack

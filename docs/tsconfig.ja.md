@@ -1,4 +1,6 @@
 ---
+title: "TSConfig"
+description: "src/tsconfig/ に置いている 5 つのプリセットの選び方と、各オプションの選定理由をまとめています。"
 tags:
   - typescript
   - tsconfig
@@ -7,17 +9,14 @@ aliases:
   - プリセットの選定理由
 ---
 
-# TSConfig のプリセット選定理由
-
 `src/tsconfig/` に置いている 5 つのプリセットの選び方と、各オプションをその値にした理由をまとめています。各オプションの 1 行説明は JSON ファイル内のコメントに書いています。
 
-```mermaid
-flowchart LR
-  base["tsconfig.json（base）"]
-  base --> tsc["/tsc（tsc で JS を出力）"]
-  base --> lib["/lib（.d.ts を配布）"]
-  base --> nextjs["/nextjs（Next.js）"]
-  base --> tanstack["/tanstack-start（TanStack Start）"]
+```text
+tsconfig.json（base）
+├─ /tsc             （tsc で JS を出力）
+├─ /lib             （.d.ts を配布）
+├─ /nextjs          （Next.js）
+└─ /tanstack-start  （TanStack Start）
 ```
 
 ## プリセットの選び方
@@ -29,6 +28,15 @@ flowchart LR
 | 型定義（`.d.ts`）を配布するライブラリ | `@nozomiishii/config/tsconfig/lib` | `declaration`・`isolatedDeclarations` を有効化、`allowJs: false` |
 | Next.js アプリ | `@nozomiishii/config/tsconfig/nextjs` | `jsx: "react-jsx"`、DOM 型、Next.js プラグインを追加 |
 | TanStack Start（Vite）アプリ | `@nozomiishii/config/tsconfig/tanstack-start` | `jsx: "react-jsx"`、DOM 型、`vite/client` 型を追加、`verbatimModuleSyntax: false` |
+
+```json
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@nozomiishii/config/tsconfig",
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist"]
+}
+```
 
 ## 全プリセットの共通前提
 

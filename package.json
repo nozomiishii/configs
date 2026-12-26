@@ -84,6 +84,7 @@
     "clean:all": "git clean -fdX",
     "clean:node": "npkill --delete-all --targets node_modules -y",
     "dev": "pnpm run typegen && eslint --inspect-config",
+    "docs:dev": "pnpm --filter @nozomiishii/config-docs dev",
     "eslint": "eslint --max-warnings=0",
     "format": "pnpm oxfmt --check .",
     "format:fix": "pnpm oxfmt .",

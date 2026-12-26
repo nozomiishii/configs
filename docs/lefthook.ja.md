@@ -1,4 +1,6 @@
 ---
+title: "lefthook"
+description: "dist/lefthook/ のフラグメント構成、extends の落とし穴、共有方式の選定理由をまとめています。"
 tags:
   - lefthook
   - git-hooks
@@ -7,11 +9,29 @@ aliases:
   - lefthookフラグメント
 ---
 
-# lefthook の設定ルール
-
 `@nozomiishii/config` の lefthook 設定（`dist/lefthook/`）は、4 つの小さなフックファイル（フラグメント）と、それらを全部まとめた `recommended.yaml` の 2 層で構成しています。全部まとめて取り込むことも、必要なフックだけ個別に選ぶこともできます。
 
 各フックは利用側の `node_modules/.bin/` にある CLI を直接呼び出すため、使うフックに対応する CLI を `devDependencies` に入れておきます。
+
+## 基本設定
+
+```yaml
+assert_lefthook_installed: true
+
+extends:
+  - node_modules/@nozomiishii/config/dist/lefthook/recommended.yaml
+
+pre-commit:
+  parallel: true
+  jobs:
+    - name: format
+      run: pnpm format
+
+pre-push:
+  jobs:
+    - name: lint
+      run: pnpm lint
+```
 
 ## 使えるフラグメント一覧
 

@@ -1,4 +1,6 @@
 ---
+title: "パッケージ設計"
+description: "8 ツールの共有設定を 1 パッケージにまとめた理由、peerDependenciesMeta、src/ と dist/ の分離方針をまとめています。"
 tags:
   - architecture
   - package
@@ -8,8 +10,6 @@ aliases:
   - peerDependenciesMeta
   - tsdown
 ---
-
-# パッケージ設計
 
 8 ツール（commitlint・ESLint・lefthook・oxfmt・remark・Storybook・TSConfig・Vitest）の共有設定を、1 つの npm パッケージ `@nozomiishii/config` にまとめて配っています。必要な設定だけを subpath で読み込める形です。
 
@@ -26,7 +26,10 @@ aliases:
 │   └─ tsconfig/    ─┘
 ├─ dist/                         ← npm 公開対象（ビルド済み設定）
 ├─ skills/                       ← npm 公開対象（AI エージェント向け導入スキル）
-└─ .github/workflows/            ← 開発用 CI および VRT・Storybook 配信用の reusable workflow
+├─ docs/                         ← ドキュメント本体（Markdown のみ、npm には含めない）
+├─ apps/docs/                    ← ドキュメントサイト（Fumadocs + TanStack Start、npm には含めない）
+├─ .github/workflows/            ← 開発用 CI および VRT・Storybook 配信用の reusable workflow（npm には含めない）
+└─ ルートの設定ファイル           ← このリポジトリの開発専用（npm には含めない）
 ```
 
 ## 設計のポイント
@@ -39,7 +42,7 @@ aliases:
 - 配布物は `dist/` と `skills/` だけに絞る
   - `package.json` の `"files": ["dist", "skills"]` で、npm に入るファイルをビルド済み設定（`dist/`）と Agent Skill（`skills/`）に限定しています。
   - `.ts` は利用側がそのまま `import` できるよう `tsdown` で `.js` + `.d.ts` に変換し、変換不要な `.yaml` / `.json` はそのまま `dist/` へコピーします。
-- 初期導入は専用 CLI を作らず [導入スキル（nozomiishii-config-setup）](../skills/nozomiishii-config-setup/SKILL.md) に任せる
+- 初期導入は専用 CLI を作らず [導入スキル（nozomiishii-config-setup）](https://github.com/nozomiishii/config/blob/main/skills/nozomiishii-config-setup/SKILL.md) に任せる
   - テンプレート生成 CLI を持たずに保守コストを抑え、利用側リポジトリの構成に合わせて AI が設定ファイルを置ける形にしています。
 
 ## 見送った案

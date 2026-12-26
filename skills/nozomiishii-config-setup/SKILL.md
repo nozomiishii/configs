@@ -57,7 +57,7 @@ export default defineConfig([...node({ typescript: { tsconfigRootDir: import.met
 
 ### `lefthook.yaml`
 
-`recommended.yaml` は `commitlint` と `remark` を動かすため、`@commitlint/cli` と `remark-cli` も一緒に導入する。`format` / `lint` ジョブは `oxfmt` / `eslint` を入れた場合だけ書く。一部のフックだけ使いたいときは `node_modules/@nozomiishii/config/dist/lefthook/hooks/` 配下（`commit-msg/commitlint.yaml`・`post-merge/update-node-modules.yaml`・`pre-commit/remark.yaml`・`pre-commit/yaml.yaml`）を個別に指定する（`recommended.yaml` との併用は不可。詳細は [lefthook の設定ルール](https://github.com/nozomiishii/config/blob/main/docs/lefthook%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%83%AB%E3%83%BC%E3%83%AB.md)）。
+`recommended.yaml` は `commitlint` と `remark` を動かすため、`@commitlint/cli` と `remark-cli` も一緒に導入する。`format` / `lint` ジョブは `oxfmt` / `eslint` を入れた場合だけ書く。一部のフックだけ使いたいときは `node_modules/@nozomiishii/config/dist/lefthook/hooks/` 配下（`commit-msg/commitlint.yaml`・`post-merge/update-node-modules.yaml`・`pre-commit/remark.yaml`・`pre-commit/yaml.yaml`）を個別に指定する（`recommended.yaml` との併用は不可。詳細は [lefthook の設定ルール](https://github.com/nozomiishii/config/blob/main/docs/lefthook.ja.md)）。
 
 ```yaml
 assert_lefthook_installed: true
@@ -104,7 +104,7 @@ export { default } from "@nozomiishii/config/remark";
 
 ### `tsconfig.json`
 
-プロジェクト構成に合うバリアントを選ぶ（詳細は [TSConfig のプリセット選定理由](https://github.com/nozomiishii/config/blob/main/docs/tsconfig%E3%81%AE%E3%83%97%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%E9%81%B8%E5%AE%9A%E7%90%86%E7%94%B1.md)）。
+プロジェクト構成に合うバリアントを選ぶ（詳細は [TSConfig のプリセット選定理由](https://github.com/nozomiishii/config/blob/main/docs/tsconfig.ja.md)）。
 
 - `@nozomiishii/config/tsconfig`（バンドラ前提・型チェック専用）
 - `@nozomiishii/config/tsconfig/tsc`（`tsc` で JS 出力）
@@ -123,7 +123,7 @@ export { default } from "@nozomiishii/config/remark";
 
 ### `.storybook/main.ts`・`.storybook/preview.tsx`・`.storybook/manager.ts`
 
-公式の `defineMain`・`definePreview`・`addons.setConfig` を使い、ベース設定を展開してプロジェクト固有の設定だけを足す（詳細は [Storybook と VRT の設定](https://github.com/nozomiishii/config/blob/main/docs/storybook%E3%81%A8VRT%E3%81%AE%E8%A8%AD%E5%AE%9A.md)）。
+公式の `defineMain`・`definePreview`・`addons.setConfig` を使い、ベース設定を展開してプロジェクト固有の設定だけを足す（詳細は [Storybook と VRT の設定](https://github.com/nozomiishii/config/blob/main/docs/storybook.ja.md)）。
 
 - 同梱アドオン内部の bare specifier 解決のため、利用側の `pnpm-workspace.yaml` に `publicHoistPattern: ["*storybook*"]` を追加する。
 - `basePreview.parameters` を上書きするときは `parameters: { ...basePreview.parameters, ... }` と展開し、`a11y.test: "error"` などが消えないようにする。
@@ -215,7 +215,7 @@ export default defineConfig({
 }
 ```
 
-`.remarkignore` を使う場合やルートに `.gitignore` が無い場合は `--ignore-path .gitignore` を外す。`.remarkignore` を使うときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移す。詳細は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark%E3%81%AE%E9%99%A4%E5%A4%96%E8%A8%AD%E5%AE%9A.md) を参照する。
+`.remarkignore` を使う場合やルートに `.gitignore` が無い場合は `--ignore-path .gitignore` を外す。`.remarkignore` を使うときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移す。詳細は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark.ja.md) を参照する。
 
 ## `mise.toml` にセットアップタスクを足す
 
