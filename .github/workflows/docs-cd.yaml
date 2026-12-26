@@ -1,0 +1,67 @@
+name: Docs CD
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "apps/docs/**"
+      - "docs/**"
+      - ".github/workflows/docs-cd.yaml"
+      - "mise.toml"
+      - "mise.lock"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - "package.json"
+      - "src/tsconfig/**"
+
+permissions: {}
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+concurrency:
+  group: docs-cd
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Build docs
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      - name: Deploy production
+        working-directory: apps/docs
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        run: |
+          set -euo pipefail
+          tag=$(git rev-parse --short HEAD)
+          # Version History の message はリンクにならないので、コピーして開ける PR の URL にする
+          message=$(git log -1 --format=%s | sed -E "s|\\(#([0-9]+)\\)\$|(https://github.com/${GITHUB_REPOSITORY}/pull/\\1)|")
+          op run --env-file=.env.deploy -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf deploy \
+            --prebuilt \
+            --tag="$tag" \
+            --message="$message"
