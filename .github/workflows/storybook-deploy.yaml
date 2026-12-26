@@ -102,15 +102,29 @@ jobs:
         run: pnpm storybook:build
 
       - name: Deploy production
-        uses: $/.github/actions/cloudflare-deploy-production
-        with:
-          working-directory: ${{ inputs.working-directory }}
-          cf-config-dir: ${{ inputs.cf-config-dir }}
-          assets-dir: ${{ inputs.assets-dir }}
-          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CF_CONFIG_DIR: ${{ inputs.cf-config-dir }}
+          ASSETS_DIR: ${{ inputs.assets-dir }}
+        run: |
+          set -euo pipefail
+          # Bash 5.2 以下は cd -- "" が 0 終了するため空入力を防ぐ
+          : "${CF_CONFIG_DIR:?}"
+          : "${ASSETS_DIR:?}"
+          assets_path=$(cd -- "$ASSETS_DIR" && pwd)
+          env_deploy="$(pwd)/.env.deploy"
+          tag=$(git rev-parse --short HEAD)
+          # Version History の message はリンクにならないので、コピーして開ける PR の URL にする
+          message=$(git log -1 --format=%s | sed -E "s|\\(#([0-9]+)\\)\$|(https://github.com/${GITHUB_REPOSITORY}/pull/\\1)|")
+
+          (
+            cd -- "$CF_CONFIG_DIR"
+            op run --env-file="$env_deploy" -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf deploy "$assets_path" \
+              --tag "$tag" \
+              --message="$message"
+          )
 
       - name: Fail if the deployed URL is reachable without Access
-        uses: $/.github/actions/cloudflare-verify-access
+        uses: $/.github/actions/cloudflare-access-verify
         with:
-          mode: url
-          url: ${{ inputs.verify-url }}
+          urls: ${{ inputs.verify-url }}
