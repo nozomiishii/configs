@@ -37,6 +37,10 @@ Markdown の文書ルール検査には、`@nozomiishii/config/remark`（remark 
 - ルートの設定ファイル 1 箇所で「このファイルだけ例外」と一覧管理はできません。サブフォルダの `.remarkrc.js` は親の設定を自動継承しないため、ベースプリセットをもう一度読み込んで上書きします。
 - `remark-lint` には自動修正（`--fix`）が無いため、違反は手動またはエージェントで直します。
 - 共通 CI から `--no-config --use` で実行する場合はリポジトリ内の `.remarkrc.js` が読まれないため、`<!--lint disable ...-->` だけが例外として効きます。
+- `remark-cli`（`unified-engine`）は既定では `node_modules` と `.remarkignore` しか除外せず `.gitignore` や `.git` を読まないため、ローカルの `package.json` では `--ignore-path .gitignore --ignore-pattern .git` を指定します。
+  - 実行ディレクトリに `.gitignore` が無いと `--silently-ignore` 付きでも `Cannot find file` で終了するため、ルートに `.gitignore` がある前提で指定します。
+  - `--ignore-path` で読まれるのはルートの `.gitignore` だけで、サブディレクトリの `.gitignore` は読まれません。
+- `--ignore-path` を指定すると `.remarkignore` の自動探索が止まるため、`.remarkignore` を使うリポジトリでは `--ignore-path .gitignore` を外し、除外したい `.gitignore` のパターンも `.remarkignore` へ書きます（`.git` を書かないなら `--ignore-pattern .git` は残します）。`hooks/pre-commit/remark.yaml` もステージ済みファイルのみを対象とし `.remarkignore` を活かすため `--ignore-path` は付けていません。
 
 ## 見直しのタイミング
 

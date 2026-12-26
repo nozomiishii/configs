@@ -133,11 +133,15 @@ export { default } from "@nozomiishii/config/remark";
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "tsc": "tsc"
   }
 }
 ```
+
+- ルートに `.gitignore` が無い場合は `remark` スクリプトから `--ignore-path .gitignore` を外す（無いと `--silently-ignore` 付きでも `Cannot find file` で終了する）。
+- サブディレクトリの `.gitignore` は読まれないため、monorepo などで子パッケージ側の除外が必要ならルートへ寄せるか `--ignore-pattern` を足す。
+- リポジトリ側で `.remarkignore` を使う場合は、`remark` スクリプトから `--ignore-path .gitignore` を外し（`--ignore-path` を指定すると `.remarkignore` の自動探索が止まるため）、除外したい `.gitignore` のパターンも `.remarkignore` へ書く。`.git` を含めないなら `--ignore-pattern .git` は残す。
 
 ## `mise.toml` にセットアップタスクを足す
 
