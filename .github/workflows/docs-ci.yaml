@@ -37,9 +37,7 @@ jobs:
             docs:
               - 'apps/docs/**'
               - 'docs/**'
-              - '.github/actions/cloudflare-deploy-preview/**'
               - '.github/actions/cloudflare-verify-access/**'
-              - '.github/actions/cloudflare-delete-preview/**'
               - '.github/workflows/docs-ci.yaml'
               - '.github/workflows/docs-preview-cleanup.yaml'
               - 'mise.toml'
@@ -117,14 +115,19 @@ jobs:
 
       - name: Deploy preview
         id: preview
-        uses: $/.github/actions/cloudflare-deploy-preview
-        with:
-          working-directory: apps/docs
-          cf-config-dir: .
-          prebuilt: "true"
-          pr-number: ${{ github.event.pull_request.number }}
-          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          output-path: ${{ runner.temp }}/cf-docs-preview-output.json
+        working-directory: apps/docs
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          # Cloudflare ダッシュボードで PR タイトル・URL 表示が消えるため、環境変数名に PR_NUMBER を使わない
+          PREVIEW_NAME: pr${{ github.event.pull_request.number }}
+          CF_PREVIEW_OUTPUT_PATH: ${{ runner.temp }}/cf-docs-preview-output.json
+        run: |
+          op run --env-file=.env.deploy -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf previews deploy \
+            --prebuilt \
+            --preview-name="$PREVIEW_NAME" \
+            > "$CF_PREVIEW_OUTPUT_PATH"
+          preview_url=$(jq -er '.preview_urls[0] | strings | select(test("^https://[^\\r\\n]+\\z"))' -- "$CF_PREVIEW_OUTPUT_PATH")
+          echo "preview-url=$preview_url" >> "$GITHUB_OUTPUT"
 
       - name: Fail if the preview URLs are reachable without Access
         uses: $/.github/actions/cloudflare-verify-access

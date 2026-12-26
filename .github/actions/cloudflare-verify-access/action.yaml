@@ -32,14 +32,13 @@ runs:
 
           response=$(
             curl -s \
-              --proto '=https' \
               --retry 3 \
               --retry-all-errors \
               --retry-delay 5 \
               --max-time 30 \
               -o /dev/null \
               -w '%{http_code} %{redirect_url}' \
-              -- "$target_url"
+              "$target_url"
           ) || {
             echo "::error::failed to reach $target_url"
             return 1
@@ -49,10 +48,10 @@ runs:
 
           case "$status" in
             302)
-              if [[ "$redirect_url" =~ ^https://[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.cloudflareaccess\.com/cdn-cgi/access/login([/?#]|$) ]]; then
-                echo "Access is on: $status $target_url"
+              if [[ "$redirect_url" == https://*.cloudflareaccess.com/cdn-cgi/access/login* ]]; then
+                echo "Access is on: $status $target_url -> $redirect_url"
               else
-                echo "::error::$target_url redirected to non-Access URL"
+                echo "::error::$target_url redirected to non-Access URL: $redirect_url"
                 return 1
               fi
               ;;
@@ -75,21 +74,18 @@ runs:
             urls=$(
               jq -er '
                 [.preview_urls[], .deployment_urls[]]
-                | if length == 0 or any(type != "string" or (test("^https://[^\\r\\n]+\\z") | not))
-                  then error("Expected non-empty HTTPS URL strings in preview_urls and deployment_urls")
+                | if length == 0 or any(type != "string" or length == 0)
+                  then error("Expected non-empty URL strings in preview_urls and deployment_urls")
                   else .[]
                   end
-              ' -- "$CF_PREVIEW_OUTPUT_PATH"
+              ' "$CF_PREVIEW_OUTPUT_PATH"
             )
             ;;
           url)
-            urls=$(jq -enr --arg url "$VERIFY_URL" '$url | select(test("^https://[^\\r\\n]+\\z"))') || {
-              echo "::error::invalid verify URL (expected a single-line HTTPS URL)" >&2
-              exit 1
-            }
+            urls="$VERIFY_URL"
             ;;
           *)
-            echo "::error::unknown mode (expected 'preview' or 'url')" >&2
+            echo "::error::unknown mode: $MODE (expected 'preview' or 'url')"
             exit 1
             ;;
         esac

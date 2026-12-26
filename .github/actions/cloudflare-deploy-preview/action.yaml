@@ -1,5 +1,5 @@
-name: Deploy Cloudflare Workers preview
-description: Deploy a Cloudflare Workers PR preview (prebuilt Build Output or static assets) using cf CLI and 1Password.
+name: Deploy Cloudflare Workers preview assets
+description: Deploy built static assets to a Cloudflare Workers PR preview using cf CLI and 1Password.
 
 inputs:
   working-directory:
@@ -11,13 +11,9 @@ inputs:
     required: false
     default: ".storybook"
   assets-dir:
-    description: Directory of built static assets relative to working-directory (used when prebuilt is "false")
+    description: Directory of built static assets relative to working-directory
     required: false
     default: "storybook-static"
-  prebuilt:
-    description: Deploy existing Preview Build Output (--prebuilt) instead of an assets-only directory
-    required: false
-    default: "false"
   pr-number:
     description: Pull request number
     required: true
@@ -42,55 +38,26 @@ runs:
       env:
         WORKING_DIRECTORY: ${{ inputs.working-directory }}
         OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.op-service-account-token }}
-        # Cloudflare ダッシュボードで PR タイトル・URL 表示が消えるため、環境変数名に PR_NUMBER を使わない
-        PREVIEW_PR_NUMBER: ${{ inputs.pr-number }}
+        PR_NUMBER: ${{ inputs.pr-number }}
         CF_CONFIG_DIR: ${{ inputs.cf-config-dir }}
         ASSETS_DIR: ${{ inputs.assets-dir }}
-        PREBUILT: ${{ inputs.prebuilt }}
         CF_PREVIEW_OUTPUT_PATH: ${{ inputs.output-path }}
       run: |
         set -euo pipefail
-        # Bash 5.2 以下は cd -- "" が 0 終了するため空入力を防ぐ
-        : "${WORKING_DIRECTORY:?}"
+        : "${PR_NUMBER:?This workflow must run on pull_request events}"
         : "${CF_CONFIG_DIR:?}"
-        : "${PREVIEW_PR_NUMBER:?This workflow must run on pull_request events}"
-        # cleanup 側と同じ形式に揃え、削除できない preview を作らないようにする
-        if [[ ! "$PREVIEW_PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
-          echo "::error::invalid PR number (must be a positive integer)" >&2
-          exit 1
-        fi
-        case "$CF_PREVIEW_OUTPUT_PATH" in
-          "" | /*) ;;
-          *) CF_PREVIEW_OUTPUT_PATH="$(pwd)/$CF_PREVIEW_OUTPUT_PATH" ;;
-        esac
+        : "${ASSETS_DIR:?}"
         cd -- "$WORKING_DIRECTORY"
 
-        preview_name="pr${PREVIEW_PR_NUMBER}"
+        preview_name="pr${PR_NUMBER}"
+        assets_path=$(cd -- "$ASSETS_DIR" && pwd)
         env_deploy="$(pwd)/.env.deploy"
 
-        case "$PREBUILT" in
-          true)
-            (
-              cd -- "$CF_CONFIG_DIR"
-              op run --env-file="$env_deploy" -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf previews deploy \
-                --prebuilt \
-                --preview-name "$preview_name"
-            ) > "$CF_PREVIEW_OUTPUT_PATH"
-            ;;
-          false)
-            : "${ASSETS_DIR:?}"
-            assets_path=$(cd -- "$ASSETS_DIR" && pwd)
-            (
-              cd -- "$CF_CONFIG_DIR"
-              op run --env-file="$env_deploy" -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf previews deploy "$assets_path" \
-                --preview-name "$preview_name"
-            ) > "$CF_PREVIEW_OUTPUT_PATH"
-            ;;
-          *)
-            echo "::error::invalid prebuilt value (expected 'true' or 'false')" >&2
-            exit 1
-            ;;
-        esac
+        (
+          cd -- "$CF_CONFIG_DIR"
+          op run --env-file="$env_deploy" -- pnpm exec cf previews deploy "$assets_path" \
+            --preview-name "$preview_name"
+        ) > "$CF_PREVIEW_OUTPUT_PATH"
 
-        preview_url=$(jq -er '.preview_urls[0] | strings | select(test("^https://[^\\r\\n]+\\z"))' -- "$CF_PREVIEW_OUTPUT_PATH")
+        preview_url=$(jq -er '.preview_urls[0]' "$CF_PREVIEW_OUTPUT_PATH")
         echo "preview-url=$preview_url" >> "$GITHUB_OUTPUT"

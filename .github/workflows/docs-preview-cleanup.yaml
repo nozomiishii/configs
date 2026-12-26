@@ -46,9 +46,19 @@ jobs:
         run: pnpm install
 
       - name: Delete preview of closed PR
-        uses: $/.github/actions/cloudflare-delete-preview
-        with:
-          working-directory: apps/docs
-          worker: config-docs
-          pr-number: ${{ inputs.pr_number || github.event.pull_request.number }}
-          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+        working-directory: apps/docs
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CLOSED_PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+        run: |
+          # 下の || true で空入力エラーが握りつぶされるのを防ぐ
+          : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
+          if [[ ! "$CLOSED_PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::invalid PR number (must be a positive integer)" >&2
+            exit 1
+          fi
+          # preview 未作成の PR でも止まらないよう、削除時の失敗は無視する
+          op run --env-file=.env.deploy -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf previews delete \
+            "pr${CLOSED_PR_NUMBER}" \
+            --worker=config-docs \
+            --force < /dev/null || true
