@@ -16,8 +16,8 @@ export const basePreview = {
   addons: [addonA11y(), addonDocs(), storybookAddonPseudoStates()],
 
   beforeAll: () => {
-    // VRT のスナップショットで日時が揺れないように現在時刻を固定する
-    MockDate.set("2025-01-01T00:00:00.000Z");
+    // VRT のスナップショットで日時が揺れないように現在時刻を固定する（UTC/JST で同日かつダミーと一目で分かる基準日）
+    MockDate.set("2000-01-01T00:00:00.000Z");
 
     return () => {
       MockDate.reset();
