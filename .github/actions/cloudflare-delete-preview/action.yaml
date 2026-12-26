@@ -28,10 +28,10 @@ runs:
         OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.op-service-account-token }}
       run: |
         set -euo pipefail
+        # 下の || true と Bash 5.2 以下の cd -- "" がエラーを握りつぶすのを防ぐ
         : "${WORKING_DIRECTORY:?}"
         : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
         : "${WORKER_NAME:?}"
-        : "${CLOSED_PR_NUMBER:?}"
 
         if [[ ! "$CLOSED_PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
           echo "::error::invalid PR number (must be a positive integer)" >&2

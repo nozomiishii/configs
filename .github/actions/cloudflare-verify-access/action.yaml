@@ -72,7 +72,6 @@ runs:
 
         case "$MODE" in
           preview)
-            : "${CF_PREVIEW_OUTPUT_PATH:?}"
             urls=$(
               jq -er '
                 [.preview_urls[], .deployment_urls[]]
@@ -84,7 +83,6 @@ runs:
             )
             ;;
           url)
-            : "${VERIFY_URL:?}"
             urls=$(jq -enr --arg url "$VERIFY_URL" '$url | select(test("^https://[^\\r\\n]+\\z"))') || {
               echo "::error::invalid verify URL (expected a single-line HTTPS URL)" >&2
               exit 1

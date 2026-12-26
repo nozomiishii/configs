@@ -50,17 +50,17 @@ runs:
         CF_PREVIEW_OUTPUT_PATH: ${{ inputs.output-path }}
       run: |
         set -euo pipefail
+        # Bash 5.2 以下は cd -- "" が 0 終了するため空入力を防ぐ
         : "${WORKING_DIRECTORY:?}"
-        : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
-        : "${PREVIEW_PR_NUMBER:?This workflow must run on pull_request events}"
         : "${CF_CONFIG_DIR:?}"
-        : "${CF_PREVIEW_OUTPUT_PATH:?}"
+        : "${PREVIEW_PR_NUMBER:?This workflow must run on pull_request events}"
+        # cleanup 側と同じ形式に揃え、削除できない preview を作らないようにする
         if [[ ! "$PREVIEW_PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
           echo "::error::invalid PR number (must be a positive integer)" >&2
           exit 1
         fi
         case "$CF_PREVIEW_OUTPUT_PATH" in
-          /*) ;;
+          "" | /*) ;;
           *) CF_PREVIEW_OUTPUT_PATH="$(pwd)/$CF_PREVIEW_OUTPUT_PATH" ;;
         esac
         cd -- "$WORKING_DIRECTORY"
