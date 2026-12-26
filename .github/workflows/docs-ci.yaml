@@ -38,6 +38,7 @@ jobs:
               - 'apps/docs/**'
               - 'docs/**'
               - '.github/actions/cloudflare-access-verify/**'
+              - '.github/workflows/docs-cd.yaml'
               - '.github/workflows/docs-ci.yaml'
               - '.github/workflows/docs-preview-cleanup.yaml'
               - 'mise.toml'
