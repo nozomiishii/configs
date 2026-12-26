@@ -21,7 +21,7 @@ Rather than hiding configuration behind custom wrappers, consumers spread and ex
 | `@nozomiishii/config/storybook/preview` | `.storybook/preview.tsx` | Three shared addons, fixed clock via `MockDate`, `a11y.test: "error"`, `controls` / `docs` / `layout` defaults |
 | `@nozomiishii/config/storybook/manager` | `.storybook/manager.ts` | `sidebar.showRoots: true`, light base theme (set `brandTitle` / `brandImage` per app) |
 | `@nozomiishii/config/storybook/vitest.setup` | `.storybook/vitest.setup.ts` | Skip screenshots on failure, `blur()` before capture, run `toMatchScreenshot` (imported from consumer `.storybook/vitest.setup.ts`) |
-| `@nozomiishii/config/vitest` | `vitest.config.ts` | `storybookProject` (`storybookTest`, viewport `1920x1200`, `threshold: 0.2`, `-screenshots/` path resolution) |
+| `@nozomiishii/config/vitest` | `vitest.config.ts` | `storybookProject` (`storybookTest`, `test.api.allowWrite: true`, viewport `1920x1200`, `threshold: 0.2`, `-screenshots/` path resolution) |
 
 ## Key Design Decisions
 
@@ -34,12 +34,17 @@ Rather than hiding configuration behind custom wrappers, consumers spread and ex
 - Watch out for shallow spreads and array merging when extending `basePreview` or `storybookProject`
   - Spread nested objects like `definePreview({ ...basePreview, parameters: { ...basePreview.parameters, ... } })` so defaults such as `a11y.test: "error"` are preserved.
   - `mergeConfig` concatenates arrays, so override `test.browser.instances` with object spread instead of `mergeConfig`.
+- Include `Renderer & { csf4: true }` in the `satisfies` clause of `basePreview`
+  - In Storybook 11, `ProjectAnnotations` enables `parameters` type checking and literal inference only when `TRenderer["csf4"] extends true`.
+  - Using `Renderer` alone widens `layout`, `a11y.test`, `docs.toc`, and `docs.canvas.sourceState` to `string` or `boolean`, causing type errors in consumer `definePreview({ ...basePreview })` calls.
 - Default `a11y.test` to `"error"`
   - Integrating `@storybook/addon-a11y` with `@storybook/addon-vitest` catches `axe-core` violations across every story without writing separate test files.
   - Override individual stories that need exceptions with `parameters: { a11y: { test: "todo" } }`.
 - Keep `@vitest/browser-playwright` as a consumer `peerDependency`
   - `@vitest/browser-playwright` requires an exact patch-version match with `vitest`, so consumers pin both together.
   - Passing `storybookProject({ provider: playwright })` from the consumer shares the `1920x1200` viewport config without coupling versions.
+- Explicitly set `test.api.allowWrite: true` in `storybookProject`
+  - Starting in `@storybook/addon-vitest` 11.1, `allowWrite` is overridden to `false` by default, preventing Vitest 5 `toMatchScreenshot` from saving baseline screenshots unless explicitly enabled.
 - Store baseline screenshots in `-screenshots/`
   - The leading `-` keeps stories placed under `src/routes/` excluded from TanStack Router route discovery.
 
