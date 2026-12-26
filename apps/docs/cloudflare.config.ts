@@ -10,7 +10,8 @@ export default defineConfig({
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./src/server.ts",
     name: "config-docs",
-    previewUrls: false,
+    // workersDev: false のまま PR preview URL を発行するため明示的に有効化する（Access で保護済み）
+    previewUrls: true,
     workersDev: false,
   },
 });

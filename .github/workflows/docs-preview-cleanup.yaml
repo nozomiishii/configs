@@ -1,0 +1,52 @@
+name: Docs Preview Cleanup
+
+on:
+  pull_request:
+    types:
+      - closed
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "削除する preview の PR 番号"
+        required: true
+        type: string
+
+permissions: {}
+
+env:
+  CF_SEND_TELEMETRY: "false"
+
+concurrency:
+  group: ${{ github.workflow }}-${{ inputs.pr_number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  cleanup:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      - name: Delete preview of closed PR
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          CLOSED_PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
+        run: bash .github/scripts/cloudflare/cleanup-previews.sh

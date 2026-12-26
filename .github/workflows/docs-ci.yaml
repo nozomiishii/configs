@@ -8,6 +8,9 @@ on:
 
 permissions: {}
 
+env:
+  CF_SEND_TELEMETRY: "false"
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -34,7 +37,9 @@ jobs:
             docs:
               - 'apps/docs/**'
               - 'docs/**'
+              - '.github/scripts/**'
               - '.github/workflows/docs-ci.yaml'
+              - '.github/workflows/docs-preview-cleanup.yaml'
               - 'mise.toml'
               - 'mise.lock'
               - 'pnpm-lock.yaml'
@@ -77,14 +82,79 @@ jobs:
         run: pnpm --filter @nozomiishii/config-docs typecheck
 
       - name: Dry-run Cloudflare deploy
-        env:
-          CF_SEND_TELEMETRY: "false"
         run: pnpm --filter @nozomiishii/config-docs exec cf deploy --prebuilt --dry-run
+
+  preview:
+    needs: [changes, docs]
+    # 公開リポジトリのため fork PR では OP_SERVICE_ACCOUNT_TOKEN を使わないよう除外する
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.changes.outputs.docs == 'true'
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    permissions:
+      contents: read # actions/checkout でリポジトリのコードを取得するため
+    outputs:
+      preview-url: ${{ steps.preview.outputs.preview-url }}
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Install dependencies
+        run: pnpm install
+
+      # cf previews deploy --prebuilt が buildContext.isPreview === true を要求するため専用 env でビルドする
+      - name: Build docs for preview
+        env:
+          CLOUDFLARE_PREVIEW_BUILD: "true"
+        run: pnpm --filter @nozomiishii/config-docs build
+
+      # Cloudflare ダッシュボードで PR タイトル・URL 表示が消えるため PR_NUMBER は渡さない
+      - name: Deploy preview
+        id: preview
+        env:
+          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          PREVIEW_NAME: pr${{ github.event.pull_request.number }}
+          CF_PREVIEW_OUTPUT_PATH: ${{ runner.temp }}/cf-docs-preview-output.json
+        run: bash .github/scripts/cloudflare/deploy-preview.sh
+
+      - name: Fail if the preview URLs are reachable without Access
+        env:
+          CF_PREVIEW_OUTPUT_PATH: ${{ runner.temp }}/cf-docs-preview-output.json
+        run: bash .github/scripts/cloudflare/verify-access.sh
+
+  comment:
+    needs: [preview]
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read # actions/checkout で mise.toml を取得するため
+      pull-requests: write # gh pr comment で preview URL を PR に投稿するため
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup mise
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ needs.preview.outputs.preview-url }}
+        run: 'gh pr comment "$PR_NUMBER" --body "📖 Docs Preview URL: $PREVIEW_URL"'
 
   required:
     # name 変更時は infra 側の required_status_checks も更新する
     name: Docs CI / required
-    needs: [changes, docs]
+    needs: [changes, docs, preview]
     if: always()
     runs-on: ubuntu-slim
     timeout-minutes: 1
