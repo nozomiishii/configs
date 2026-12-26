@@ -1,10 +1,12 @@
+import type { ThemeVarsPartial } from "storybook/theming";
+
 /**
 Storybook の manager.ts 用ベーステーマ設定。
 */
 export const baseManagerTheme = {
-  base: "light" as const,
-  brandTarget: "_self" as const,
-};
+  base: "light",
+  brandTarget: "_self",
+} satisfies ThemeVarsPartial;
 
 /**
 Storybook の manager.ts 用ベース設定。
