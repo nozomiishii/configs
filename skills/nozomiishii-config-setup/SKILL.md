@@ -139,9 +139,7 @@ export { default } from "@nozomiishii/config/remark";
 }
 ```
 
-- ルートに `.gitignore` が無い場合は `remark` スクリプトから `--ignore-path .gitignore` を外す（無いと `--silently-ignore` 付きでも `Cannot find file` で終了する）。
-- サブディレクトリの `.gitignore` は読まれないため、monorepo などで子パッケージ側の除外が必要ならルートへ寄せるか `--ignore-pattern` を足す。
-- リポジトリ側で `.remarkignore` を使う場合は、`remark` スクリプトから `--ignore-path .gitignore` を外し（`--ignore-path` を指定すると `.remarkignore` の自動探索が止まるため）、除外したい `.gitignore` のパターンも `.remarkignore` へ書く。`.git` を含めないなら `--ignore-pattern .git` は残す。
+`remark` の `--ignore-path .gitignore` は、ルートに `.gitignore` があり `.remarkignore` を使わない場合だけ付ける（該当しない場合は外す。制約と切り替え方は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark%E3%81%AE%E9%99%A4%E5%A4%96%E8%A8%AD%E5%AE%9A.md) を参照）。
 
 ## `mise.toml` にセットアップタスクを足す
 
