@@ -206,7 +206,7 @@ export default defineConfig({
     "lint:fix": "pnpm eslint . --fix",
     "lint:md": "pnpm remark .",
     "oxfmt": "oxfmt",
-    "remark": "remark --silently-ignore --no-stdout --quiet",
+    "remark": "remark --silently-ignore --no-stdout --quiet --ignore-path .gitignore --ignore-pattern .git",
     "storybook:build": "storybook build",
     "storybook:dev": "storybook dev --port 6006",
     "test": "vitest",
@@ -214,6 +214,8 @@ export default defineConfig({
   }
 }
 ```
+
+`.remarkignore` を使う場合やルートに `.gitignore` が無い場合は `--ignore-path .gitignore` を外す。`.remarkignore` を使うときは、除外したい `.gitignore` のパターンも `.remarkignore` へ移す。詳細は [remark の除外設定](https://github.com/nozomiishii/config/blob/main/docs/remark%E3%81%AE%E9%99%A4%E5%A4%96%E8%A8%AD%E5%AE%9A.md) を参照する。
 
 ## `mise.toml` にセットアップタスクを足す
 
