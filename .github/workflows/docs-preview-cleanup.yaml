@@ -46,7 +46,9 @@ jobs:
         run: pnpm install
 
       - name: Delete preview of closed PR
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          CLOSED_PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number }}
-        run: bash .github/scripts/cloudflare/cleanup-previews.sh
+        uses: $/.github/actions/cloudflare-delete-preview
+        with:
+          working-directory: apps/docs
+          worker: config-docs
+          pr-number: ${{ inputs.pr_number || github.event.pull_request.number }}
+          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}

@@ -1,0 +1,46 @@
+name: Delete Cloudflare Workers preview
+description: Delete a Cloudflare Workers PR preview using cf CLI and 1Password.
+
+inputs:
+  working-directory:
+    description: Directory of the project containing .env.deploy
+    required: false
+    default: "."
+  worker:
+    description: Target Worker name
+    required: true
+  pr-number:
+    description: Pull request number whose preview should be deleted
+    required: true
+  op-service-account-token:
+    description: 1Password service account token
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Delete preview
+      shell: bash
+      env:
+        WORKING_DIRECTORY: ${{ inputs.working-directory }}
+        WORKER_NAME: ${{ inputs.worker }}
+        CLOSED_PR_NUMBER: ${{ inputs.pr-number }}
+        OP_SERVICE_ACCOUNT_TOKEN: ${{ inputs.op-service-account-token }}
+      run: |
+        set -euo pipefail
+        : "${WORKING_DIRECTORY:?}"
+        : "${OP_SERVICE_ACCOUNT_TOKEN:?}"
+        : "${WORKER_NAME:?}"
+        : "${CLOSED_PR_NUMBER:?}"
+
+        if [[ ! "$CLOSED_PR_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+          echo "::error::invalid PR number (must be a positive integer)" >&2
+          exit 1
+        fi
+
+        cd -- "$WORKING_DIRECTORY"
+        # preview 未作成の PR でも止まらないよう、削除時の失敗は無視する
+        op run --env-file=.env.deploy -- env -u OP_SERVICE_ACCOUNT_TOKEN pnpm exec cf previews delete \
+          "pr${CLOSED_PR_NUMBER}" \
+          --worker="$WORKER_NAME" \
+          --force < /dev/null || true

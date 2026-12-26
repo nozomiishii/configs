@@ -37,7 +37,9 @@ jobs:
             docs:
               - 'apps/docs/**'
               - 'docs/**'
-              - '.github/scripts/**'
+              - '.github/actions/cloudflare-deploy-preview/**'
+              - '.github/actions/cloudflare-verify-access/**'
+              - '.github/actions/cloudflare-delete-preview/**'
               - '.github/workflows/docs-ci.yaml'
               - '.github/workflows/docs-preview-cleanup.yaml'
               - 'mise.toml'
@@ -113,19 +115,22 @@ jobs:
           CLOUDFLARE_PREVIEW_BUILD: "true"
         run: pnpm --filter @nozomiishii/config-docs build
 
-      # Cloudflare ダッシュボードで PR タイトル・URL 表示が消えるため PR_NUMBER は渡さない
       - name: Deploy preview
         id: preview
-        env:
-          OP_SERVICE_ACCOUNT_TOKEN: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
-          PREVIEW_NAME: pr${{ github.event.pull_request.number }}
-          CF_PREVIEW_OUTPUT_PATH: ${{ runner.temp }}/cf-docs-preview-output.json
-        run: bash .github/scripts/cloudflare/deploy-preview.sh
+        uses: $/.github/actions/cloudflare-deploy-preview
+        with:
+          working-directory: apps/docs
+          cf-config-dir: .
+          prebuilt: "true"
+          pr-number: ${{ github.event.pull_request.number }}
+          op-service-account-token: ${{ secrets.OP_SERVICE_ACCOUNT_TOKEN }}
+          output-path: ${{ runner.temp }}/cf-docs-preview-output.json
 
       - name: Fail if the preview URLs are reachable without Access
-        env:
-          CF_PREVIEW_OUTPUT_PATH: ${{ runner.temp }}/cf-docs-preview-output.json
-        run: bash .github/scripts/cloudflare/verify-access.sh
+        uses: $/.github/actions/cloudflare-verify-access
+        with:
+          mode: preview
+          preview-output-path: ${{ runner.temp }}/cf-docs-preview-output.json
 
   comment:
     needs: [preview]
